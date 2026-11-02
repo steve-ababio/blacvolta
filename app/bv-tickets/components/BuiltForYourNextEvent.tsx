@@ -1,9 +1,7 @@
 'use client';
-import { ArrowRight } from 'lucide-react';
 import React, { useState } from 'react';
 export default function BuiltForYourNextEvent() {
-  // const categories = [
-  //   {
+
   //     id: 'concerts',
   //     name: 'Concerts',
   //     subtitle: 'Live performances, festivals & stadium shows',

@@ -18,6 +18,7 @@ export interface BvEvent {
   end_date: string;   // ISO string
   timezone: string;
   is_all_day: boolean;
+  event_ref:string,
   max_attendees: number | null;
   min_age: number | null;
   max_age: number | null;

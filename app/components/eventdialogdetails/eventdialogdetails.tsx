@@ -4,7 +4,7 @@ import Link from "next/link";
 import { formatDateTime } from "@/app/utils/utils";
 
 export default function EventDialogDetails(props:BvEvent){
-    const {featured_image_url,start_date,title,location,description,category,timezone,id} = props;
+    const {featured_image_url,start_date,title,location,description,category,timezone,id,event_ref} = props;
     const time = formatDateTime(start_date,timezone);
 
     return (
@@ -30,7 +30,7 @@ export default function EventDialogDetails(props:BvEvent){
                          <div className="text-black bg-white rounded-[4px] w-fit px-4 py-1.5 text-sm">{category}</div>
                         <Link
                             href={{
-                                pathname:`/app/events/${id}`,
+                                pathname:`/app/events/${event_ref}`,
                             }}
                         // as={`/event-details/${Id}`} bg-slate-800 hover:bg-slate-900
                         >

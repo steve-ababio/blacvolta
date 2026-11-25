@@ -82,7 +82,7 @@ const ArticleCard = ({ article, variant = "secondary", imageImport, delay = 0 }:
           <div className="absolute inset-0 flex flex-col justify-between p-4">
             <div className="flex items-center gap-3 text-xs justify-between font-medium  tracking-widest">
               <span className="rounded-full uppercase bg-accent px-2 py-1 text-accent-foreground text-[10px] font-semibold">
-                {article.category.name}
+                {article?.category?.name ?? "General"}
               </span>
               <span className="text-white/70 text-sm">{article.estimatedReadingTime} min read</span>
             </div>

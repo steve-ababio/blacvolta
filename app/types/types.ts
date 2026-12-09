@@ -2,8 +2,8 @@ import { Product } from "../data/product";
 
 export type EventStatus = 'draft' | 'published' | 'archived';
 export type EventType = 'general' | 'conference' | 'concert' | string;
-export type TicketStatus = 'On Sale' | 'Sold Out' | 'Paused';
-export type TicketType = 'Free' | 'Paid';
+export type TicketStatus = 'On Sale' | 'Sold Out' | 'Paused' | 'active' | 'inactive' | string;
+export type TicketType = 'Free' | 'Paid' | 'RSVP' | 'External' | string;
 
 export interface BvEvent {
   id: number;
@@ -65,6 +65,11 @@ export interface BvEvent {
   recurrence: EventRecurrence;
   category: string;
   publication_payment_required: boolean;
+  is_virtual_instance?: boolean;
+  template_id?: number | null;
+  parentId?: number | null;
+  google_maps_link?: string | null;
+  location_string?: string | null;
 }
 
 export interface EventCreator {
@@ -109,9 +114,11 @@ export interface Ticket {
   quantity_sold: number;
   quantity_available: number;
   status: TicketStatus;
-  sku: string;
-  sale_start_date: string | null;
-  sale_end_date: string | null;
+  sku?: string;
+  sale_start_date?: string | null;
+  sale_end_date?: string | null;
+  ticket_type_id: number;
+  is_sold_out?: boolean;
 }
 
 export interface EventRecurrence {
@@ -203,6 +210,11 @@ export interface TicketVerificationResult {
     title: string;
     start_date: string;
     end_date: string;
+    featured_image_url?: string | null;
+    banner_image_url?: string | null;
+    image_url?: string | null;
+    featured_image?: EventImage | null;
+    cover_image?: CoverImage | null;
   }
 
   export interface QrCode {

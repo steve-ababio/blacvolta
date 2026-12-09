@@ -1,226 +1,327 @@
 "use client";
 
-import { useEffect, useState, useRef } from "react";
-import Image from "next/image";
-import { Ticket, Users, Hash, Calendar, Sparkles } from "lucide-react";
-import { Button } from "../ui/button";
-import { Badge } from "../ui/badge";
-import {
-    Dialog,
-    DialogContent,
-    DialogHeader,
-    DialogTitle,
-    DialogDescription,
-} from "../ui/dialog";
-import { StoreButton } from "@/app/download/components/store-buttons/store-buttons";
-import Link from "next/link";
-import { openApp } from "@/app/utils/utils";
-
-interface TicketData {
-    id: string;
-    name: string;
-    description: string;
-    price: number;
-    currency: string;
-    quantity_total: number;
-    quantity_sold: number;
-    quantity_available: number;
-    status: string;
-    sku: string;
-    sale_start_date: string | null;
-    sale_end_date: string | null;
-}
+import { useState } from "react";
+import { Minus, Plus } from "lucide-react";
+import { Ticket } from "@/app/types/types";
+import { formatCurrency, formatDateWithOrdinal } from "@/app/utils/utils";
+import QrCodeSvg from "../qr-code/qr-code";
+import TicketQrModal from "./ticket-qr-modal";
 
 interface TicketCardProps {
-    ticket: TicketData;
-    eventId: string;
-    eventRef:string;
-    ticketType: string;
+  ticket: Ticket;
+  eventId: string;
+  checkoutEventId?: string;
+  eventRef: string;
+  eventName?: string;
+  eventDate?: string;
+  eventTime?: string;
+  isVirtualInstance?: boolean;
+  ticketType: string;
+  accentIndex?: number;
+  quantity?: number;
+  onQuantityChange?: (nextQuantity: number) => void;
+  onReloadTickets?: () => Promise<void> | void;
 }
 
-const TicketCard = ({ ticket, eventId,eventRef, ticketType }: TicketCardProps) => {
-    const [isModalOpen, setIsModalOpen] = useState(false);
-    const appOpenedRef = useRef(false);
+const ACCENT_PALETTE = [
+  { stripBg: "#8CE02C", stripText: "#111810" }, // Lime green (1st ticket)
+  { stripBg: "#A8C4DC", stripText: "#111827" }, // Powder blue (2nd ticket)
+  { stripBg: "#E6C275", stripText: "#14110A" }, // BlacVolta gold (3rd ticket)
+];
 
-    const availabilityPercentage = (ticket.quantity_available / ticket.quantity_total) * 100;
-    const isLowStock = availabilityPercentage <= 20;
-    const isOnSale = ticket.status === "On Sale";
-    const isSoldOut = ticket.quantity_available === 0;
+const BARCODE_WIDTHS = [2, 1, 3, 1, 2, 1, 1, 3, 2, 1, 2, 3, 1, 1, 2, 1, 3, 2, 1, 2, 1, 1, 3, 2];
 
-    // useEffect(() => {
-    //     const handleVisibilityChange = () => {
-    //         if (document.visibilityState === "hidden") {
-    //             appOpenedRef.current = true;
-    //             console.log("Browser became hidden — app may have opened");
-    //         }
-    //     };
+const TicketCard = ({
+  ticket,
+  eventId,
+  checkoutEventId,
+  eventRef,
+  eventName,
+  eventDate,
+  eventTime,
+  isVirtualInstance = false,
+  ticketType,
+  accentIndex = 0,
+  quantity: controlledQuantity,
+  onQuantityChange,
+  onReloadTickets,
+}: TicketCardProps) => {
+  const [uncontrolledQty, setUncontrolledQty] = useState(1);
+  const [isPopupOpen, setIsPopupOpen] = useState(false);
 
-    //     document.addEventListener("visibilitychange", handleVisibilityChange);
-    //     return () => {
-    //         document.removeEventListener("visibilitychange", handleVisibilityChange);
-    //     };
-    // }, []);
+  const quantity = controlledQuantity ?? uncontrolledQty;
+  const maxQuantity = Math.min(ticket.quantity_available || 0, 50);
 
+  const availabilityPercentage =
+    ticket.quantity_total > 0
+      ? (ticket.quantity_available / ticket.quantity_total) * 100
+      : 0;
+  const isLowStock = availabilityPercentage <= 20 && ticket.quantity_available > 0;
+  const isSoldOut = Boolean(ticket.is_sold_out) || ticket.quantity_available <= 0;
 
-    return (
-        <div className="relative group max-w-30 w-full shadow-lg">
-            {/* Glow effect */}
-            <div className="absolute inset-0 bg-black/90 rounded-2xl blur-xl opacity-20 group-hover:opacity-40 transition-opacity duration-500" />
+  const accent = ACCENT_PALETTE[accentIndex % ACCENT_PALETTE.length];
+  const serialCode = ticket.sku || String(ticket.ticket_type_id || ticket.id).padStart(10, "0");
+  const previewQrValue = `blacvolta://event/${checkoutEventId || eventRef || eventId}/ticket/${ticket.id}`;
 
-            {/* Main ticket container */}
-            <div className="relative bg-card rounded-2xl overflow-hidden ticket-shadow">
-                {/* Top decorative header */}
-                <div className="bg-black/90 px-6 py-4 relative overflow-hidden">
-                    <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MCA0MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC4xIj48cGF0aCBkPSJNMCAwaDQwdjQwSDB6Ii8+PC9nPjwvZz48L3N2Zz4=')] opacity-30" />
+  const setQuantity = (next: number) => {
+    const clamped = Math.min(Math.max(1, maxQuantity || 1), Math.max(1, next));
+    if (onQuantityChange) {
+      onQuantityChange(clamped);
+    } else {
+      setUncontrolledQty(clamped);
+    }
+  };
 
-                    <div className="relative flex items-center justify-between">
-                        <div className="flex items-center gap-3">
-                            <div className="w-10 h-10 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center">
-                                <Ticket className="w-5 h-5 text-primary-foreground" />
-                            </div>
-                            <div>
-                                <p className="text-primary-foreground/80 text-xs font-medium uppercase tracking-wider">Ticket</p>
-                                <h3 className="text-primary-foreground font-bold text-lg font-display">{ticket.name}</h3>
-                            </div>
-                        </div>
+  function buyTicket() {
+    if (isSoldOut) return;
+    setIsPopupOpen(true);
+  }
 
-                        <Badge variant={isOnSale ? "default" : "secondary"}
-                            className={`${isOnSale ? 'bg-black/40 text-primary-foreground border-white/30 backdrop-blur-sm' : ''} font-semibold`}
-                        >
-                            {isOnSale && <Sparkles className="w-3 h-3 mr-1" />}
-                            {ticket.status}
-                        </Badge>
-                    </div>
+  return (
+    <div className="relative w-full">
+      {/* Physical two-part museum-style ticket */}
+      <div className="relative w-full flex flex-col sm:flex-row rounded-xl overflow-hidden shadow-[0_18px_45px_rgba(0,0,0,0.45)]">
+        {/* Left Main Cream Body */}
+        <div className="flex-1 flex flex-col justify-between bg-[#EBE6DB] text-[#141414]">
+          <div className="p-5 sm:p-6 flex flex-col justify-between gap-5 flex-1">
+            {/* Top Header Row: Emblem + Title + Serial/Code */}
+            <div className="flex items-start justify-between gap-4">
+              <div className="space-y-1.5 min-w-0">
+                <div className="flex items-center gap-2.5">
+                  <img
+                    src="/assets/images/logo.png"
+                    alt="BlacVolta"
+                    className="w-7 h-7 object-contain invert shrink-0"
+                  />
+                  <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#141414] leading-tight">
+                    BlacVolta
+                    <br />
+                    {eventName ? (
+                      <span className="font-semibold tracking-normal normal-case text-neutral-700 line-clamp-1">
+                        {eventName}
+                      </span>
+                    ) : (
+                      "Live Pass"
+                    )}
+                  </span>
                 </div>
 
-                {/* Ticket tear effect */}
-                <div className="relative h-3 bg-card">
-                    <div className="absolute inset-x-0 top-0 flex justify-between items-center px-2">
-                        <div className="w-5 h-5 rounded-full bg-white -mt-2.5" />
-                        <div className="flex-1 border-t-2 border-dashed border-border mx-2 mt-0" />
-                        <div className="w-5 h-5 rounded-full bg-white -mt-2.5" />
-                    </div>
+                {ticket.description && (
+                  <p className="text-xs text-neutral-600 line-clamp-2 pt-1 max-w-md">
+                    {ticket.description}
+                  </p>
+                )}
+              </div>
+
+              <div className="text-right shrink-0 space-y-1">
+                <div className="flex items-center justify-end gap-2">
+                  <span
+                    className="inline-block h-2.5 w-11 rounded-[2px]"
+                    style={{ backgroundColor: accent.stripBg }}
+                  />
+                  <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#141414]">
+                    {isSoldOut ? "SOLD" : "BV"}
+                  </span>
                 </div>
-
-                {/* Ticket body */}
-                <div className="px-6 pb-4 space-y-3">
-                    {/* Description */}
-                    <p className="text-muted-foreground text-sm">{ticket.description}</p>
-
-                    {/* Price section */}
-                    <div className="flex items-end justify-between">
-                        <div>
-                            <p className="text-xs text-muted-foreground uppercase tracking-wider mb-1">Price</p>
-                            <div className="flex items-baseline gap-1">
-                                <span className="text-3xl font-bold text-foreground font-display">{ticket.currency}</span>
-                                <span className="text-4xl font-bold text-foreground font-display">{ticket.price}</span>
-                            </div>
-                        </div>
-
-                        <div className="text-right">
-                            <p className="text-xs text-muted-foreground uppercase tracking-wider mb-1">Available</p>
-                            <div className="flex items-center gap-2">
-                                <Users className="w-4 h-4 text-muted-foreground" />
-                                <span className={`text-lg font-semibold ${isLowStock ? 'text-destructive' : 'text-foreground'}`}>
-                                    {ticket.quantity_available}
-                                </span>
-                                <span className="text-muted-foreground">/ {ticket.quantity_total}</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    {/* Progress bar */}
-                    <div className="space-y-2">
-                        <div className="h-2 bg-muted rounded-full overflow-hidden">
-                            <div
-                                className="h-full bg-black rounded-full transition-all duration-500"
-                                style={{ width: `${100 - availabilityPercentage}%` }}
-                            />
-                        </div>
-                        {isLowStock && (
-                            <p className="text-xs text-destructive font-medium flex items-center gap-1">
-                                <span className="w-1.5 h-1.5 rounded-full bg-destructive animate-pulse" />
-                                Only {ticket.quantity_available} tickets left!
-                            </p>
-                        )}
-                    </div>
-
-                    {/* Meta info */}
-                    <div className="flex items-center gap-4 pt-2 border-t border-border">
-                        <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                            <Hash className="w-3.5 h-3.5" />
-                            <span>SKU: {ticket.sku}</span>
-                        </div>
-                        {(ticket.sale_start_date || ticket.sale_end_date) && (
-                            <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                                <Calendar className="w-3.5 h-3.5" />
-                                <span>
-                                    {ticket.sale_start_date && `From ${ticket.sale_start_date}`}
-                                    {ticket.sale_end_date && ` to ${ticket.sale_end_date}`}
-                                </span>
-                            </div>
-                        )}
-                    </div>
-
-                    {/* Purchase button */}
-                    {/* <a href={`https://blacvolta.com/app/events/${eventId}`} className="w-full block"> */}
-                    <Button onClick={() => openApp(eventRef)
-                    } className="w-full block ticket-gradient hover:opacity-90 disabled:cursor-not-allowed text-primary-foreground font-semibold h-12 text-base rounded-xl transition-all duration-300 hover:ticket-shadow">
-                        {isSoldOut ? 'Sold Out' : (ticketType === "RSVP" ? 'Get RSVP Now' : 'Get Ticket Now')}
-                    </Button>
-                    {/* </a> */}
-                </div>
+                <p className="font-mono text-[11px] tracking-wider text-neutral-700">
+                  {serialCode}
+                </p>
+                <p className="text-xl sm:text-2xl font-extrabold text-[#111111] tracking-tight pt-1">
+                  {formatCurrency(ticket.price, ticket.currency || "GHS")}
+                </p>
+                <p
+                  className={`text-[11px] font-medium ${
+                    isLowStock ? "text-red-700" : "text-neutral-600"
+                  }`}
+                >
+                  {isSoldOut
+                    ? "Sold out"
+                    : isLowStock
+                    ? `Only ${ticket.quantity_available} left`
+                    : `${ticket.quantity_available} / ${ticket.quantity_total} available`}
+                </p>
+              </div>
             </div>
 
-            {/* Download App Modal */}
-            <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
-                <DialogContent className="bg-neutral-950 border border-neutral-800 text-white p-6 sm:p-8 rounded-2xl max-w-md w-full shadow-2xl">
-                    <DialogHeader className="flex flex-col items-center text-center space-y-3">
-                        <div className="w-16 h-16 rounded-2xl bg-neutral-900 border border-neutral-800 flex items-center justify-center p-3 shadow-inner">
-                            <Image
-                                src="/assets/images/logo.png"
-                                alt="BlacVolta Logo"
-                                width={48}
-                                height={48}
-                                className="object-contain"
-                            />
-                        </div>
-                        <DialogTitle className="text-2xl font-bold tracking-tight text-white font-display">
-                            Get the BlacVolta App
-                        </DialogTitle>
-                        <DialogDescription className="text-sm text-neutral-400">
-                            To {ticketType === "RSVP" ? "RSVP for" : "purchase tickets for"} <span className="text-white font-semibold">{ticket.name}</span>, download the BlacVolta app available on iOS and Android.
-                        </DialogDescription>
-                    </DialogHeader>
+            {(ticket.sale_start_date || ticket.sale_end_date) && (
+              <p className="text-[11px] text-neutral-600">
+                {ticket.sale_start_date &&
+                  `From ${formatDateWithOrdinal(ticket.sale_start_date)}`}
+                {ticket.sale_end_date &&
+                  ` to ${formatDateWithOrdinal(ticket.sale_end_date)}`}
+              </p>
+            )}
+          </div>
 
-                    <div className="flex flex-col gap-3 mt-4">
-                        <StoreButton
-                            store="apple"
-                            href="https://apps.apple.com/in/app/blacvolta/id6745515524"
-                            className="w-full justify-center py-3"
-                        />
-                        <StoreButton
-                            store="google"
-                            href="https://play.google.com/store/apps/details?id=com.blacvolta.app&pcampaignid=web_share"
-                            className="w-full justify-center py-3"
-                        />
-                    </div>
+          {/* Bottom Colored Accent Strip */}
+          <div
+            className="px-5 sm:px-6 py-2.5 flex items-center justify-between gap-3 text-xs font-medium"
+            style={{ backgroundColor: accent.stripBg, color: accent.stripText }}
+          >
+            <div className="flex items-center gap-3 min-w-0">
+              <div
+                aria-hidden="true"
+                className="flex items-stretch gap-[1.5px] h-7 shrink-0"
+              >
+                {BARCODE_WIDTHS.slice(0, 16).map((w, idx) => (
+                  <span
+                    key={idx}
+                    className="block h-full rounded-[0.5px]"
+                    style={{ width: `${w}px`, backgroundColor: accent.stripText }}
+                  />
+                ))}
+              </div>
+              {eventDate && (
+                <span className="font-mono text-[11px] sm:text-xs whitespace-nowrap">
+                  {eventDate}
+                </span>
+              )}
+            </div>
 
-                    {/* <div className="mt-4 text-center">
-                    <a 
-                        href={`https://blacvolta.com/app/events/${eventId}`} 
-                        target="_blank" 
-                        rel="noopener noreferrer" 
-                        className="text-xs text-neutral-500 hover:text-neutral-300 transition-colors underline underline-offset-4"
-                    >
-                        Continue to Web App
-                    </a>
-                </div> */}
-                </DialogContent>
-            </Dialog>
+            <span className="font-bold text-xs sm:text-sm truncate">
+              {ticket.name}
+            </span>
+
+            <span className="font-mono text-[11px] sm:text-xs whitespace-nowrap shrink-0">
+              {eventTime || `${ticket.quantity_available} left`}
+            </span>
+          </div>
         </div>
-    );
+
+        {/* Perforated Tear Divider */}
+        <div
+          aria-hidden="true"
+          className="relative flex sm:flex-col items-center justify-between bg-[#0B0B0D] sm:w-0"
+        >
+          {/* Mobile horizontal dashed seam */}
+          <div className="w-full border-t-2 border-dashed border-neutral-500/70 sm:hidden" />
+          {/* Desktop vertical dashed seam + top/bottom notch cutouts */}
+          <div className="hidden sm:block absolute inset-y-2 -left-[1px] border-l-2 border-dashed border-neutral-500/70 z-10" />
+          <div className="hidden sm:block absolute -top-2.5 -left-2.5 w-5 h-5 rounded-full bg-[rgb(22,22,22)] z-20" />
+          <div className="hidden sm:block absolute -bottom-2.5 -left-2.5 w-5 h-5 rounded-full bg-[rgb(22,22,22)] z-20" />
+        </div>
+
+        {/* Right Black Stub */}
+        <div className="w-full sm:w-[220px] md:w-[235px] shrink-0 bg-[#0B0B0D] text-white p-4 sm:p-5 flex flex-col justify-between gap-4">
+          {/* Stub Top: Accent Bar + Serial */}
+          <div className="flex items-start justify-end gap-3">
+            <div className="text-right space-y-1 min-w-0">
+              <div className="flex items-center justify-end gap-1.5">
+                <span
+                  className="inline-block h-2 w-8 rounded-[1px]"
+                  style={{ backgroundColor: accent.stripBg }}
+                />
+                <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-200">
+                  BV
+                </span>
+              </div>
+              <p className="font-mono text-[10px] text-zinc-400 truncate">
+                {serialCode}
+              </p>
+            </div>
+          </div>
+
+          {/* Stub Middle: QR Code on mobile / Barcode on sm+ + Vertical Meta + Quantity Widget */}
+          <div className="flex items-center justify-between gap-3">
+            {/* Mobile QR Code */}
+            <div className="sm:hidden shrink-0">
+              <QrCodeSvg
+                value={previewQrValue}
+                size={44}
+                bgColor="transparent"
+                fgColor="#FFFFFF"
+              />
+            </div>
+
+            {/* Decorative Ticket Barcode matching the reference stub on sm+ */}
+            <div
+              aria-hidden="true"
+              className="hidden sm:flex flex-col gap-[2px] w-10 shrink-0 opacity-90"
+            >
+              {BARCODE_WIDTHS.map((h, idx) => (
+                <span
+                  key={idx}
+                  className="block w-full bg-white rounded-[0.5px]"
+                  style={{ height: `${h}px` }}
+                />
+              ))}
+            </div>
+
+            <div className="flex-1 flex flex-col items-end gap-2">
+              <div className="text-right leading-tight">
+                <p className="text-[11px] font-semibold text-white truncate max-w-[130px]">
+                  {ticket.name}
+                </p>
+                {eventTime && (
+                  <p className="text-[10px] font-mono text-zinc-400">
+                    {eventTime}
+                  </p>
+                )}
+              </div>
+
+              {!isSoldOut && (
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setQuantity(quantity - 1)}
+                    disabled={quantity <= 1}
+                    aria-label={`Decrease ${ticket.name} quantity`}
+                    className="w-7 h-7 rounded-full border border-white/25 flex items-center justify-center text-white hover:bg-white/10 disabled:opacity-35 transition-colors"
+                  >
+                    <Minus className="w-3.5 h-3.5" />
+                  </button>
+                  <span className="w-6 text-center text-sm font-bold text-white tabular-nums">
+                    {quantity}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setQuantity(quantity + 1)}
+                    disabled={quantity >= maxQuantity}
+                    aria-label={`Increase ${ticket.name} quantity`}
+                    className="w-7 h-7 rounded-full border border-white/25 flex items-center justify-center text-white hover:bg-white/10 disabled:opacity-35 transition-colors"
+                  >
+                    <Plus className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* Stub Bottom CTA */}
+          <button
+            type="button"
+            onClick={buyTicket}
+            disabled={isSoldOut}
+            className="w-full h-9 rounded-md font-bold text-xs uppercase tracking-wider transition-all disabled:opacity-45 disabled:cursor-not-allowed"
+            style={
+              isSoldOut
+                ? { backgroundColor: "#27272A", color: "#A1A1AA" }
+                : { backgroundColor: accent.stripBg, color: accent.stripText }
+            }
+          >
+            {isSoldOut
+              ? "Sold Out"
+              : ticketType === "RSVP"
+              ? "Get RSVP"
+              : "Buy Ticket"}
+          </button>
+        </div>
+      </div>
+
+      <TicketQrModal
+        isOpen={isPopupOpen}
+        onClose={() => setIsPopupOpen(false)}
+        title={ticket.name}
+        eventId={eventId}
+        checkoutEventId={checkoutEventId || eventRef || eventId}
+        eventDate={eventDate}
+        isVirtualInstance={isVirtualInstance}
+        items={[{ ticket, quantity }]}
+        onQuantityChange={(_ticketId, nextQty) => setQuantity(nextQty)}
+        onReloadTickets={onReloadTickets}
+      />
+    </div>
+  );
 };
 
 export default TicketCard;
-

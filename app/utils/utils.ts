@@ -117,17 +117,23 @@ export async function addToCalender(e: React.MouseEvent, { eventDate, eventTime,
 export const setTokens = (accessToken: string, refreshToken: string) => {
   localStorage.setItem('accessToken', accessToken);
   localStorage.setItem('refreshToken', refreshToken);
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new Event('bv-auth-change'));
+  }
 };
 
 export const getAccessToken = () =>
-  localStorage.getItem('accessToken');
+  typeof window === 'undefined' ? null : localStorage.getItem('accessToken');
 
 export const getRefreshToken = () =>
-  localStorage.getItem('refreshToken');
+  typeof window === 'undefined' ? null : localStorage.getItem('refreshToken');
 
 export const clearTokens = () => {
   localStorage.removeItem('accessToken');
   localStorage.removeItem('refreshToken');
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new Event('bv-auth-change'));
+  }
 };
 export function formatEventDate(date: Date) {
   const yyyy = date.getFullYear();
@@ -164,6 +170,43 @@ export function formatDate(date: Date) {
   return formatted;
 }
 
+export function formatDateWithOrdinal(dateInput: string | Date): string {
+  const date = typeof dateInput === 'string' ? new Date(dateInput) : dateInput;
+  if (isNaN(date.getTime())) return '';
+
+  const day = date.getDate();
+  const mod100 = day % 100;
+  const suffix =
+    mod100 >= 11 && mod100 <= 13
+      ? 'th'
+      : day % 10 === 1
+      ? 'st'
+      : day % 10 === 2
+      ? 'nd'
+      : day % 10 === 3
+      ? 'rd'
+      : 'th';
+
+  const month = date.toLocaleString('en-US', { month: 'short' });
+  return `${day}${suffix} ${month} ${date.getFullYear()}`;
+}
+
+// export const formatDateWithOrdinal = (dateString: string): string => {
+//   const date = new Date(dateString);
+//   const day = date.getUTCDate();
+
+//   const suffix =
+//     day % 10 === 1 && day !== 11 ? "st" :
+//     day % 10 === 2 && day !== 12 ? "nd" :
+//     day % 10 === 3 && day !== 13 ? "rd" : "th";
+
+//   const month = date.toLocaleDateString("en-GB", {
+//     month: "long",
+//     timeZone: "UTC",
+//   });
+
+//   return `${day}${suffix} ${month}, ${date.getUTCFullYear()}`;
+// };
 export const formatMoney = (amount: number, currency: string) =>
   `${formatCurrency(amount, currency)}`;
 

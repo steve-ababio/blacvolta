@@ -34,21 +34,21 @@ export default function EventDialogDetails(props:BvEvent){
                                 href={{
                                     pathname: `/app/events/${event_ref}`,
                                 }}
-                                className="inline-flex items-center gap-1.5 text-black bg-white hover:bg-zinc-200 rounded-[4px] w-fit px-4 py-1.5 text-sm font-semibold transition-colors"
+                                className="inline-flex items-center gap-1.5 text-black bg-blacvolta-gold  rounded-[4px] w-fit px-4 py-1.5 text-sm font-semibold transition-colors"
                             >
                                 <Ticket className="w-4 h-4 shrink-0" aria-hidden="true" />
                                 <span>Get Tickets</span>
                             </Link>
                         ) : normalizedTicketType === "free" ? (
-                            <div className="text-black bg-white rounded-[4px] w-fit px-4 py-1.5 text-sm font-semibold">
+                            <div className="text-black bg-blacvolta-gold rounded-[4px] w-fit px-4 py-1.5 text-sm font-semibold">
                                 Free
                             </div>
                         ) : normalizedTicketType === "rsvp" ? (
-                            <div className="text-black bg-white rounded-[4px] w-fit px-4 py-1.5 text-sm font-semibold">
+                            <div className="text-black bg-blacvolta-gold rounded-[4px] w-fit px-4 py-1.5 text-sm font-semibold">
                                 RSVP
                             </div>
                         ) : ticket_type ? (
-                            <div className="text-black bg-white rounded-[4px] w-fit px-4 py-1.5 text-sm">
+                            <div className="text-black bg-blacvolta-gold rounded-[4px] w-fit px-4 py-1.5 text-sm">
                                 {ticket_type}
                             </div>
                         ) : (

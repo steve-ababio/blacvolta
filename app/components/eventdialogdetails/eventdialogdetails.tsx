@@ -1,11 +1,13 @@
 import { BvEvent } from "@/app/types/types";
 import Image from "next/image";
 import Link from "next/link";
+import { Ticket } from "lucide-react";
 import { formatDateTime } from "@/app/utils/utils";
 
 export default function EventDialogDetails(props:BvEvent){
-    const {featured_image_url,start_date,title,location,description,category,timezone,id,event_ref} = props;
+    const {featured_image_url,start_date,title,location,description,category,timezone,id,event_ref,ticket_type} = props;
     const time = formatDateTime(start_date,timezone);
+    const normalizedTicketType = (ticket_type || "").trim().toLowerCase();
 
     return (
         <>
@@ -27,7 +29,31 @@ export default function EventDialogDetails(props:BvEvent){
                     <div className="font-bold my-[5px] text-[16px]">{location?.name || "No location provided"}</div>
                     <div className="font-normal text-bvgray text-[16px] my-[5px]">{description}</div>
                     <div className="mt-[5px] flex items-center justify-between sm:mt-auto text-right my-[5px]">
-                         <div className="text-black bg-white rounded-[4px] w-fit px-4 py-1.5 text-sm">{category}</div>
+                        {normalizedTicketType === "paid" ? (
+                            <Link
+                                href={{
+                                    pathname: `/app/events/${event_ref}`,
+                                }}
+                                className="inline-flex items-center gap-1.5 text-black bg-blacvolta-gold  rounded-[4px] w-fit px-4 py-1.5 text-sm font-semibold transition-colors"
+                            >
+                                <Ticket className="w-4 h-4 shrink-0" aria-hidden="true" />
+                                <span>Get Tickets</span>
+                            </Link>
+                        ) : normalizedTicketType === "free" ? (
+                            <div className="text-black bg-blacvolta-gold rounded-[4px] w-fit px-4 py-1.5 text-sm font-semibold">
+                                Free
+                            </div>
+                        ) : normalizedTicketType === "rsvp" ? (
+                            <div className="text-black bg-blacvolta-gold rounded-[4px] w-fit px-4 py-1.5 text-sm font-semibold">
+                                RSVP
+                            </div>
+                        ) : ticket_type ? (
+                            <div className="text-black bg-blacvolta-gold rounded-[4px] w-fit px-4 py-1.5 text-sm">
+                                {ticket_type}
+                            </div>
+                        ) : (
+                            <div />
+                        )}
                         <Link
                             href={{
                                 pathname:`/app/events/${event_ref}`,

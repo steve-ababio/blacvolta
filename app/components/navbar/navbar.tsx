@@ -9,6 +9,7 @@ import { usePathname } from "next/navigation";
 import { useCart } from "@/app/context/cart-context";
 import { ShoppingBag } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
+import NavAuthControl from "@/app/components/navbar/nav-auth-control";
 
 const SCROLL_THRESHOLD = 30;
 export default function NavBar(){  
@@ -45,9 +46,9 @@ export default function NavBar(){
                 <Image alt="Blacvolta logo" className="aspect-[4/3] object-contain xl:h-auto xl:w-auto" width={60} height={60}  src="/assets/images/logo.png" priority />
                 <div className="flex items-center gap-x-4">
                     {
-                        pathname === "/merchandise" && (
+                        pathname === "/merchandise" ? (
                             <button 
-                                className="relative p-2 block lg:hidden"
+                                className="relative p-2 block xl:hidden"
                                 onClick={() => setIsCartOpen(true)}
                             >
                                 <ShoppingBag className="w-6 h-6 text-white" />
@@ -57,6 +58,10 @@ export default function NavBar(){
                                     </span>
                                 )}
                             </button>
+                        ) : (
+                            <div className="xl:hidden">
+                                <NavAuthControl />
+                            </div>
                         )
                     }   
                     <button aria-label="menu button" className="xl:hidden focus:outline-none p-1" onClick={toggleMobileMenu}>

@@ -13,9 +13,15 @@ interface StoreButtonProps {
   );
   
   const GooglePlayIcon = () => (
-    <svg viewBox="0 0 24 24" className="w-6 h-6 fill-current" aria-hidden="true">
-      <path d="M3,20.5V3.5C3,2.91 3.34,2.39 3.84,2.15L13.69,12L3.84,21.85C3.34,21.6 3,21.09 3,20.5M16.81,15.12L6.05,21.34L14.54,12.85L16.81,15.12M20.16,10.81C20.5,11.08 20.75,11.5 20.75,12C20.75,12.5 20.53,12.9 20.18,13.18L17.89,14.5L15.39,12L17.89,9.5L20.16,10.81M6.05,2.66L16.81,8.88L14.54,11.15L6.05,2.66Z"/>
+    <svg xmlns="http://www.w3.org/2000/svg" className="w-6 h-6 fill-current" fill-rule="evenodd" clip-rule="evenodd" image-rendering="optimizeQuality" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" viewBox="0 0 466 511.98">
+      <g fill-rule="nonzero">
+      <path fill="#EA4335" d="M199.9 237.8 1.4 470.17c7.22 24.57 30.16 41.81 55.8 41.81 11.16 0 20.93-2.79 29.3-8.37l244.16-139.46L199.9 237.8z"/>
+      <path fill="#FBBC04" d="m433.91 205.1-104.65-60-111.61 110.22 113.01 108.83 104.64-58.6c18.14-9.77 30.7-29.3 30.7-50.23-1.4-20.93-13.95-40.46-32.09-50.22z"/>
+      <path fill="#34A853" d="M199.42 273.45 329.27 145.1 87.9 8.37C79.53 2.79 68.36 0 57.2 0 30.7 0 6.98 18.14 1.4 41.86l198.02 231.59z"/>
+      <path fill="#4285F4" d="M1.39 41.86C0 46.04 0 51.63 0 57.2v397.64c0 5.57 0 9.76 1.4 15.34l216.27-214.86L1.39 41.86z"/>
+      </g>
     </svg>
+
   );
   
   export const StoreButton = ({ store, href = "#", className }: StoreButtonProps) => {
@@ -26,8 +32,7 @@ interface StoreButtonProps {
         href={href}
         className={cn(
           "group flex items-center gap-3 px-10 py-3.5 rounded-md",
-          "bg-secondary/80 border border-border/50",
-          "hover:bg-secondary hover:border-primary/30 hover:shadow-glow",
+          "bg-secondary/80",
           "transition-all duration-300 ease-out",
           "backdrop-blur-sm",
           className

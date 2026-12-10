@@ -29,7 +29,8 @@ export default function EventContent({id}:{id:string}){
     const event = data.data;
     const eventdate = new Date(event.start_date).toDateString();
     const time = formatDateTime(event.start_date,event.timezone);
-
+    const numericEventId = String(event.template_id ?? event.parentId ?? event.id);
+    const checkoutEventId = String(event.is_virtual_instance ? event.event_ref : event.id);
     return (
       <main className="bg-[rgb(22,22,22)] text-white min-h-dvh">
         <EventHeader EventName={data.title}  />
@@ -41,24 +42,28 @@ export default function EventContent({id}:{id:string}){
               </h2>
               <EventDetails
                 eventDate={eventdate}
-                venue={event.venue ?? event.location_string}
+                venue={event.venue ?? event.location_string ?? ""}
                 eventTime={time ?? ""}
-                ticketLink={event.external_url}
+                ticketLink={event.external_url ?? ""}
                 mapUrl={event.google_maps_link}
               />
           </div>
           <EventDetailFooter 
-              id={id!}
-              description={event.description}
+              id={numericEventId}
+              checkoutEventId={checkoutEventId}
+              isVirtualInstance={Boolean(event.is_virtual_instance)}
+              description={event.description ?? ""}
               flyerImagePath={event.featured_image_url}
               eventDate={eventdate}
               eventName={event.title}
               eventTime={time}
-              venue={event.venue}
+              venue={event.venue ?? event.location_string ?? ""}
               phonenumber={event.contact_phone!}
               lat={event.location?.latitude}
               long={event.location?.longitude}
-              tickets={event.tickets}
+              mapUrl={event.google_maps_link}
+              externalUrl={event.external_url}
+              tickets={event.tickets ?? []}
               ticketType={event.ticket_type}
               eventRef={event.event_ref}
           />

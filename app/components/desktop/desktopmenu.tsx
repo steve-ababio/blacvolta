@@ -5,6 +5,7 @@ import { menuItems } from "@/app/data/global";
 import { usePathname } from "next/navigation";
 import { ShoppingBag } from "lucide-react";
 import { useCart } from "@/app/context/cart-context";
+import NavAuthControl from "@/app/components/navbar/nav-auth-control";
 
 
 export default function DesktopMenu(){
@@ -38,7 +39,7 @@ export default function DesktopMenu(){
             </div>
             <div className="hidden items-center justify-center xl:flex py-4">
                 {
-                    pathname === "/merchandise" && (
+                    pathname === "/merchandise" ? (
                         <button 
                             className="relative p-2"
                             onClick={() => setIsCartOpen(true)}
@@ -50,6 +51,8 @@ export default function DesktopMenu(){
                                 </span>
                             )}
                         </button>
+                    ) : (
+                        <NavAuthControl />
                     )
                 }       
             </div>

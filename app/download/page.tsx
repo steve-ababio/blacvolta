@@ -1,60 +1,120 @@
-'use client'
+'use client';
+
 import NavBar from "../components/navbar/navbar";
 import Footer from "../components/footer/footer";
 import { StoreButton } from "./components/store-buttons/store-buttons";
-import Image from "next/image";
-import { useEffect } from "react";
-import { openApp } from "../utils/utils";
-import { Download as DownloadIcon } from "lucide-react";
 import { FILE_BASE_URL } from "../constants";
 
 // TODO: Replace with the actual Blacvolta Check-in app file download link
 const CHECKIN_APP_DOWNLOAD_URL = `${FILE_BASE_URL}/blacvolta-checkin.apk`;
 
+function ApkIcon() {
+  return (
+    <svg className="w-7 h-7 fill-current" xmlns="http://www.w3.org/2000/svg" width="256" height="150" preserveAspectRatio="xMidYMid" viewBox="0 0 256 150">
+      <path fill="#34A853" d="M255.285 143.47c-.084-.524-.164-1.042-.251-1.56a128.119 128.119 0 0 0-12.794-38.288 128.778 128.778 0 0 0-23.45-31.86 129.166 129.166 0 0 0-22.713-18.005c.049-.08.09-.168.14-.25 2.582-4.461 5.172-8.917 7.755-13.38l7.576-13.068c1.818-3.126 3.632-6.26 5.438-9.386a11.776 11.776 0 0 0 .662-10.484 11.668 11.668 0 0 0-4.823-5.536 11.85 11.85 0 0 0-5.004-1.61 11.963 11.963 0 0 0-2.218.018 11.738 11.738 0 0 0-8.968 5.798c-1.814 3.127-3.628 6.26-5.438 9.386l-7.576 13.069c-2.583 4.462-5.173 8.918-7.755 13.38-.282.487-.567.973-.848 1.467-.392-.157-.78-.313-1.172-.462-14.24-5.43-29.688-8.4-45.836-8.4-.442 0-.879 0-1.324.006-14.357.143-28.152 2.64-41.022 7.12a119.434 119.434 0 0 0-4.42 1.642c-.262-.455-.532-.911-.79-1.367-2.583-4.462-5.173-8.918-7.755-13.38L65.123 15.25c-1.818-3.126-3.632-6.259-5.439-9.386A11.736 11.736 0 0 0 48.5.048 11.71 11.71 0 0 0 43.49 1.66a11.716 11.716 0 0 0-4.077 4.063c-.281.474-.532.967-.742 1.473a11.808 11.808 0 0 0-.365 8.188c.259.786.594 1.554 1.023 2.296a3973.32 3973.32 0 0 1 5.439 9.386c2.53 4.357 5.054 8.713 7.58 13.069 2.582 4.462 5.168 8.918 7.75 13.38.02.038.046.075.065.112A129.184 129.184 0 0 0 45.32 64.38a129.693 129.693 0 0 0-22.2 24.015 127.737 127.737 0 0 0-9.34 15.24 128.238 128.238 0 0 0-10.843 28.764 130.743 130.743 0 0 0-1.951 9.524c-.087.518-.167 1.042-.247 1.56A124.978 124.978 0 0 0 0 149.118h256c-.205-1.891-.449-3.77-.734-5.636l.019-.012Z"/>
+      <path fill="#202124" d="M194.59 113.712c5.122-3.41 5.867-11.3 1.661-17.62-4.203-6.323-11.763-8.682-16.883-5.273-5.122 3.41-5.868 11.3-1.662 17.621 4.203 6.322 11.764 8.682 16.883 5.272ZM78.518 108.462c4.206-6.321 3.46-14.21-1.662-17.62-5.123-3.41-12.68-1.05-16.886 5.27-4.203 6.323-3.458 14.212 1.662 17.622 5.122 3.41 12.683 1.05 16.886-5.272Z"/>
+    </svg>
+  );
+}
+
 export default function Download() {
   return (
-    <main className="relative min-h-screen gradient-hero overflow-hidden">
+    <main className="dark relative min-h-screen bg-[#050507] text-white overflow-hidden flex flex-col">
       <NavBar />
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[600px] gradient-glow animate-pulse-glow pointer-events-none" />
-      <div className="md:flex justify-between items-center">
-        <div className="grow justify-center hidden md:flex">
-          <div className="w-[30rem] h-[550px]">
-            <img className="w-full h-full object-contain" src='/assets/images/bv-tickets/iphone-ticket-1.png' alt="An iphone with the blacvolta app"  />
-          </div>
-        </div>
-        <div className="relative grow-[5] z-10 flex flex-col items-center justify-center min-h-screen px-6 md:px-2  py-12">
-          <div className="mb-8 p-5 rounded-xl bg-black/60 border border-border/50">
-            <Image alt="Blacvolta logo" className="aspect-[4/3] object-contain xl:h-auto xl:w-auto" width={60} height={60} src="/assets/images/logo.png" priority />
+
+      {/* Subtle ambient background glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1/4 left-1/4 -translate-x-1/2 w-[560px] h-[560px] rounded-full bg-blacvolta-gold/[0.06] blur-[120px]"
+      />
+
+      <section className="relative z-10 flex-1 flex items-center justify-center px-6 sm:px-10 pt-28 pb-20">
+        <div className="w-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 items-center gap-12 lg:gap-16">
+          {/* Left Column: Circular Backdrop + Dual Phone Mockup */}
+          <div className="flex items-center justify-center">
+            <div className="relative w-[300px] h-[300px] sm:w-[400px] sm:h-[400px] lg:w-[440px] lg:h-[440px] flex items-end justify-center">
+              {/* Circular glow backdrop (dark-theme counterpart to the reference circle) */}
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 rounded-full bg-gradient-to-tr from-[#141418] via-[#2a1f10] to-blacvolta-gold/45 border border-white/10 shadow-[0_0_90px_rgba(218,178,108,0.16)]"
+              />
+
+              {/* Circular clip container for overlapping phones */}
+              <div className="relative w-full h-full rounded-full overflow-hidden flex items-end justify-center">
+                {/* Back-left larger phone */}
+                <div className="relative z-10 w-[56%] h-[88%] -mr-10 translate-y-4 -rotate-3 drop-shadow-[0_24px_40px_rgba(0,0,0,0.75)]">
+                  <img
+                    src="/assets/images/bv-tickets/iphone-ticket-1.png"
+                    alt="BlacVolta app event discovery screen"
+                    className="w-full h-full object-contain object-bottom"
+                  />
+                </div>
+
+                {/* Front-right slightly smaller phone */}
+                <div className="relative z-20 w-[48%] h-[74%] -ml-6 translate-y-5 rotate-3 drop-shadow-[0_24px_40px_rgba(0,0,0,0.85)]">
+                  <img
+                    src="/assets/images/bv-tickets/iphone-ticket-4.png"
+                    alt="BlacVolta app digital ticket screen"
+                    className="w-full h-full object-contain object-bottom"
+                  />
+                </div>
+              </div>
+            </div>
           </div>
 
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white text-center mb-4 tracking-tight">
-            Download Our App
-          </h1>
-          <p className="text-lg md:text-xl text-gray-200 text-center max-w-md mb-12">
-            Experience the Blacvolta lifestyle app. Available now on iOS and Android.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4">
-            <StoreButton store="apple" href="https://apps.apple.com/in/app/blacvolta/id6745515524" />
-            <StoreButton store="google" href="https://play.google.com/store/apps/details?id=com.blacvolta.app&pcampaignid=web_share" />
+          {/* Right Column: Title, Description, Stacked Store & APK Buttons */}
+          <div className="w-full flex flex-col items-center lg:items-start text-center lg:text-left max-w-xl mx-auto lg:mx-0">
+            <p className="text-sm sm:text-base font-bold uppercase tracking-[0.2em] text-blacvolta-gold">
+              BlacVolta Mobile
+            </p>
+            <h1 className="mt-1.5 text-3xl sm:text-4xl lg:text-5xl font-extrabold uppercase tracking-tight text-white leading-[1.08]">
+              Download This App
+            </h1>
+            <p className="mt-4 text-sm sm:text-base text-zinc-400 leading-relaxed max-w-md">
+              Experience the BlacVolta lifestyle app. Discover curated events,
+              purchase BV Tickets with instant QR passes, and unlock perks on
+              iOS and Android.
+            </p>
+
+            {/* Stacked Store Buttons + Check-in App APK Button */}
+            <div className="mt-8 w-full sm:w-auto flex flex-col gap-3">
+              <StoreButton
+                store="apple"
+                href="https://apps.apple.com/in/app/blacvolta/id6745515524"
+                className="w-full sm:min-w-[280px] justify-start text-left px-6 py-3 rounded-lg bg-[#121216] hover:bg-[#1a1a20] hover:shadow-md"
+              />
+              <StoreButton
+                store="google"
+                href="https://play.google.com/store/apps/details?id=com.blacvolta.app&pcampaignid=web_share"
+                className="w-full sm:min-w-[280px] justify-start text-left px-6 py-3 rounded-lg bg-[#121216] hover:bg-[#1a1a20] hover:shadow-md"
+              />
+              <a
+                href={CHECKIN_APP_DOWNLOAD_URL}
+                download
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group w-full sm:min-w-[280px] flex items-center justify-start text-left gap-3 px-6 py-3 rounded-lg bg-[#121216] transition-all duration-300 ease-out backdrop-blur-sm"
+              >
+                <ApkIcon />
+                <div className="flex flex-col">
+                  <span className="text-[10px] uppercase tracking-wider text-muted-foreground font-medium">
+                    Android APK
+                  </span>
+                  <span className="text-base font-semibold text-foreground -mt-0.5">
+                    Blacvolta ticket checkin app
+                  </span>
+                </div>
+              </a>
+            </div>
+
+            <p className="mt-6 text-xs text-zinc-500">
+              Free download • No credit card required
+            </p>
           </div>
-          <div className="mt-6">
-            <a
-              href={CHECKIN_APP_DOWNLOAD_URL}
-              download
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex items-center justify-center gap-3 px-8 py-3.5 underline  text-foreground font-semibold text-white"
-            >
-              <DownloadIcon className="w-5 h-5 text-white group-hover:text-primary transition-colors duration-300" aria-hidden="true" />
-              <span>Get the blacvolta ticket checkin app</span>
-            </a>
-          </div>
-          <p className="mt-16 text-sm text-gray-300">
-            Free download • No credit card required
-          </p>
         </div>
-      </div>
+      </section>
+
       <Footer />
     </main>
-  )
+  );
 }

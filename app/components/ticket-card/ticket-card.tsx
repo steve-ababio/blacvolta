@@ -4,7 +4,6 @@ import { useState } from "react";
 import { Minus, Plus } from "lucide-react";
 import { Ticket } from "@/app/types/types";
 import { formatCurrency, formatDateWithOrdinal } from "@/app/utils/utils";
-import QrCodeSvg from "../qr-code/qr-code";
 import TicketQrModal from "./ticket-qr-modal";
 
 interface TicketCardProps {
@@ -24,10 +23,28 @@ interface TicketCardProps {
 }
 
 const ACCENT_PALETTE = [
-  { stripBg: "#8CE02C", stripText: "#111810" }, // Lime green (1st ticket)
-  { stripBg: "#A8C4DC", stripText: "#111827" }, // Powder blue (2nd ticket)
-  { stripBg: "#E6C275", stripText: "#14110A" }, // BlacVolta gold (3rd ticket)
+  { stripBg: "#8CE02C", stripText: "#111810" }, // Lime green
+  { stripBg: "#A8C4DC", stripText: "#111827" }, // Powder blue
+  { stripBg: "#E6C275", stripText: "#14110A" }, // BlacVolta gold
+  { stripBg: "#F48FB1", stripText: "#1F1017" }, // Rose pink
+  { stripBg: "#5EEAD4", stripText: "#0B1F1C" }, // Mint teal
+  { stripBg: "#FDA47E", stripText: "#231209" }, // Warm coral
+  { stripBg: "#C4B5FD", stripText: "#171126" }, // Soft violet
+  { stripBg: "#FDE047", stripText: "#1C1906" }, // Bright amber
+  { stripBg: "#7DD3FC", stripText: "#0B1B26" }, // Sky cyan
+  { stripBg: "#FCA5A5", stripText: "#240E0E" }, // Salmon red
 ];
+
+function getTicketAccent(index: number) {
+  if (index < ACCENT_PALETTE.length) {
+    return ACCENT_PALETTE[index];
+  }
+  const hue = Math.round(((index * 137.508) % 360 + 360) % 360);
+  return {
+    stripBg: `hsl(${hue}, 76%, 68%)`,
+    stripText: "#111827",
+  };
+}
 
 const BARCODE_WIDTHS = [2, 1, 3, 1, 2, 1, 1, 3, 2, 1, 2, 3, 1, 1, 2, 1, 3, 2, 1, 2, 1, 1, 3, 2];
 
@@ -59,9 +76,8 @@ const TicketCard = ({
   const isLowStock = availabilityPercentage <= 20 && ticket.quantity_available > 0;
   const isSoldOut = Boolean(ticket.is_sold_out) || ticket.quantity_available <= 0;
 
-  const accent = ACCENT_PALETTE[accentIndex % ACCENT_PALETTE.length];
+  const accent = getTicketAccent(accentIndex);
   const serialCode = ticket.sku || String(ticket.ticket_type_id || ticket.id).padStart(10, "0");
-  const previewQrValue = `blacvolta://event/${checkoutEventId || eventRef || eventId}/ticket/${ticket.id}`;
 
   const setQuantity = (next: number) => {
     const clamped = Math.min(Math.max(1, maxQuantity || 1), Math.max(1, next));
@@ -203,8 +219,8 @@ const TicketCard = ({
 
         {/* Right Black Stub */}
         <div className="w-full sm:w-[220px] md:w-[235px] shrink-0 bg-[#0B0B0D] text-white p-4 sm:p-5 flex flex-col justify-between gap-4">
-          {/* Stub Top: Accent Bar + Serial */}
-          <div className="flex items-start justify-end gap-3">
+          {/* Stub Top: Accent Bar + Serial (desktop/tablet only) */}
+          <div className="hidden sm:flex items-start justify-end gap-3">
             <div className="text-right space-y-1 min-w-0">
               <div className="flex items-center justify-end gap-1.5">
                 <span
@@ -221,18 +237,8 @@ const TicketCard = ({
             </div>
           </div>
 
-          {/* Stub Middle: QR Code on mobile / Barcode on sm+ + Vertical Meta + Quantity Widget */}
+          {/* Stub Middle: Barcode + Ticket/Time (sm+ only) & Quantity Widget */}
           <div className="flex items-center justify-between gap-3">
-            {/* Mobile QR Code */}
-            <div className="sm:hidden shrink-0">
-              <QrCodeSvg
-                value={previewQrValue}
-                size={44}
-                bgColor="transparent"
-                fgColor="#FFFFFF"
-              />
-            </div>
-
             {/* Decorative Ticket Barcode matching the reference stub on sm+ */}
             <div
               aria-hidden="true"
@@ -247,8 +253,8 @@ const TicketCard = ({
               ))}
             </div>
 
-            <div className="flex-1 flex flex-col items-end gap-2">
-              <div className="text-right leading-tight">
+            <div className="flex-1 flex flex-col sm:items-end gap-2">
+              <div className="hidden sm:block text-right leading-tight">
                 <p className="text-[11px] font-semibold text-white truncate max-w-[130px]">
                   {ticket.name}
                 </p>
@@ -260,28 +266,33 @@ const TicketCard = ({
               </div>
 
               {!isSoldOut && (
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setQuantity(quantity - 1)}
-                    disabled={quantity <= 1}
-                    aria-label={`Decrease ${ticket.name} quantity`}
-                    className="w-7 h-7 rounded-full border border-white/25 flex items-center justify-center text-white hover:bg-white/10 disabled:opacity-35 transition-colors"
-                  >
-                    <Minus className="w-3.5 h-3.5" />
-                  </button>
-                  <span className="w-6 text-center text-sm font-bold text-white tabular-nums">
-                    {quantity}
+                <div className="flex items-center justify-between sm:justify-end w-full gap-2">
+                  <span className="sm:hidden text-xs font-medium uppercase tracking-wider text-zinc-400">
+                    Quantity
                   </span>
-                  <button
-                    type="button"
-                    onClick={() => setQuantity(quantity + 1)}
-                    disabled={quantity >= maxQuantity}
-                    aria-label={`Increase ${ticket.name} quantity`}
-                    className="w-7 h-7 rounded-full border border-white/25 flex items-center justify-center text-white hover:bg-white/10 disabled:opacity-35 transition-colors"
-                  >
-                    <Plus className="w-3.5 h-3.5" />
-                  </button>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setQuantity(quantity - 1)}
+                      disabled={quantity <= 1}
+                      aria-label={`Decrease ${ticket.name} quantity`}
+                      className="w-8 h-8 sm:w-7 sm:h-7 rounded-full border border-white/25 flex items-center justify-center text-white hover:bg-white/10 disabled:opacity-35 transition-colors"
+                    >
+                      <Minus className="w-3.5 h-3.5" />
+                    </button>
+                    <span className="w-6 text-center text-sm font-bold text-white tabular-nums">
+                      {quantity}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setQuantity(quantity + 1)}
+                      disabled={quantity >= maxQuantity}
+                      aria-label={`Increase ${ticket.name} quantity`}
+                      className="w-8 h-8 sm:w-7 sm:h-7 rounded-full border border-white/25 flex items-center justify-center text-white hover:bg-white/10 disabled:opacity-35 transition-colors"
+                    >
+                      <Plus className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
                 </div>
               )}
             </div>

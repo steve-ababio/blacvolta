@@ -381,7 +381,7 @@ export default function MyTicketsClient() {
                 </button>
               </div>
             ) : (
-              <div className="flex flex-col gap-6 max-w-3xl md:mx-auto pb-10 sm:pb-0">
+              <div className="flex flex-col gap-6 max-w-3xl md:mx-auto pb-24 sm:pb-0">
                 {filteredTickets.map((ticket) => {
                   const badge = getStatusBadge(ticket);
                   const {
@@ -406,13 +406,7 @@ export default function MyTicketsClient() {
                     (ticket.event?.id
                       ? eventImagesById[ticket.event.id]
                       : undefined) ||
-                    "/assets/images/hero.jpeg";
-                  const ticketNumberParts = ticket.ticket_number.split("-");
-                  const leftCode =
-                    ticketNumberParts[0] || `BV${ticket.id}`;
-                  const rightCode =
-                    ticketNumberParts.slice(1).join("-") ||
-                    String(ticket.purchase_id);
+                    "/assets/images/event-default.png";
 
                   return (
                     <article
@@ -463,7 +457,7 @@ export default function MyTicketsClient() {
                             src={eventImage}
                             alt={ticket.event?.title || "BlacVolta Event"}
                             onError={(e) => {
-                              e.currentTarget.src = "/assets/images/hero.jpeg";
+                              e.currentTarget.src = "/assets/images/event-default.png";
                             }}
                             className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                           />
@@ -510,7 +504,7 @@ export default function MyTicketsClient() {
                             {badge.label}
                           </span>
 
-                          <div className="text-right leading-none">
+                          <div className="text-right leading-none flex md:block gap-2">
                             <p className="text-2xl sm:text-[28px] font-light tracking-tight text-neutral-800 lowercase">
                               {month}
                             </p>
@@ -571,42 +565,48 @@ export default function MyTicketsClient() {
                         </div>
                       </div>
 
-                      {/* Perforated Tear Line + Right Barcode Stub */}
-                      <div className="relative border-t sm:border-t-0 sm:border-l border-dashed border-neutral-400 sm:w-[132px] shrink-0 px-5 py-4 sm:px-4 sm:py-5 flex sm:flex-row items-center justify-between gap-3 bg-white">
-                        {/* Vertical Ticket Code Line matching "B12 ——— 56218" */}
-                        <div className="flex sm:flex-col items-center justify-center gap-1.5 text-[10px] font-mono text-neutral-600 sm:h-36">
-                          <span className="sm:-rotate-90 whitespace-nowrap truncate max-w-[64px]">
-                            {leftCode}
-                          </span>
-                          <span className="w-6 h-[1px] sm:w-[1px] sm:h-6 bg-neutral-400" />
-                          <span className="sm:-rotate-90 whitespace-nowrap truncate max-w-[64px]">
-                            {rightCode}
-                          </span>
+                      {/* Perforated Tear Line + Right Barcode / Mobile QR Stub */}
+                      <div className="relative border-t sm:border-t-0 sm:border-l border-dashed border-neutral-400 sm:w-[140px] shrink-0 px-5 py-4 sm:px-4 sm:py-5 flex items-center justify-between gap-3 bg-white">
+                        {/* Mobile: Full Ticket Code on the left of the QR Code */}
+                        <div className="sm:hidden flex items-center justify-between w-full gap-4">
+                          <div className="min-w-0">
+                            <p className="text-[10px] uppercase tracking-wider text-neutral-500 font-medium">
+                              Ticket Code
+                            </p>
+                            <p className="text-xs font-mono font-semibold text-[#111111] break-all mt-0.5 select-all">
+                              {ticket.ticket_number}
+                            </p>
+                          </div>
+                          <div className="shrink-0">
+                            <QrCodeSvg
+                              value={
+                                ticket.qr_code?.qr_code_data ||
+                                ticket.ticket_number
+                              }
+                              size={64}
+                              bgColor="transparent"
+                              fgColor="#111111"
+                            />
+                          </div>
                         </div>
 
-                        {/* QR Code on mobile, Vertical Barcode on sm+ */}
-                        <div className="sm:hidden shrink-0">
-                          <QrCodeSvg
-                            value={
-                              ticket.qr_code?.qr_code_data ||
-                              ticket.ticket_number
-                            }
-                            size={64}
-                            bgColor="transparent"
-                            fgColor="#111111"
-                          />
-                        </div>
-                        <div
-                          aria-hidden="true"
-                          className="hidden sm:flex flex-col justify-between gap-[2px] w-14 h-36 py-1 pr-1"
-                        >
-                          {BARCODE_BARS.map((heightPx, idx) => (
-                            <span
-                              key={idx}
-                              className="block w-full bg-[#111111]"
-                              style={{ height: `${heightPx}px` }}
-                            />
-                          ))}
+                        {/* Desktop: Ticket Code on the left of the Vertical Barcode */}
+                        <div className="hidden sm:flex items-center justify-between w-full gap-2">
+                          <div className="flex items-center justify-center h-36 [writing-mode:vertical-rl] rotate-180 text-[10px] font-mono tracking-wider text-neutral-700 whitespace-nowrap select-all">
+                            {ticket.ticket_number}
+                          </div>
+                          <div
+                            aria-hidden="true"
+                            className="flex flex-col justify-between gap-[2px] w-14 h-36 py-1 pr-1 shrink-0"
+                          >
+                            {BARCODE_BARS.map((heightPx, idx) => (
+                              <span
+                                key={idx}
+                                className="block w-full bg-[#111111]"
+                                style={{ height: `${heightPx}px` }}
+                              />
+                            ))}
+                          </div>
                         </div>
                       </div>
                     </article>

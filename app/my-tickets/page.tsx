@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import MyTicketsClient from "./components/my-tickets-client";
+import NavBar from "../components/navbar/navbar";
+import Footer from "../components/footer/footer";
 
 export const metadata: Metadata = {
   title: "My Tickets",
@@ -7,5 +9,11 @@ export const metadata: Metadata = {
 };
 
 export default function MyTicketsPage() {
-  return <MyTicketsClient />;
+  return(
+    <main className="min-h-screen">
+      <NavBar />
+      <MyTicketsClient />
+      <Footer />
+    </main>
+  )
 }

@@ -211,18 +211,42 @@ export default function EventDetailFooter({
 
     setInterestLoading(true);
     try {
-      const res = interested
-        ? await api.delete<{
-            success: boolean;
-            data?: { interested?: boolean; interested_count?: number };
-          }>(`/api/events/${id}/interest`)
-        : await api.post<{
+      let res;
+      if (interested) {
+        res = await api.delete<{
+          success: boolean;
+          data?: { interested?: boolean; interested_count?: number };
+        }>(`/api/events/${id}/interest`);
+      } else {
+        try {
+          res = await api.post<{
             success: boolean;
             data?: { interested?: boolean; interested_count?: number };
           }>(`/api/events/${id}/interest`);
-      if (res.data?.success && res.data.data) {
-        setInterested(Boolean(res.data.data.interested));
-        setInterestedCount(Number(res.data.data.interested_count ?? 0));
+        } catch (postErr) {
+          const status = (postErr as AxiosError)?.response?.status;
+          if (status === 404 || status === 405) {
+            res = await api.get<{
+              success: boolean;
+              data?: { interested?: boolean; interested_count?: number };
+            }>(`/api/events/${id}/interest`);
+          } else {
+            throw postErr;
+          }
+        }
+      }
+      if (res.data?.success) {
+        if (res.data.data && typeof res.data.data.interested !== "undefined") {
+          setInterested(Boolean(res.data.data.interested));
+          if (typeof res.data.data.interested_count !== "undefined") {
+            setInterestedCount(Number(res.data.data.interested_count));
+          }
+        } else {
+          setInterested(!interested);
+          setInterestedCount((prev) =>
+            interested ? Math.max(0, prev - 1) : prev + 1
+          );
+        }
       }
     } catch (err) {
       const axiosErr = err as AxiosError<{ message?: string; error?: string }>;
@@ -362,25 +386,39 @@ export default function EventDetailFooter({
     rsvpState?.confirmation_code ||
     `blacvolta://rsvp/${id}`;
 
+  const showTicketsHeading =
+    ticketList.length > 0 || (normalizedType === "external" && Boolean(externalUrl));
+  const showTicketsSection =
+    showTicketsHeading ||
+    normalizedType === "free" ||
+    (normalizedType === "rsvp" && ticketList.length === 0);
+
   return (
-    <section className="px-3">
+    <section className="space-y-6">
       {/* Tickets / Event Action Section */}
-      <div className="py-4">
-        <h2 className="text-white text-[24px] font-semibold mb-4">Tickets</h2>
+      {showTicketsSection && (
+        <div>
+          {showTicketsHeading && (
+            <h2 className="text-white text-xl font-bold font-kamerik mb-4 text-left">
+              Tickets
+            </h2>
+          )}
 
         {normalizedType === "external" && externalUrl ? (
-          <a
-            href={externalUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-white text-black font-semibold hover:bg-zinc-200 transition-colors"
-          >
-            <TicketIcon className="w-4 h-4" />
-            <span>Buy ticket</span>
-            <ExternalLink className="w-4 h-4" />
-          </a>
+          <div className="rounded-3xl bg-[#1c1c21] p-6">
+            <a
+              href={externalUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-white text-black font-semibold hover:bg-blacvolta-gold transition-colors"
+            >
+              <TicketIcon className="w-4 h-4" />
+              <span>Buy ticket</span>
+              <ExternalLink className="w-4 h-4" />
+            </a>
+          </div>
         ) : normalizedType === "free" ? (
-          <div className="space-y-3 rounded-2xl border border-white/15 bg-white/[0.03] p-5">
+          <div className="space-y-3 rounded-3xl bg-[#1c1c21] p-6">
             <div className="flex flex-wrap items-center gap-3">
               <button
                 type="button"
@@ -389,7 +427,7 @@ export default function EventDetailFooter({
                 className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-sm transition-colors ${
                   interested
                     ? "bg-white text-black hover:bg-zinc-200"
-                    : "bg-white/10 text-white border border-white/20 hover:bg-white/20"
+                    : "bg-white/[0.08] text-white hover:bg-white/[0.15]"
                 }`}
               >
                 {interestLoading ? (
@@ -405,7 +443,7 @@ export default function EventDetailFooter({
 
               <a
                 href={`https://api.blacvolta.com/api/events/${id}/calendar.ics`}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-white/20 text-sm text-white hover:bg-white/10 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/[0.08] text-sm text-white hover:bg-white/[0.15] transition-colors"
               >
                 <Calendar className="w-4 h-4" />
                 <span>Add to calendar (.ics)</span>
@@ -415,7 +453,7 @@ export default function EventDetailFooter({
                 href={`https://api.blacvolta.com/api/events/${id}/calendar/google`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-white/20 text-sm text-white hover:bg-white/10 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/[0.08] text-sm text-white hover:bg-white/[0.15] transition-colors"
               >
                 <ExternalLink className="w-4 h-4" />
                 <span>Google Calendar</span>
@@ -433,7 +471,7 @@ export default function EventDetailFooter({
             )}
           </div>
         ) : normalizedType === "rsvp" && ticketList.length === 0 ? (
-          <div className="space-y-3 rounded-2xl border border-white/15 bg-white/[0.03] p-5">
+          <div className="space-y-3 rounded-3xl bg-[#1c1c21] p-6">
             <div className="flex flex-wrap items-center gap-3">
               <button
                 type="button"
@@ -455,7 +493,7 @@ export default function EventDetailFooter({
                 <button
                   type="button"
                   onClick={() => setIsRsvpPassOpen(true)}
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-white/20 text-white text-sm font-medium hover:bg-white/10 transition-colors"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/[0.08] text-white text-sm font-medium hover:bg-white/[0.15] transition-colors"
                 >
                   <QrCode className="w-4 h-4" />
                   <span>Show QR Pass</span>
@@ -499,7 +537,7 @@ export default function EventDetailFooter({
             </div>
 
             {activePaidTickets.length > 1 && multiOrderTotalQty > 0 && (
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl bg-white/[0.04] p-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl bg-[#1c1c21] p-5">
                 <div>
                   <p className="text-sm font-semibold text-white">
                     Combined Order ({multiOrderTotalQty}{" "}
@@ -520,29 +558,76 @@ export default function EventDetailFooter({
             )}
           </div>
         )}
-      </div>
+        </div>
+      )}
 
       {/* About this event */}
-      <div className="px-[10px]">
-        {description.length > 0 && (
-          <>
-            <h2 className="font-kamerik pt-[20px] pb-[5px] text-slate-200 font-bold text-[20px]">
-              About this event
-            </h2>
-            <p className="text-sm font-normal text-[#9A9A9A]">{description}</p>
-          </>
-        )}
-      </div>
+      {description.length > 0 && (
+        <div className="rounded-3xl bg-[#1c1c21] p-6 sm:p-7 text-left">
+          <h2 className="font-kamerik text-white font-bold text-lg sm:text-xl mb-3">
+            About this event
+          </h2>
+          <p className="text-sm sm:text-[15px] leading-relaxed font-normal text-zinc-300 whitespace-pre-line">
+            {description}
+          </p>
+        </div>
+      )}
 
       {/* Location Map */}
-      <div className="px-[10px] mt-4">
-        <GoogleMap lat={lat} lng={long} venue={venue} mapUrl={mapUrl} />
+      {(venue || (lat && long) || mapUrl) && (
+        <div className="rounded-3xl bg-[#1c1c21] p-4 sm:p-5">
+          <GoogleMap lat={lat} lng={long} venue={venue} mapUrl={mapUrl} />
+        </div>
+      )}
+
+      {/* Desktop Quick Actions (borderless cards) */}
+      <div className="hidden sm:grid sm:grid-cols-4 gap-3">
+        <button
+          type="button"
+          onClick={() => makeInquiry()}
+          className="flex flex-col items-center justify-center gap-2 rounded-2xl bg-[#1c1c21] hover:bg-[#24242b] p-4 text-xs font-medium text-zinc-200 hover:text-white transition-colors"
+        >
+          <ListFilter className="h-5 w-5 text-blacvolta-gold" strokeWidth={1.75} />
+          <span>Inquiry</span>
+        </button>
+        <button
+          type="button"
+          onClick={(e) =>
+            addToCalender(e, { eventDate, eventName, eventTime, venue, description })
+          }
+          className="flex flex-col items-center justify-center gap-2 rounded-2xl bg-[#1c1c21] hover:bg-[#24242b] p-4 text-xs font-medium text-zinc-200 hover:text-white transition-colors"
+        >
+          <Calendar className="h-5 w-5 text-blacvolta-gold" strokeWidth={1.75} />
+          <span>Add to calendar</span>
+        </button>
+        <button
+          type="button"
+          onClick={(e) => downloadEventFlyer(e, flyerImagePath)}
+          disabled={downloading}
+          className="flex flex-col items-center justify-center gap-2 rounded-2xl bg-[#1c1c21] hover:bg-[#24242b] p-4 text-xs font-medium text-zinc-200 hover:text-white transition-colors disabled:opacity-60"
+        >
+          {downloading ? (
+            <Loader2 className="h-5 w-5 animate-spin text-blacvolta-gold" />
+          ) : (
+            <Download className="h-5 w-5 text-blacvolta-gold" strokeWidth={1.75} />
+          )}
+          <span>Download Flyer</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => handleShare()}
+          className="flex flex-col items-center justify-center gap-2 rounded-2xl bg-[#1c1c21] hover:bg-[#24242b] p-4 text-xs font-medium text-zinc-200 hover:text-white transition-colors"
+        >
+          <Share2 className="h-5 w-5 text-blacvolta-gold" strokeWidth={1.75} />
+          <span>Share</span>
+        </button>
       </div>
 
-      <div className="mt-4">
+      {/* Mobile Show More trigger */}
+      <div className="sm:hidden">
         <button
           onClick={() => setIsOpen(true)}
-          className="px-6 py-3 mb-5 font-semibold rounded-md bg-white text-black w-full shadow-2xl hover:opacity-90 transition"
+          className="px-6 py-3 mb-5 font-semibold rounded-2xl bg-white text-black w-full hover:opacity-90 transition"
         >
           Show More
         </button>

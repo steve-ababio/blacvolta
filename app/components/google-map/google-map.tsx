@@ -73,7 +73,7 @@ export default function LocationMap({
 
   return (
     <div className="space-y-2">
-      <div className="relative w-full h-[360px] sm:h-[400px] overflow-hidden rounded-2xl border border-white/15 bg-neutral-900 shadow-lg">
+      <div className="relative w-full h-[360px] sm:h-[400px] overflow-hidden rounded-2xl bg-[#18181c] shadow-[0_18px_50px_rgba(0,0,0,0.45)]">
         {hasCoords && !useIframeFallback ? (
           <Map
             key={`${parsedLat}-${parsedLng}`}

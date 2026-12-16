@@ -3,7 +3,7 @@ import { unstable_noStore } from "next/cache";
 import PodcastStations from "@/app/components/podcaststations/podcaststations";
 import Home from "@/app/components/home/home";
 import Footer from "@/app/components/footer/footer";
-import CalenderModal from "@/app/components/calendar/calendar";
+import UpcomingEvents from "@/app/components/upcoming-events/upcoming-events";
 import Editorials from "@/app/components/editorialposts/editorialposts";
 import Ads from "../components/ads/upcomingevent";
 import AdBanner from "../components/ads/ad-banner";
@@ -19,7 +19,7 @@ export default async function HomePage() {
       <div className="py-5 mt-5">
         <video src={`${FILE_BASE_URL}bv-card-motion.mp4`} className="w-full h-auto md:h-[450px] object-contain" autoPlay loop muted></video>
       </div>
-      <CalenderModal />
+      <UpcomingEvents />
       {/* <Ads /> */}
       <Partners type={PartnerType.BV_HOME} />
       <PodcastStations />

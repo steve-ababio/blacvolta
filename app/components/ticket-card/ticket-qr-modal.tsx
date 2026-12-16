@@ -17,7 +17,7 @@ import {
 } from "lucide-react";
 import api from "@/app/lib/axios";
 import { Ticket, TicketResponse } from "@/app/types/types";
-import { formatCurrency, getAccessToken } from "@/app/utils/utils";
+import { extractTicketQrValue, formatCurrency, getAccessToken } from "@/app/utils/utils";
 import { loadPaystackInline } from "@/app/utils/paystack-popup";
 import QrCodeSvg from "@/app/components/qr-code/qr-code";
 
@@ -208,14 +208,6 @@ export default function TicketQrModal({
   }, [isOpen, primaryItem?.ticket.id, primaryItem?.quantity]);
 
   useEffect(() => {
-    const originalOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = originalOverflow;
-    };
-  }, []);
-
-  useEffect(() => {
     if (!isOpen) {
       setError(null);
       setStatusMessage(null);
@@ -229,7 +221,7 @@ export default function TicketQrModal({
 
     const scrollY = window.scrollY;
     const prevHtmlOverflow = document.documentElement.style.overflow;
-    const prevBodyOverflow = document.body.style.overflow;
+    const prevBodyOverflow = "auto"
     const prevBodyPosition = document.body.style.position;
     const prevBodyTop = document.body.style.top;
     const prevBodyWidth = document.body.style.width;
@@ -644,8 +636,7 @@ export default function TicketQrModal({
   const qrValue =
     mode === "pass"
       ? passQrData || `blacvolta://rsvp/${eventId}`
-      : activeIssuedTicket?.qr_code?.qr_code_data ||
-        activeIssuedTicket?.ticket_number ||
+      : (activeIssuedTicket ? extractTicketQrValue(activeIssuedTicket) : "") ||
         initializedOrder?.paystack_reference ||
         `blacvolta://event/${checkoutEventId}/ticket/${primaryItem?.ticket.id ?? "order"}?qty=${totalQuantity}`;
   const previewAmount =
@@ -674,7 +665,7 @@ export default function TicketQrModal({
         }
       }}
     >
-      <div className="relative w-full max-w-[460px] rounded-none md:max-w-[360px] md:rounded-2xl h-dvh md:h-auto bg-[#0d0d10] text-white px-7 py-8 shadow-[0_24px_80px_rgba(0,0,0,0.85)] my-auto">
+      <div className="relative w-full max-w-[460px] rounded-none md:max-w-[450px] md:rounded-2xl h-dvh md:h-auto bg-[#0d0d10] text-white px-7 py-8 shadow-[0_24px_80px_rgba(0,0,0,0.85)] my-auto">
         {/* Close button */}
         <button
           type="button"
@@ -689,7 +680,7 @@ export default function TicketQrModal({
         {/* Top center QR code */}
         <div className="flex flex-col items-center mt-16 md:mt-8">
           <div className="p-2 rounded-xl bg-white shadow-lg">
-            <QrCodeSvg value={qrValue} size={240} />
+            <QrCodeSvg value={qrValue} size={320} className="w-full max-w-[320px] h-auto" />
           </div>
           <div
             aria-hidden="true"

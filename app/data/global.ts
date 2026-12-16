@@ -39,5 +39,9 @@ export const menuItems = [
         label: "ABOUT US",
         href: "/about"
     },
+    {
+        label: "MERCHANT",
+        href: "https://merchant.blacvolta.com/view=events"
+    },
 
 ]

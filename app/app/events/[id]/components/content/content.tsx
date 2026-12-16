@@ -31,15 +31,47 @@ export default function EventContent({id}:{id:string}){
     const time = formatDateTime(event.start_date,event.timezone);
     const numericEventId = String(event.template_id ?? event.parentId ?? event.id);
     const checkoutEventId = String(event.is_virtual_instance ? event.event_ref : event.id);
+    const organizerName = event.creator
+      ? [event.creator.first_name, event.creator.last_name]
+          .filter(Boolean)
+          .join(" ")
+          .trim()
+      : "";
+
     return (
-      <main className="bg-[rgb(22,22,22)] text-white min-h-dvh">
-        <EventHeader EventName={data.title}  />
-        <main className="w-[100%] max-w-[50rem] mx-auto">
-          <EventImage flyerImagePath={event.featured_image_url} title={event.title} />
-          <div className="p-[10px] ">
-              <h2 className="text-white hidden sm:block font-bold p-[10px] mb-8 font-kamerik text-[23px]">
+      <main className="bg-[#121215] text-white min-h-dvh pb-16">
+        <EventHeader
+          EventName={event.title ?? ""}
+          category={event.category || event.event_type_category}
+          ticketType={event.ticket_type}
+        />
+
+        <div className="w-full max-w-6xl mx-auto sm:px-6 lg:px-8 sm:pt-4">
+          <div className="grid grid-cols-1 lg:grid-cols-12 lg:gap-10 lg:items-start">
+            {/* Left Sticky Poster Showcase on Desktop */}
+            <div className="lg:col-span-5 lg:sticky lg:top-8">
+              <EventImage
+                flyerImagePath={event.featured_image_url}
+                title={event.title}
+              />
+            </div>
+
+            {/* Right Editorial Details, Tickets & Map */}
+            <div className="lg:col-span-7 px-4 sm:px-0 pt-6 lg:pt-0 space-y-6">
+              <div className="hidden sm:block space-y-3 text-left">
+                <h1 className="text-white font-bold font-kamerik text-3xl lg:text-4xl leading-tight tracking-tight">
                   {event.title}
-              </h2>
+                </h1>
+                {organizerName && (
+                  <p className="inline-flex items-center gap-2 rounded-full bg-[#1c1c21] px-3.5 py-1.5 text-xs font-medium text-zinc-300">
+                    <span className="text-zinc-400">Hosted by</span>
+                    <span className="font-semibold text-white">
+                      {organizerName}
+                    </span>
+                  </p>
+                )}
+              </div>
+
               <EventDetails
                 eventDate={eventdate}
                 venue={event.venue ?? event.location_string ?? ""}
@@ -47,27 +79,29 @@ export default function EventContent({id}:{id:string}){
                 ticketLink={event.external_url ?? ""}
                 mapUrl={event.google_maps_link}
               />
+
+              <EventDetailFooter
+                id={numericEventId}
+                checkoutEventId={checkoutEventId}
+                isVirtualInstance={Boolean(event.is_virtual_instance)}
+                description={event.description ?? ""}
+                flyerImagePath={event.featured_image_url}
+                eventDate={eventdate}
+                eventName={event.title}
+                eventTime={time}
+                venue={event.venue ?? event.location_string ?? ""}
+                phonenumber={event.contact_phone!}
+                lat={event.location?.latitude}
+                long={event.location?.longitude}
+                mapUrl={event.google_maps_link}
+                externalUrl={event.external_url}
+                tickets={event.tickets ?? []}
+                ticketType={event.ticket_type}
+                eventRef={event.event_ref}
+              />
+            </div>
           </div>
-          <EventDetailFooter 
-              id={numericEventId}
-              checkoutEventId={checkoutEventId}
-              isVirtualInstance={Boolean(event.is_virtual_instance)}
-              description={event.description ?? ""}
-              flyerImagePath={event.featured_image_url}
-              eventDate={eventdate}
-              eventName={event.title}
-              eventTime={time}
-              venue={event.venue ?? event.location_string ?? ""}
-              phonenumber={event.contact_phone!}
-              lat={event.location?.latitude}
-              long={event.location?.longitude}
-              mapUrl={event.google_maps_link}
-              externalUrl={event.external_url}
-              tickets={event.tickets ?? []}
-              ticketType={event.ticket_type}
-              eventRef={event.event_ref}
-          />
-        </main>
+        </div>
       </main>
     );
 }

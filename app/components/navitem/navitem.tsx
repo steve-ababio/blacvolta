@@ -25,15 +25,11 @@ export default function NavItem({
 }: NavItemProps) {
     const active = showPill !== undefined ? showPill : (isActive || isHovered);
     const textColor = active ? "text-white" : "text-zinc-300 hover:text-white";
-
-    return (
-        <Link 
-            className={`h-fit relative py-2 px-6 font-kamerik font-semibold rounded-full md:text-xs transition-colors duration-200 block ${textColor}`} 
-            href={href || ""}
-            onMouseEnter={onMouseEnter}
-            onMouseLeave={onMouseLeave}
-            onClick={onClick}
-        >
+    const resolvedHref = href || "";
+    const isExternal = /^https?:\/\//i.test(resolvedHref);
+    const linkClassName = `h-fit relative py-2 px-6 font-kamerik font-semibold rounded-full md:text-xs transition-colors duration-200 block ${textColor}`;
+    const innerContent = (
+        <>
             <span className="relative z-10">
                 {children}
             </span>
@@ -44,6 +40,32 @@ export default function NavItem({
                     transition={{ type: "spring", bounce: 0.15, duration: 0.5 }}
                 />
             )}
+        </>
+    );
+
+    if (isExternal) {
+        return (
+            <a
+                className={linkClassName}
+                href={resolvedHref}
+                onMouseEnter={onMouseEnter}
+                onMouseLeave={onMouseLeave}
+                onClick={onClick}
+            >
+                {innerContent}
+            </a>
+        );
+    }
+
+    return (
+        <Link 
+            className={linkClassName} 
+            href={resolvedHref}
+            onMouseEnter={onMouseEnter}
+            onMouseLeave={onMouseLeave}
+            onClick={onClick}
+        >
+            {innerContent}
         </Link>
     )
 }

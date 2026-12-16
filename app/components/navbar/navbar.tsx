@@ -10,6 +10,7 @@ import { useCart } from "@/app/context/cart-context";
 import { ShoppingBag } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import NavAuthControl from "@/app/components/navbar/nav-auth-control";
+import Link from "next/link";
 
 const SCROLL_THRESHOLD = 30;
 export default function NavBar(){  
@@ -17,21 +18,25 @@ export default function NavBar(){
     const [showmobilemenu,setShowMobileMenu] = useState(false);
     const pathname = usePathname();
     const { totalItems, setIsCartOpen } = useCart();
-    useEffect(function(){
-        if(window){
-            window.addEventListener("scroll",checkScrollDistance);
-        }
-        return function(){
-            window.removeEventListener("scroll",checkScrollDistance);
-        }
-    },[])
-    function checkScrollDistance(){
-        if(window.scrollY >= SCROLL_THRESHOLD){
-            setScrolledDistanceReached(true);
-        }else{
-            setScrolledDistanceReached(false);
-        }
-    }
+    useEffect(() => {
+        let rafId = 0;
+        const updateScroll = () => {
+            rafId = 0;
+            const reached = window.scrollY >= SCROLL_THRESHOLD;
+            setScrolledDistanceReached((prev) => (prev === reached ? prev : reached));
+        };
+        const onScroll = () => {
+            if (!rafId) {
+                rafId = window.requestAnimationFrame(updateScroll);
+            }
+        };
+        updateScroll();
+        window.addEventListener("scroll", onScroll, { passive: true });
+        return () => {
+            window.removeEventListener("scroll", onScroll);
+            if (rafId) window.cancelAnimationFrame(rafId);
+        };
+    }, []);
     function toggleMobileMenu(){
         setShowMobileMenu(!showmobilemenu);
     }
@@ -40,10 +45,10 @@ export default function NavBar(){
     }
     return (
         <nav className={`min-w-full fixed z-[100] top-0 left-0 h-[60px] md:h-auto  ${showmobilemenu ? 'xl:bg-transparent bg-bvprimary':''}  flex flex-col md:flex-row md:px-[2rem] justify-between
-            text-bvlight backdrop-blur ${scrolldistancereached ? 'bg-bvprimary py-[8px] lg:py-[5px] duration-300':''}
+            text-bvlight backdrop-blur transition-colors duration-200 ${scrolldistancereached ? 'bg-bvprimary py-[8px] lg:py-[5px]':''}
         `}>
             <header className={`self-center grow flex items-center w-full px-4 xl:w-auto lg:px-0 xl:block justify-between`}>
-                <Image alt="Blacvolta logo" className="aspect-[4/3] object-contain xl:h-auto xl:w-auto" width={60} height={60}  src="/assets/images/logo.png" priority />
+                <Link href="/home"><Image alt="Blacvolta logo" className="aspect-[4/3] object-contain xl:h-auto xl:w-auto" width={60} height={60}  src="/assets/images/logo.png" priority /></Link>
                 <div className="flex items-center gap-x-4">
                     {
                         pathname === "/merchandise" ? (

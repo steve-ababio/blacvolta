@@ -63,7 +63,7 @@ export default function Footer() {
     };
 
     return (
-        <footer className="relative overflow-hidden border-t border-neutral-800 bg-black text-neutral-400 font-kamerik">
+        <footer className="relative w-full shrink-0 overflow-hidden border-t border-neutral-800 bg-black text-neutral-400 font-kamerik">
             {/* Background image with abstract Starlink-style curves */}
             <div className="absolute inset-0 z-0 select-none pointer-events-none opacity-10">
                 <Image
@@ -84,7 +84,7 @@ export default function Footer() {
             {/* Subtle center-top radial glow */}
             <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[350px] h-[100px] bg-[#f47b25] opacity-[0.03] blur-[80px] rounded-full pointer-events-none z-10" />
 
-            <div className=" mx-8 px-6 md:px-12 pt-16 pb-8 relative z-10">
+            <div className="max-w-7xl mx-auto px-6 md:px-12 pt-16 pb-8 relative z-10">
                 {/* Main Content Grid */}
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-12">
 
@@ -103,7 +103,7 @@ export default function Footer() {
                             The Platform Behind Africa&apos;s Creative Economy. We curate, connect, and elevate African culture, nightlife, and lifestyle experiences.
                         </p>
                         {/* Social Icons */}
-                        <div className="flex items-center gap-3 mt-2">
+                        <div className="flex flex-wrap items-center gap-3 mt-2">
                             {socialLinks.map((social) => (
                                 <motion.a
                                     key={social.label}

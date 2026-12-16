@@ -18,7 +18,7 @@ import TicketQrModal from "@/app/components/ticket-card/ticket-qr-modal";
 import { useAuth } from "@/app/context/auth-context";
 import api from "@/app/lib/axios";
 import { TicketResponse } from "@/app/types/types";
-import { formatCurrency } from "@/app/utils/utils";
+import { extractTicketQrValue, formatCurrency } from "@/app/utils/utils";
 
 type FilterTab = "all" | "active" | "used" | "past";
 
@@ -246,10 +246,8 @@ export default function MyTicketsClient() {
   }
 
   return (
-    <div className="min-h-screen bg-[#050507] text-white flex flex-col font-kamerik">
-      <NavBar />
-
-      <main className="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 pt-28 pb-32 sm:pb-20">
+    <div className="font-kamerik">
+      <main className="w-full max-w-5xl mx-auto px-4 pt-28 pb-16 sm:pb-20">
         {!isAuthenticated ? (
           <div className="min-h-[60vh] flex items-center justify-center">
             <div className="w-full max-w-md rounded-2xl border border-white/10 bg-black/80 p-8 text-center shadow-2xl">
@@ -381,7 +379,7 @@ export default function MyTicketsClient() {
                 </button>
               </div>
             ) : (
-              <div className="flex flex-col gap-6 max-w-3xl md:mx-auto pb-24 sm:pb-0">
+              <div className="flex flex-col gap-6 max-w-3xl pb-4 sm:pb-0">
                 {filteredTickets.map((ticket) => {
                   const badge = getStatusBadge(ticket);
                   const {
@@ -411,7 +409,10 @@ export default function MyTicketsClient() {
                   return (
                     <article
                       key={ticket.id}
-                      onClick={() => setSelectedTicket(ticket)}
+                      onClick={() =>{ 
+                        setSelectedTicket(ticket);
+                        document.body.style.overflow = "hidden";
+                      }}
                       role="button"
                       tabIndex={0}
                       onKeyDown={(e) => {
@@ -420,7 +421,7 @@ export default function MyTicketsClient() {
                           setSelectedTicket(ticket);
                         }
                       }}
-                      className="group relative w-full bg-white text-[#111111] flex flex-col sm:flex-row overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.65)] cursor-pointer transition-transform duration-200 hover:-translate-y-0.5"
+                      className="group relative w-full bg-white text-[#111111] flex flex-col sm:flex-row overflow shadow-[0_20px_60px_rgba(0,0,0,0.65)] cursor-pointer transition-transform duration-200 hover:-translate-y-0.5"
                     >
                       {/* Corner & right-edge physical ticket punch cutouts */}
                       <span
@@ -579,12 +580,10 @@ export default function MyTicketsClient() {
                           </div>
                           <div className="shrink-0">
                             <QrCodeSvg
-                              value={
-                                ticket.qr_code?.qr_code_data ||
-                                ticket.ticket_number
-                              }
-                              size={64}
-                              bgColor="transparent"
+                              value={extractTicketQrValue(ticket)}
+                              size={76}
+                              marginSize={2}
+                              bgColor="#FFFFFF"
                               fgColor="#111111"
                             />
                           </div>
@@ -610,6 +609,7 @@ export default function MyTicketsClient() {
                         </div>
                       </div>
                     </article>
+                  
                   );
                 })}
               </div>
@@ -617,12 +617,9 @@ export default function MyTicketsClient() {
           </div>
         )}
       </main>
-
-      <Footer />
-
       <TicketQrModal
         isOpen={Boolean(selectedTicket)}
-        onClose={() => setSelectedTicket(null)}
+        onClose={() => {setSelectedTicket(null); document.body.style.overflow = "auto";}}
         title={selectedTicket?.ticket_type?.name || selectedTicket?.event?.title || "Event Ticket"}
         eventId={String(selectedTicket?.event?.id ?? "")}
         checkoutEventId={String(selectedTicket?.event?.id ?? "")}
@@ -636,10 +633,7 @@ export default function MyTicketsClient() {
             : undefined) ||
           null
         }
-        passQrData={
-          selectedTicket?.qr_code?.qr_code_data ||
-          selectedTicket?.ticket_number
-        }
+        passQrData={extractTicketQrValue(selectedTicket)}
         passSubtitle={selectedTicket?.ticket_number}
       />
     </div>

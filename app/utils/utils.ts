@@ -253,3 +253,28 @@ export function groupProducts(products: Product[]): GroupedProduct[] {
 export function formatLabel(val: string): string {
   return val.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
 }
+
+export function extractTicketQrValue(ticket: unknown): string {
+  if (!ticket || typeof ticket !== 'object') return '';
+  const t = ticket as Record<string, any>;
+  const candidate =
+    (typeof t.qr_code === 'string' ? t.qr_code : null) ??
+    t.qr_code?.qr_code_data ??
+    t.qr_code?.data ??
+    t.qr_code?.code ??
+    t.qr_code_data ??
+    (typeof t.qrCode === 'string' ? t.qrCode : null) ??
+    t.qrCode?.qrCodeData ??
+    t.qrCodeData ??
+    t.ticket_number ??
+    '';
+  if (typeof candidate === 'string') return candidate;
+  if (candidate && typeof candidate === 'object') {
+    try {
+      return JSON.stringify(candidate);
+    } catch {
+      return '';
+    }
+  }
+  return String(candidate || '');
+}

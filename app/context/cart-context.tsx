@@ -30,7 +30,7 @@ interface CartContextType {
 }
 
 const CART_TTL_MS = 1000 * 60 * 60 * 72;
-const ENCRYPTION_SECRET = process.env.NEXT_PUBLIC_CART_SECRET || "blacvolta_cart_secret_v1";
+const ENCRYPTION_SECRET = process.env.NEXT_PUBLIC_CART_SECRET ?? "";
 const VALID_CODES: Record<string, number> = {
   'SAVE10': 0.10,
   'SAVE20': 0.20,

@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
-import {Poppins,Asap } from "next/font/google";
 import {PrimeReactProvider} from "primereact/api";
-import {IBM_Plex_Sans} from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 import localFont from "next/font/local";
 import {APIProvider} from '@vis.gl/react-google-maps';
@@ -11,20 +9,22 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import { CartProvider } from "./context/cart-context";
 import { AuthProvider } from "./context/auth-context";
 
-const asap = Asap({
-  subsets:["latin"],
-  weight:["400","500","600"],
-  variable:"--font-asap"
+const asap = localFont({
+  src: "../public/fonts/asap-latin.woff2",
+  weight: "400 600",
+  variable: "--font-asap",
 });
-const ibmsans = IBM_Plex_Sans({
-  subsets:["latin"],
-  weight:["400","500",],
-  variable:"--font-ibmsans"
-})
-const poppins = Poppins({
-  subsets:["latin"],
-  weight:["400","600",],
-  variable:"--font-poppins"
+const ibmsans = localFont({
+  src: "../public/fonts/ibm-plex-sans-latin.woff2",
+  weight: "400 500",
+  variable: "--font-ibmsans",
+});
+const poppins = localFont({
+  src: [
+    { path: "../public/fonts/poppins-latin-400.woff2", weight: "400" },
+    { path: "../public/fonts/poppins-latin-600.woff2", weight: "600" },
+  ],
+  variable: "--font-poppins",
 });
 
 const kamericbook = localFont({

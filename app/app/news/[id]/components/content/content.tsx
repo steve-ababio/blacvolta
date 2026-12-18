@@ -6,6 +6,7 @@ import { ArrowLeft, Calendar, Clock } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import useSWR from "swr";
+import { HeroEntrance, HeroItem, ScrollParallax, ScrollReveal } from "@/app/components/motion/scroll-reveal";
 
 const fetcher = (url: string) => fetch(url).then((res) => res.json());
 export function ArticleContent({id}:{id:string}){
@@ -45,25 +46,31 @@ export function ArticleContent({id}:{id:string}){
           <button onClick={()=>{router.push("/editorials")}} className="flex justify-center items-center h-10 w-10 absolute top-4 left-5 z-50 rounded-full bg-white/10 backdrop-blur-sm">
             <ArrowLeft className="text-white h-6 w-6 "/>
           </button>
-          <img
-            src={imgSrc}
-            alt={article?.images[0]?.altText || "Article image"}
-            className="w-full h-full object-cover"
-          />
+          <ScrollParallax offset={35} scaleRange={[1.08, 1]} className="w-full h-full">
+            <img
+              src={imgSrc}
+              alt={article?.images[0]?.altText || "Article image"}
+              className="w-full h-full object-cover"
+            />
+          </ScrollParallax>
          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent" />
-         <div className="animate-fade-in-slow px-6 lg:px-10 absolute bottom-0" style={{ animationDelay: "150ms", animationFillMode: "forwards" }}>
+         <HeroEntrance className="px-6 lg:px-10 absolute bottom-0">
               {/* Category badge */}
-              <span className="inline-block rounded-full bg-accent px-3 py-1 text-accent-foreground text-xs font-semibold uppercase tracking-wider">
-                {article.category.name}
-              </span>
+              <HeroItem variant="clipUp">
+                <span className="inline-block rounded-full bg-accent px-3 py-1 text-accent-foreground text-xs font-semibold uppercase tracking-wider">
+                  {article.category.name}
+                </span>
+              </HeroItem>
 
               {/* Title */}
-              <h1 className="mt-5 font-heading max-w-5xl text-3xl font-bold leading-tight text-white md:text-4xl lg:text-5xl lg:leading-[1.1]">
-                {article.title}
-              </h1>
+              <HeroItem variant="cinematic">
+                <h1 className="mt-5 font-heading max-w-5xl text-3xl font-bold leading-tight text-white md:text-4xl lg:text-5xl lg:leading-[1.1]">
+                  {article.title}
+                </h1>
+              </HeroItem>
 
               {/* Meta */}
-              <div className="mt-6 flex flex-wrap items-center gap-4 text-sm text-[#b4b4b4] pb-6">
+              <HeroItem variant="rise" className="mt-6 flex flex-wrap items-center gap-4 text-sm text-[#b4b4b4] pb-6">
                 <span className="font-medium text-white">{article.writer.lastName}</span>
                 <span className="flex items-center gap-1.5">
                   <Calendar className="w-3.5 h-3.5 text-white" />
@@ -73,13 +80,13 @@ export function ArticleContent({id}:{id:string}){
                   <Clock className="w-3.5 h-3.5 text-white" />
                   {article.estimatedReadingTime} min read
                 </span>
-              </div>
-              </div>
+              </HeroItem>
+          </HeroEntrance>
           </div>
       </div>
 
       {/* Article content */}
-      <main className="mx-auto font-light max-w-3xl px-6 mt-8 mb-10 relative z-10">
+      <ScrollReveal variant="rise" className="mx-auto font-light max-w-3xl px-6 mt-8 mb-10 relative z-10">
         
           {/* Body */}
           {article.content ? (
@@ -93,7 +100,7 @@ export function ArticleContent({id}:{id:string}){
               <p className="text-muted-foreground italic">Full article coming soon.</p>
             </div>
           )}
-      </main>
+      </ScrollReveal>
 
       {/* Footer */}
       <Footer />

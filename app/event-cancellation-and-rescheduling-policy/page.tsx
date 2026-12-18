@@ -1,31 +1,36 @@
 import { Lock } from "lucide-react";
 import NavBar from "../components/navbar/navbar";
 import Footer from "../components/footer/footer";
+import { HeroEntrance, HeroItem, RevealSection, ScrollReveal } from "../components/motion/scroll-reveal";
 
 export default function EventCancellationAndReschedulingPolicy() {
     return (
         <main>
             <NavBar />
-            <div className="mb-6 mt-28 mx-auto text-center px-4">
-                <h1 className="text-4xl lg:text-5xl font-bold mb-4 text-termsaccent-foreground">
-                    BlacVolta Event Cancellation &amp; Rescheduling Policy
-                </h1>
-                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blacvolta-gold/10 text-blacvolta-gold text-sm font-medium mb-6">
-                    <Lock className="h-4 w-4" />
-                    Last Updated: September 2026
-                </div>
-            </div>
+            <HeroEntrance className="mb-6 mt-28 mx-auto text-center px-4">
+                <HeroItem variant="cinematic">
+                    <h1 className="text-4xl lg:text-5xl font-bold mb-4 text-termsaccent-foreground">
+                        BlacVolta Event Cancellation &amp; Rescheduling Policy
+                    </h1>
+                </HeroItem>
+                <HeroItem variant="clipUp">
+                    <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blacvolta-gold/10 text-blacvolta-gold text-sm font-medium mb-6">
+                        <Lock className="h-4 w-4" />
+                        Last Updated: September 2026
+                    </div>
+                </HeroItem>
+            </HeroEntrance>
 
-            <div className="text-sm my-6 max-w-4xl mx-auto md:text-lg text-white font-normal px-4">
+            <ScrollReveal variant="rise" className="text-sm my-6 max-w-4xl mx-auto md:text-lg text-white font-normal px-4">
                 <p className="mb-3">
                     Event Organizers using BlacVolta are responsible for providing accurate event information and promptly notifying BlacVolta of cancellations, postponements and material changes.
                 </p>
                 <p>
                     This policy explains how those changes are handled.
                 </p>
-            </div>
+            </ScrollReveal>
 
-            <section className="max-w-4xl mx-auto mb-6 px-4">
+            <RevealSection className="max-w-4xl mx-auto mb-6 px-4">
                 <h1 className="text-[28px] text-white font-bold mb-5">
                     1. Organizer responsibility
                 </h1>
@@ -40,9 +45,9 @@ export default function EventCancellationAndReschedulingPolicy() {
                         Organizers are responsible for ensuring that event information—including date, time, location, lineup and admission requirements—is accurate.
                     </p>
                 </div>
-            </section>
+            </RevealSection>
 
-            <section className="max-w-4xl mx-auto mb-6 px-4">
+            <RevealSection className="max-w-4xl mx-auto mb-6 px-4">
                 <h1 className="text-[28px] text-white font-bold mb-5">
                     2. Event cancellations
                 </h1>
@@ -63,9 +68,9 @@ export default function EventCancellationAndReschedulingPolicy() {
                         The organizer must not continue selling tickets to an event it knows will not proceed.
                     </p>
                 </div>
-            </section>
+            </RevealSection>
 
-            <section className="max-w-4xl mx-auto mb-6 px-4">
+            <RevealSection className="max-w-4xl mx-auto mb-6 px-4">
                 <h1 className="text-[28px] text-white font-bold mb-5">
                     3. Who pays when an event is cancelled?
                 </h1>
@@ -83,9 +88,9 @@ export default function EventCancellationAndReschedulingPolicy() {
                         This should also form part of the separate BlacVolta Organizer Agreement.
                     </p>
                 </div>
-            </section>
+            </RevealSection>
 
-            <section className="max-w-4xl mx-auto mb-6 px-4">
+            <RevealSection className="max-w-4xl mx-auto mb-6 px-4">
                 <h1 className="text-[28px] text-white font-bold mb-5">
                     4. Holding ticket revenue
                 </h1>
@@ -109,9 +114,9 @@ export default function EventCancellationAndReschedulingPolicy() {
                         The amount available for settlement may therefore be calculated after accounting for applicable deductions.
                     </p>
                 </div>
-            </section>
+            </RevealSection>
 
-            <section className="max-w-4xl mx-auto mb-6 px-4">
+            <RevealSection className="max-w-4xl mx-auto mb-6 px-4">
                 <h1 className="text-[28px] text-white font-bold mb-5">
                     5. Rescheduled events
                 </h1>
@@ -126,9 +131,9 @@ export default function EventCancellationAndReschedulingPolicy() {
                         BlacVolta may then communicate those changes directly to ticket holders through the app, email, SMS, push notification or other available communication channels.
                     </p>
                 </div>
-            </section>
+            </RevealSection>
 
-            <section className="max-w-4xl mx-auto mb-6 px-4">
+            <RevealSection className="max-w-4xl mx-auto mb-6 px-4">
                 <h1 className="text-[28px] text-white font-bold mb-5">
                     6. Refund window for rescheduled events
                 </h1>
@@ -143,9 +148,9 @@ export default function EventCancellationAndReschedulingPolicy() {
                         After the communicated deadline passes, the ticket may remain valid for the rescheduled event but no longer qualify for a voluntary rescheduling refund, subject to applicable law.
                     </p>
                 </div>
-            </section>
+            </RevealSection>
 
-            <section className="max-w-4xl mx-auto mb-6 px-4">
+            <RevealSection className="max-w-4xl mx-auto mb-6 px-4">
                 <h1 className="text-[28px] text-white font-bold mb-5">
                     7. Significant event changes
                 </h1>
@@ -160,9 +165,9 @@ export default function EventCancellationAndReschedulingPolicy() {
                         Not every adjustment to an event will constitute a material change.
                     </p>
                 </div>
-            </section>
+            </RevealSection>
 
-            <section className="max-w-4xl mx-auto mb-6 px-4">
+            <RevealSection className="max-w-4xl mx-auto mb-6 px-4">
                 <h1 className="text-[28px] text-white font-bold mb-5">
                     8. Event postponement without a new date
                 </h1>
@@ -177,9 +182,9 @@ export default function EventCancellationAndReschedulingPolicy() {
                         BlacVolta may establish a reasonable deadline for the organizer to provide a replacement date. If that deadline passes without adequate resolution, BlacVolta may treat the event as cancelled for refund purposes where appropriate.
                     </p>
                 </div>
-            </section>
+            </RevealSection>
 
-            <section className="max-w-4xl mx-auto mb-6 px-4">
+            <RevealSection className="max-w-4xl mx-auto mb-6 px-4">
                 <h1 className="text-[28px] text-white font-bold mb-5">
                     9. Event cancellation after settlement
                 </h1>
@@ -191,9 +196,9 @@ export default function EventCancellationAndReschedulingPolicy() {
                         BlacVolta may require repayment of the relevant amount and, where permitted by the Organizer Agreement, may offset outstanding refund liabilities against future settlements owed to that organizer.
                     </p>
                 </div>
-            </section>
+            </RevealSection>
 
-            <section className="max-w-4xl mx-auto mb-6 px-4">
+            <RevealSection className="max-w-4xl mx-auto mb-6 px-4">
                 <h1 className="text-[28px] text-white font-bold mb-5">
                     10. Chargebacks
                 </h1>
@@ -208,9 +213,9 @@ export default function EventCancellationAndReschedulingPolicy() {
                         Fraudulent or duplicate chargebacks may result in account restrictions.
                     </p>
                 </div>
-            </section>
+            </RevealSection>
 
-            <section className="max-w-4xl mx-auto mb-6 px-4">
+            <RevealSection className="max-w-4xl mx-auto mb-6 px-4">
                 <h1 className="text-[28px] text-white font-bold mb-5">
                     11. Organizer failure or abandonment
                 </h1>
@@ -225,9 +230,9 @@ export default function EventCancellationAndReschedulingPolicy() {
                         This is an important protection for BlacVolta&apos;s reputation even though BlacVolta did not organize the underlying event.
                     </p>
                 </div>
-            </section>
+            </RevealSection>
 
-            <section className="max-w-4xl mx-auto mb-6 px-4">
+            <RevealSection className="max-w-4xl mx-auto mb-6 px-4">
                 <h1 className="text-[28px] text-white font-bold mb-5">
                     12. Communication with ticket holders
                 </h1>
@@ -239,7 +244,7 @@ export default function EventCancellationAndReschedulingPolicy() {
                         Customers are responsible for keeping the contact information associated with their BlacVolta account current.
                     </p>
                 </div>
-            </section>
+            </RevealSection>
 
             <Footer />
         </main>

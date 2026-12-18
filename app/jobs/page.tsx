@@ -7,45 +7,54 @@ import { JobResponsibilities } from "../components/job-responsibilities/job-resp
 import { JobList } from "../components/job-list/job-list";
 import { JobPreviewCard } from "./components/jobitem/preview-card/job-preview-card";
 import Footer from "../components/footer/footer";
+import { HeroEntrance, HeroItem, ScrollParallax, ScrollReveal, StaggerGroup, StaggerItem } from "../components/motion/scroll-reveal";
 
 export default function Jobs(){
     return(
             <main >
                 <NavBar />
-                <div className="min-h-screen bg-[#110F0D]">
-                <header className="relative h-[400px] md:h-[500px] lg:h-[600px] flex justify-center items-center overflow-hidden">
+                <div className="min-h-screen bg-transparent">
+                <header className="relative z-10 h-[400px] md:h-[500px] lg:h-[600px] flex justify-center items-center overflow-hidden">
                   {/* <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[600px] h-[400px] rounded-full bg-[#e8b346]/10 blur-[120px] pointer-events-none" /> */}
-                    <div className="absolute inset-0">
+                    <ScrollParallax offset={35} scaleRange={[1.08, 1]} className="absolute inset-0">
                         <img
                             src="/assets/images/about-hero-bg.jpg"
                             alt=""
                             className="w-full h-full object-cover opacity-40"
                         />
-                    </div>
+                    </ScrollParallax>
                 <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-background/40" />
             <div className="absolute inset-0 bg-gradient-to-r from-background/90 to-transparent" />
-                  <div className="relative mx-auto max-w-3xl px-6 pt-20 pb-16 space-y-4">
-                    <span className="inline-block rounded-full bg-[#e8b346]/15 px-4 py-1.5 text-sm font-medium text-[#e8b346]">
-                      Careers
-                    </span>
-                    <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[white] leading-[1.1]">
-                      Join Blacvolta
-                    </h1>
-                    <p className="text-[#938578] text-lg max-w-xl">
-                      Shape the future of culture-led marketing across Ghana and Africa. Explore open roles below.
-                    </p>
-                  </div>
+                  <HeroEntrance className="relative mx-auto max-w-3xl px-6 pt-20 pb-16 space-y-4">
+                    <HeroItem variant="clipUp">
+                      <span className="inline-block rounded-full bg-[#e8b346]/15 px-4 py-1.5 text-sm font-medium text-[#e8b346]">
+                        Careers
+                      </span>
+                    </HeroItem>
+                    <HeroItem variant="cinematic">
+                      <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[white] leading-[1.1]">
+                        Join Blacvolta
+                      </h1>
+                    </HeroItem>
+                    <HeroItem variant="rise">
+                      <p className="text-[#938578] text-lg max-w-xl">
+                        Shape the future of culture-led marketing across Ghana and Africa. Explore open roles below.
+                      </p>
+                    </HeroItem>
+                  </HeroEntrance>
                 </header>
           
                 <main className="mx-auto w-full px-3 md:px-6 pb-4 mb-20">
-                  <h2 className="text-white font-semibold text-4xl text-center mb-8">Available Jobs</h2>
-                  <div className="space-y-4 w-full grid justify-center grid-cols-[repeat(auto-fill,minmax(min(100%,420px),1fr))] ">
+                  <ScrollReveal variant="clipUp">
+                    <h2 className="text-white font-semibold text-4xl text-center mb-8">Available Jobs</h2>
+                  </ScrollReveal>
+                  <StaggerGroup staggerDelay={0.1} className="space-y-4 w-full grid justify-center grid-cols-[repeat(auto-fill,minmax(min(100%,420px),1fr))] ">
                     {jobsList.map((job) => (
-                      <div key={job.id} className="max-w-[420px] w-full">
+                      <StaggerItem key={job.id} variant="cinematic" className="max-w-[420px] w-full">
                         <JobPreviewCard  job={job} />
-                      </div>
+                      </StaggerItem>
                     ))}
-                  </div>
+                  </StaggerGroup>
                 </main>
                 <Footer />
               </div>

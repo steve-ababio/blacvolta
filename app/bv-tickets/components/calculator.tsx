@@ -1,7 +1,9 @@
+'use client';
 import { Button } from "@/app/components/ui/button";
 import { ArrowRight, Minus, Plus } from "lucide-react";
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { ScrollParallax, ScrollReveal } from "@/app/components/motion/scroll-reveal";
 
 export default function Calculator() {
   const [ticketPrice, setTicketPrice] = useState(250);
@@ -19,16 +21,22 @@ export default function Calculator() {
     return <p className={`mb-5 text-lg font-bold text-blacvolta-gold uppercase tracking-[0.24em]`}>{children}</p>;
   }
   return (
-    <section className="bg-[#0c0905] text-background">
+    <section className="bg-[#0c0905] text-background overflow-hidden">
       <div className="grid lg:grid-cols-2">
-        <div className="relative min-h-[420px] lg:min-h-[740px]">
-          <div>
+        <ScrollReveal variant="slideLeft" className="relative min-h-[420px] lg:min-h-[740px] overflow-hidden">
+          <div className="size-full">
             <div className="absolute inset-0 bg-gradient-to-r from-[#0c0905]/90 via-[#0c0905]/65 to-[#0c0905]/10" />
-            <img src="/assets/images/bv-tickets/ticket.jfif" alt="Friends sharing a vibrant dining experience" className="absolute inset-0 size-full object-cover" /><div className="absolute inset-0 bg-gradient-to-t from-[#0c0905]/65 to-transparent" />
-            <p className="absolute bottom-8 left-8 max-w-xs font-display text-3xl text-blacvolta-gold font-semibold uppercase leading-tight">Good experiences deserve a full house.</p></div>
+            <ScrollParallax offset={35} scaleRange={[1.08, 1]} className="absolute inset-0 size-full">
+              <img src="/assets/images/bv-tickets/ticket.jfif" alt="Friends sharing a vibrant dining experience" className="size-full object-cover" />
+            </ScrollParallax>
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0c0905]/65 to-transparent" />
+            <ScrollReveal variant="clipUp" delay={0.2}>
+              <p className="absolute bottom-8 left-8 max-w-xs font-display text-3xl text-blacvolta-gold font-semibold uppercase leading-tight z-10">Good experiences deserve a full house.</p>
+            </ScrollReveal>
           </div>
+        </ScrollReveal>
           
-        <div className="flex items-center px-5 py-16 md:px-14 lg:py-20">
+        <ScrollReveal variant="slideRight" delay={0.1} className="flex items-center px-5 py-16 md:px-14 lg:py-20">
           <div className="w-full max-w-xl">
             <Eyebrow light>Interactive 5% fee estimator</Eyebrow>
             <h2 className="font-display text-5xl font-extrabold uppercase text-white leading-[0.95] tracking-normal md:text-6xl">Know what<br />you&apos;ll make.</h2>
@@ -60,7 +68,7 @@ export default function Calculator() {
             </div>
             <Button asChild size="lg" className="mt-8 bg-blacvolta-gold text-black rounded-none px-10 py-5 font-bold hover:bg-blacvolta-gold"><Link href="http://merchant.blacvolta.com">List your event <ArrowRight size={17} /></Link></Button>
           </div>
-        </div>
+        </ScrollReveal>
       </div>
     </section>
   )

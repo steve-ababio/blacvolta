@@ -6,6 +6,7 @@ import ArticleCard from "../article-card/article-card";
 import { useEffect, useRef } from "react";
 import useSWRInfinite from "swr/infinite";
 import ArticleCardLoader from "@/app/components/article-card-loader/article-card-loader";
+import { ScrollReveal, StaggerGroup, StaggerItem } from "@/app/components/motion/scroll-reveal";
 
 const PAGE_SIZE = 10;
 
@@ -54,27 +55,31 @@ export default function EditorialList() {
     return () => observer.disconnect();
   }, [setSize, size, isValidating]);
 
-  if (isLoading) return <ArticleCardLoader size={3} />;
+  if (isLoading) return <ArticleCardLoader size={6} />;
 
   return (
-    <div className="px-[5%]">
+    <div className="px-4 md:px-14">
       {/* <CtaButton
         href="uploadeditorial"
         className="mt-12 mx-auto"
         label="CLICK HERE TO PUBLISH AN EDITORIAL"
       /> */}
 
-      <div className="justify-center md:items-start items-center grid grid-cols-1 max-w-full md:grid md:grid-cols-[repeat(auto-fit,350px)] py-12 gap-14">
-        {articles.length === 0 ? (
+      {articles.length === 0 ? (
+        <ScrollReveal variant="rise" className="py-12">
           <div className="text-white text-[18px] font-kamerik flex justify-center items-center gap-x-4">
             There are no editorials <FcKindle size={40} />
           </div>
-        ) : (
-          articles.map(article => (
-            <ArticleCard key={article.id} article={article} />
-          ))
-        )}
-      </div>
+        </ScrollReveal>
+      ) : (
+        <StaggerGroup staggerDelay={0.08} className="justify-center md:items-start items-center grid grid-cols-1 max-w-full md:grid md:grid-cols-[repeat(auto-fit,400px)] py-12 gap-14">
+          {articles.map(article => (
+            <StaggerItem key={article.id} variant="cinematic">
+              <ArticleCard article={article} />
+            </StaggerItem>
+          ))}
+        </StaggerGroup>
+      )}
       {/* Infinite scroll trigger */}
       <div ref={loadMoreRef} className="h-12 flex justify-center">
         {isValidating && <ArticleCardLoader size={6} />}

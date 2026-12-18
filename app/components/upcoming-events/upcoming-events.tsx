@@ -14,6 +14,7 @@ import UpcomingEventCard, {
   extractEvents,
 } from "./upcoming-event-card";
 import UpcomingEventsCalendarModal from "./upcoming-events-calendar-modal";
+import { ScrollReveal } from "@/app/components/motion/scroll-reveal";
 
 const UPCOMING_EVENTS_URL = "https://api.blacvolta.com/api/events/upcoming";
 
@@ -170,9 +171,9 @@ export default function UpcomingEvents() {
   return (
     <section
       id="bv-calender"
-      className="w-full bg-bvprimary py-12 md:py-16 overflow-hidden font-kamerik"
+      className="w-full bg-transparent py-12 md:py-16 overflow-hidden font-kamerik"
     >
-      <div className="max-w-[1520px] mx-auto px-5 mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <ScrollReveal variant="clipUp" className="max-w-[1520px] mx-auto px-5 mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div className="text-center sm:text-left">
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-blacvolta-gold mb-2">
             What&apos;s Happening
@@ -226,7 +227,7 @@ export default function UpcomingEvents() {
             </button>
           </div>
         )}
-      </div>
+      </ScrollReveal>
 
       {isLoading ? (
         <div className="max-w-[1520px] mx-auto">
@@ -268,7 +269,7 @@ export default function UpcomingEvents() {
           No upcoming events scheduled at the moment.
         </div>
       ) : (
-        <div className="max-w-[1520px] mx-auto">
+        <ScrollReveal variant="rise" delay={0.12} className="max-w-[1520px] mx-auto">
           <div
             className="relative w-full md:[mask-image:linear-gradient(to_right,transparent_0%,black_4%,black_96%,transparent_100%)]"
             onMouseEnter={() => setIsHovered(true)}
@@ -312,7 +313,7 @@ export default function UpcomingEvents() {
               ))}
             </div>
           </div>
-        </div>
+        </ScrollReveal>
       )}
 
       <UpcomingEventsCalendarModal

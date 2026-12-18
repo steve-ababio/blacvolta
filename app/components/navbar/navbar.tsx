@@ -48,7 +48,7 @@ export default function NavBar(){
             text-bvlight backdrop-blur transition-colors duration-200 ${scrolldistancereached ? 'bg-bvprimary py-[8px] lg:py-[5px]':''}
         `}>
             <header className={`self-center grow flex items-center w-full px-4 xl:w-auto lg:px-0 xl:block justify-between`}>
-                <Link href="/home"><Image alt="Blacvolta logo" className="aspect-[4/3] object-contain xl:h-auto xl:w-auto" width={60} height={60}  src="/assets/images/logo.png" priority /></Link>
+                <Link href="/"><Image alt="Blacvolta logo" className="aspect-[4/3] object-contain xl:h-auto xl:w-auto" width={60} height={60}  src="/assets/images/logo.png" priority /></Link>
                 <div className="flex items-center gap-x-4">
                     {
                         pathname === "/merchandise" ? (

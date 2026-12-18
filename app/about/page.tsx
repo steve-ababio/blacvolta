@@ -1,110 +1,216 @@
-// import Hero from "@/app/components/hero/hero";
+'use client';
 
-// export default function About(){
-//     return(
-//         <main className="min-h-screen">
-//             <Hero headertext="ABOUT US" />
-//             <div className="text-white md:px-[10%] lg:px-[20%] px-8 text-[1rem] leading-8 md:text-[1.1rem] py-12">
-//                 <p >
-//                     BlacVolta is a dynamic digital media platform transforming
-//                     the entertainment and tech landscape across Africa.
-//                     Founded in October 2022, BlacVolta operates from its
-//                     headquarters in Ghana with a presence in East Africa,
-//                     the USA, and the UK.
-//                 </p>
-//                 <p>
-//                     We specialize in media, digital marketing, content creation, 
-//                     videography, and e-commerce, all with the goal of reshaping
-//                     how African nightlife, culture, and technology are perceived
-//                     globally. Driven by a passion for showcasing Africa&apos;s vibrancy 
-//                     and potential, BlacVolta is committed to celebrating the continent&apos;s 
-//                     rich cultural diversity through innovative projects and strategic collaborations.
-//                 </p>
-//                 <p >
-//                     BlacVolta&apos;s impact is felt through initiatives like the
-//                     BlacVolta Nightlife Podcast, featuring international guests, 
-//                     and our expansion into Uganda with the Creatives & Creator Community Mixer.
-//                     We are committed to celebrating Africa&apos;s rich cultural diversity and continuing
-//                     to lead innovation in media and entertainment.
-//                 </p>
-//             </div>
-//         </main>
-//     )
-// }
-
-
-/**
- * @license
- * SPDX-License-Identifier: Apache-2.0
- */
-'use client'
-import React, { useState } from "react";
-import { motion } from "framer-motion";
-import { 
-  Palette, 
-  Users, 
-  Landmark, 
+import React, { useRef, useState } from "react";
+import Link from "next/link";
+import {
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+  useTransform,
+} from "framer-motion";
+import {
+  Compass,
+  Users,
+  TrendingUp,
+  Sparkles,
+  CreditCard,
+  Megaphone,
+  Award,
+  ShoppingBag,
   Mail,
   Phone,
   MapPin,
   Loader2,
   Send,
   CheckCircle,
-  AlertCircle
+  AlertCircle,
+  ArrowUpRight,
+  Mic2,
+  Briefcase,
+  Globe,
+  LineChart,
 } from "lucide-react";
 import NavBar from "../components/navbar/navbar";
 import Footer from "../components/footer/footer";
 import InteractiveMap from "../components/interactive-map/interactive-map";
+import Partners from "../bv-card/components/partners/partners.component";
+import { PartnerType } from "../types/enums";
+import { bvteam } from "../data/team/data";
+import {
+  HeroEntrance,
+  HeroItem,
+  ScrollReveal,
+  StaggerGroup,
+  StaggerItem,
+} from "../components/motion/scroll-reveal";
 
-const NavItem = ({ href, children }: { href: string; children: React.ReactNode }) => (
-  <a href={href} className="text-sm font-medium hover:text-[white] transition-colors">
-    {children}
-  </a>
-);
+const CORE_VALUES = [
+  {
+    icon: Compass,
+    title: "Culture",
+    description: "Documenting & shaping Africa's creative pulse.",
+  },
+  {
+    icon: Users,
+    title: "Community",
+    description: "Connecting creators, brands & cities worldwide.",
+  },
+  {
+    icon: TrendingUp,
+    title: "Commerce",
+    description: "Turning cultural visibility into lasting capital.",
+  },
+];
 
-const PillarCard = ({ icon: Icon, title, description }: { icon: any; title: string; description: string }) => (
-  <motion.div 
-    whileHover={{ borderColor: "white" }}
-    className="glass-panel p-10 rounded-2xl group transition-all"
-  >
-    <div className="w-14 h-14 bg-white/10 rounded-xl flex items-center justify-center mb-8 group-hover:scale-110 transition-transform">
-      <Icon className="text-[white] w-8 h-8" />
-    </div>
-    <h4 className="text-2xl font-bold mb-4 text-white">{title}</h4>
-    <p className="text-[#D4CEC4] font-light leading-relaxed">
-      {description}
-    </p>
-  </motion.div>
-);
+const STATS = [
+  { value: "$2T+", label: "Global creative economy" },
+  { value: "15+ yrs", label: "Enterprise leadership rigor" },
+  { value: "4", label: "Integrated cultural verticals" },
+  { value: "100+", label: "Partner venues & experiences" },
+];
 
-const EcosystemItem = ({ title, description, active = false }: { title: string; description: string; active?: boolean }) => (
-  <div className="relative">
-    <div className={`absolute -left-[26px] top-2.5 w-2 h-2 bg-[#D49A35] rounded-full border-1 border-[#D49A35] }`}></div>
-    <h4 className="text-xl font-bold text-white mb-2">{title}</h4>
-    <p className="text-[#D4CEC4] text-[15px] md:text-base  font-light">{description}</p>
-  </div>
-);
+const ECOSYSTEM_VERTICALS = [
+  {
+    icon: CreditCard,
+    title: "BlacVolta Lifestyle Program",
+    tag: "Discovery & Visa Card",
+    description:
+      "A unified digital and payments ecosystem combining lifestyle discovery, cultural storytelling, and prepaid card infrastructure across cities.",
+  },
+  {
+    icon: Megaphone,
+    title: "BV Social",
+    tag: "Brand Strategy & Media",
+    description:
+      "Our digital marketing and brand strategy arm partnering with corporate, hospitality, entertainment, and real estate leaders to drive authentic cultural relevance.",
+  },
+  {
+    icon: Award,
+    title: "FIA Talent Agency",
+    tag: "Talent Management",
+    description:
+      "A next-generation agency representing creatives, influencers, and cultural voices — building sustainable personal brands and commercial growth.",
+  },
+  {
+    icon: ShoppingBag,
+    title: "BlacVolta Merch & E-Commerce",
+    tag: "Direct Commerce",
+    description:
+      "A merchandise and digital commerce division enabling creators and lifestyle brands to design products, launch drops, and distribute at scale.",
+  },
+  {
+    icon: Sparkles,
+    title: "Global Cultural Moments",
+    tag: "Grammys & AfroFuture",
+    description:
+      "Documenting and amplifying defining moments across the continent and diaspora — bridging global stages with African creativity.",
+  },
+  {
+    icon: TrendingUp,
+    title: "Beyond Commerce",
+    tag: "Long-Term Infrastructure",
+    description:
+      "Africa does not lack talent — it lacks structured infrastructure. We are building an integrated engine for digital ownership and financial inclusion.",
+  },
+];
 
-const WorkCard = ({ image, title, description }: { image: string; title: string; description: string }) => (
-  <div className="glass-panel rounded-2xl overflow-hidden group">
-    <div className="aspect-video overflow-hidden">
-      <img 
-        src={image} 
-        alt={title} 
-        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-        referrerPolicy="no-referrer"
+const RENAISSANCE_AUDIENCES = [
+  {
+    icon: Mic2,
+    label: "To Creators",
+    description:
+      "Monetize your voice, expand your audience, and build sustainable creative enterprise.",
+  },
+  {
+    icon: Briefcase,
+    label: "To Brands",
+    description:
+      "Connect authentically with culture through curated storytelling, media, and live moments.",
+  },
+  {
+    icon: Globe,
+    label: "To Cities",
+    description:
+      "Transform hospitality, nightlife, and events into unified lifestyle destinations.",
+  },
+  {
+    icon: LineChart,
+    label: "To Investors",
+    description:
+      "Back the digital, media, and payments backbone of Africa's creative economy.",
+  },
+];
+
+function TiltBvCard() {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const shouldReduceMotion = useReducedMotion();
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+  const hovered = useMotionValue(0);
+
+  const springConfig = { stiffness: 240, damping: 24, mass: 0.55 };
+  const rotateX = useSpring(
+    useTransform(mouseY, [-0.5, 0.5], [16, -16]),
+    springConfig
+  );
+  const rotateY = useSpring(
+    useTransform(mouseX, [-0.5, 0.5], [-18, 18]),
+    springConfig
+  );
+  const scale = useSpring(
+    useTransform(hovered, [0, 1], [1, 1.06]),
+    springConfig
+  );
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (shouldReduceMotion || !containerRef.current) return;
+    const rect = containerRef.current.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    mouseX.set(x);
+    mouseY.set(y);
+  };
+
+  const handleMouseEnter = () => {
+    if (shouldReduceMotion) return;
+    hovered.set(1);
+  };
+
+  const handleMouseLeave = () => {
+    hovered.set(0);
+    mouseX.set(0);
+    mouseY.set(0);
+  };
+
+  return (
+    <div
+      ref={containerRef}
+      onMouseMove={handleMouseMove}
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
+      className="relative flex-1 min-h-[220px] sm:min-h-[240px] rounded-2xl overflow-hidden bg-[#121216] [perspective:1100px] cursor-pointer"
+    >
+      <motion.img
+        src="/assets/images/bvcardfront.png"
+        alt="BlacVolta Visa Card"
+        style={
+          shouldReduceMotion
+            ? undefined
+            : {
+                rotateX,
+                rotateY,
+                scale,
+                transformStyle: "preserve-3d",
+              }
+        }
+        className="absolute inset-0 h-full w-full object-cover will-change-transform drop-shadow-[0_18px_36px_rgba(0,0,0,0.65)]"
       />
     </div>
-    <div className="p-8">
-      <h4 className="text-xl text-white font-bold mb-3">{title}</h4>
-      <p className="text-[#D4CEC4] text-sm leading-relaxed">
-        {description}
-      </p>
-    </div>
-  </div>
-);
+  );
+}
 
-export default function App() {
+export default function AboutPage() {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -112,17 +218,19 @@ export default function App() {
     message: "",
   });
   const [loading, setLoading] = useState(false);
-  const [status, setStatus] = useState<'idle' | 'success' | 'error'>('idle');
+  const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState("");
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
-    setStatus('idle');
+    setStatus("idle");
     setErrorMessage("");
 
     try {
@@ -134,497 +242,661 @@ export default function App() {
 
       const data = await res.json();
       if (res.ok && data.success) {
-        setStatus('success');
+        setStatus("success");
         setFormData({ name: "", email: "", subject: "", message: "" });
       } else {
-        setStatus('error');
-        setErrorMessage(data.error || "Something went wrong. Please try again.");
+        setStatus("error");
+        setErrorMessage(
+          data.error || "Something went wrong. Please try again."
+        );
       }
-    } catch (err) {
-      console.error(err);
-      setStatus('error');
-      setErrorMessage("Failed to send message. Please check your network connection.");
+    } catch {
+      setStatus("error");
+      setErrorMessage(
+        "Failed to send message. Please check your network connection."
+      );
     } finally {
       setLoading(false);
     }
   };
 
+  const featuredTeam = bvteam.slice(0, 6);
+
   return (
-    <div className="min-h-screen bg-primary selection:bg-primary selection:text-white">
+    <div className="min-h-screen bg-transparent text-white selection:bg-white selection:text-black">
       <NavBar />
 
-      <main>
-        {/* Hero Section */}
-        <section className="relative h-[70dvh] md:h-screen flex items-center justify-center overflow-hidden">
-          {/* <div className="absolute inset-0 z-0">
-            <div className="absolute inset-0 bg-gradient-to-b from-[#0f0f0f]/80 via-[#0f0f0f]/40 to-[#0f0f0f] z-10"></div>
-            <img 
-              src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_GZRJbQNmZm3Z0hqCw9Ngamo8oH9WhkPYPrr5ACQ5SqB4pKHmV-TX7D3qF_oqLcbh9iKlStmGSZJFOX3d9D4K6udogxZoFtMcN4MoSxYiJN4tSi7OtjfJg-5sEe4GI_ed8nXXVp9ul0FwQENOelu2lQWOHHAfJUMmNFFrQDYaitjvRvzQ1f3BTS8ZiI7fu7CpIJUuDdMDsJ1enAVYtLPH2I-3Lc6vf3sFhVy-ugGSpKf0__i3rRKKi2xA07hfGkbh_l0GAO_Lb2sC" 
-              alt="African Creativity Hero" 
-              className="w-full h-full object-cover"
-              referrerPolicy="no-referrer"
-            />
-          </div> */}
-           <div className="absolute inset-0">
+      <main className="mx-auto max-w-[1260px] px-4 sm:px-8 pt-28 sm:pt-32 pb-20 space-y-24 sm:space-y-32">
+        {/* 1. Centered Hero Title + Entertainment Bento Grid (matching reference hero) */}
+        <section className="relative z-10 space-y-12 sm:space-y-14">
+          <HeroEntrance className="text-center max-w-3xl mx-auto space-y-4">
+            <HeroItem variant="clipUp">
+              <h1 className="text-4xl sm:text-6xl lg:text-[68px] font-bold tracking-tight text-white leading-[1.06]">
+                Where culture meets
+                <br />
+                infrastructure
+              </h1>
+            </HeroItem>
+            <HeroItem variant="rise">
+              <p className="text-sm sm:text-base text-zinc-300 max-w-xl mx-auto leading-relaxed">
+                Building the backbone of Africa&apos;s creative and lifestyle
+                economy. Not just to document culture — but to organize it.
+              </p>
+            </HeroItem>
+          </HeroEntrance>
+
+          {/* 3-Column Bento Grid: Entertainment Photography + Bold Stat Cards */}
+          <ScrollReveal variant="zoom">
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-stretch">
+              {/* Left Tall Entertainment Portrait */}
+              <div className="md:col-span-4 relative rounded-2xl overflow-hidden bg-[#121216] min-h-[280px] sm:min-h-[340px] md:min-h-[400px]">
                 <img
-                    src="/assets/images/about-hero-bg.jpg"
-                    alt=""
-                    className="w-full h-full object-cover opacity-40"
+                  src="/assets/images/bv-social/bvsocial.jpg"
+                  alt="Live Afrobeats festival crowd and concert energy"
+                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 hover:scale-[1.03]"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-background/40" />
-            <div className="absolute inset-0 bg-gradient-to-r from-background/90 to-transparent" />
-        </div>
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="relative z-20 max-w-5xl px-2 md:px-4 lg:px-6 text-center"
-          >
-            <span className="inline-block px-4 py-1 rounded-full border border-[#f47b25]/50 text-white text-xs font-bold tracking-widest uppercase mb-6 bg-primary/5">
-              Africa&apos;s Infrastructure for Culture
-            </span>
-            <h1 className="text-center text-5xl md:text-8xl md:text-left text-white font-black tracking-tight leading-tight mb-8">
-              <div className="flex justify-center">The Engine of Africa&apos;s </div> 
-              <div className="text-[white] flex justify-center ">Creative Renaissance.</div>
-            </h1>
-            <p className="text-base md:text-2xl text-[#D4CEC4] max-w-3xl mx-auto font-light leading-relaxed">
-              Building the backbone of Africa&apos;s creative and lifestyle economy. Not just to document culture — but to organize it.
-            </p>
-            {/* <div className="mt-12 flex flex-wrap justify-center gap-4">
-              <button className="bg-primary text-white px-8 py-4 rounded-xl font-bold text-lg hover:scale-105 transition-transform cursor-pointer">
-                Explore Our Vision
-              </button>
-              <button className="bg-white/10 backdrop-blur-md text-white border border-white/20 px-8 py-4 rounded-xl font-bold text-lg hover:bg-white/20 transition-all cursor-pointer">
-                View Ecosystem
-              </button>
-            </div> */}
-          </motion.div>
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent h-full w-full z-10" />
+                <img 
+                  src="/assets/images/bv-social/bv-social-logo.png"
+                  className="absolute w-full h-full z-20 top-[50%] left-[50%] -translate-y-1/2 -translate-x-1/2"
+                />
+              </div>
+
+              {/* Center Column: High-Contrast Stat Card + Wide Nightlife Lounge Image */}
+              <div className="md:col-span-5 flex flex-col gap-4">
+                <div className="rounded-2xl bg-white text-[#0b0b0e] p-6 sm:p-7 flex flex-col justify-between min-h-[148px]">
+                  <p className="text-4xl sm:text-5xl font-bold tracking-tight tabular-nums">
+                    $2T+
+                  </p>
+                  <p className="text-sm font-medium text-zinc-700">
+                    Global creative economy — and Africa&apos;s next growth
+                    engine
+                  </p>
+                </div>
+
+                <TiltBvCard />
+              </div>
+
+              {/* Right Column: Live Entertainment Celebration + Dark Stat Card */}
+              <div className="md:col-span-3 flex flex-col gap-4">
+                <div className="relative rounded-2xl overflow-hidden bg-[#121216] flex-1 min-h-[220px] sm:min-h-[240px]">
+                  <img
+                    src="/assets/images/bv-tickets/party.jpg"
+                    alt="BlacVolta festival guest enjoying live music experience"
+                    className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-700 hover:scale-[1.03]"
+                  />
+                </div>
+
+                <div className="rounded-2xl bg-[#131318] text-white p-6 sm:p-7 flex flex-col justify-between min-h-[148px]">
+                  <p className="text-4xl sm:text-5xl font-bold tracking-tight tabular-nums">
+                    100+
+                  </p>
+                  <p className="text-sm text-zinc-300">
+                    Curated venues, events &amp; hospitality partners
+                  </p>
+                </div>
+              </div>
+            </div>
+          </ScrollReveal>
         </section>
 
-        {/* Introduction Section */}
-        <section className="py-10 lg:py-16 bg-[#0f0f0f] bg-radial-gold">
-          <div className="max-w-4xl mx-auto px-6 text-center">
-            <div className="flex justify-center">
-              <div className="w-1 h-20 bg-gradient-to-b from-[#D4CEC4] to-transparent"></div>
-            </div>
-            <h2 className="text-xl md:text-2xl text-left font-normal leading-snug italic text-[#D4CEC4]">
-              &apos;Across Africa, a quiet revolution is underway. From Accra to Lagos, Nairobi to Johannesburg, a new economy is rising — driven by culture, creativity, and connection.&apos;
-               {/* <p className="text-white text-left mt-5 font-medium not-italic">
-                Yet despite its vibrancy, Africa’s creative ecosystem remains under-structured and under-capitalized. Creators operate in fragmented markets. Brands struggle to engage culture authentically. Businesses lack unified digital infrastructure.
-                </p> */}
-            </h2>
-          </div>
-        </section>
-        <section className="py-10 lg:py-16 relative bg-radial-gold">
-        <div className="mx-auto max-w-7xl px-6 md:px-10">
-          <div className="grid gap-7 md:grid-cols-2 md:gap-24">
-            <div data-animate>
-              <p className="text-sm tracking-[0.3em] uppercase text-[#D49A35] font-body mb-6">
-                The Challenge
-              </p>
-              <h2 className="font-display text-3xl md:text-[2.75rem] leading-snug text-white font-medium">
+        {/* Opening Quote */}
+        <ScrollReveal
+          variant="fadeOnly"
+          className="max-w-3xl mx-auto text-center px-2"
+        >
+          <div
+            aria-hidden="true"
+            className="mx-auto mb-6 h-12 w-px bg-white/25"
+          />
+          <blockquote className="text-lg sm:text-2xl font-normal italic leading-relaxed text-zinc-200">
+            &ldquo;Across Africa, a quiet revolution is underway. From Accra to
+            Lagos, Nairobi to Johannesburg, a new economy is rising — driven by
+            culture, creativity, and connection.&rdquo;
+          </blockquote>
+        </ScrollReveal>
+
+        {/* The Challenge */}
+        <section>
+          <ScrollReveal
+            variant="rise"
+            className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start"
+          >
+            <div className="lg:col-span-5 space-y-4">
+              <div className="inline-flex items-center gap-2 rounded-full bg-[#15151A] px-3.5 py-1 text-[11px] font-medium uppercase tracking-[0.2em] text-zinc-300">
+                <span className="h-1.5 w-1.5 rounded-full bg-white" />
+                <span>The Challenge</span>
+              </div>
+              <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-white leading-[1.12]">
                 Africa&apos;s creative ecosystem remains under-structured and
                 under-capitalized.
               </h2>
             </div>
-            <div data-animate className="flex flex-col justify-end">
-              <div className="space-y-6 text-[#D4CEC4] font-body font-light leading-[1.8] text-[15px]">
-                <p>
-                  Creators operate in fragmented markets. Brands struggle to
-                  engage culture authentically. Businesses lack unified digital
-                  infrastructure.
-                </p>
-                <p className="text-[#D4CEC4]">
-                  BlacVolta was founded at this inflection point — not just to
-                  document culture, but to <span className="text-[#D49A35]">organize it</span>.
-                  Not just to amplify creativity, but to <span className="text-[#D49A35]">monetize it</span>.
-                  Not just to inspire communities, but to <span className="text-[#D49A35]">turn them into economies</span>.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-        {/* The Three Pillars */}
-        <section className="py-10 lg:py-16 relative px-6 bg-radial-gold">
-          <div className="max-w-7xl mx-auto">
-            <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
-              <div>
-              <p className="text-sm tracking-[0.3em] uppercase text-[#D49A35] font-body mb-6">Our Foundation</p>
-                <h2 className="text-4xl md:text-5xl text-white text-left md:text-left font-black">The Three Timeless Pillars</h2>
-              </div>
-              <p className="text-[#D4CEC4] text-[15px] md:text-base font-light max-w-md">Our approach is designed to transform the inherent energy of African culture into a sustainable, structured economic powerhouse.</p>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              <PillarCard 
-                icon={Palette}
-                title="Culture"
-                description="We document and shape Africa’s creative pulse — from nightlife and music to fashion, media, and urban experiences."
-              />
-              <PillarCard 
-                icon={Users}
-                title="Community"
-                description="We connect creators, entrepreneurs, brands, and cities into one shared ecosystem across the continent and diaspora."
-              />
-              <PillarCard 
-                icon={Landmark}
-                title="Commerce"
-                description="We build the infrastructure that transforms visibility into revenue and creativity into capital."
-              />
-            </div>
-          </div>
-        </section>
-        <section className="py-10 lg:py-16 px-6 bg-radial-gold">
-          <div className="max-w-7xl mx-auto">
-            <div>
-              {/* <h3 className="text-white font-bold tracking-widest uppercase text-sm mb-4">Portfolio</h3> */}
-                <p className="text-sm tracking-[0.3em] uppercase text-[#D49A35] font-body mb-6">The Opportunity</p>
-                <p className="text-[#D4CEC4] font-light max-w-2xl text-base lg:text-lg">
-                The global creative economy exceeds $2 trillion in value, yet Africa’s share remains disproportionately small.</p>
-                <p className="text-[#D4CEC4] font-light mt-3 max-w-2xl text-base lg:text-lg">
-                With a rapidly growing youth population, accelerating digital payments infrastructure, and expanding urban centers, the continent stands at the edge of exponential scale.
-                </p>
-                <p className="text-[#D4CEC4] font-light mt-3 max-w-2xl text-base lg:text-lg">
-                The next decade will belong to institutions capable of unifying culture with commerce.
-                </p>
-                <p className="text-[#D4CEC4] font-light mt-3 max-w-2xl text-base lg:text-lg">
-                BlacVolta is building that institution.
-                </p>
-            </div>
-        </div>
-        </section>
-        {/* The Ecosystem Section */}
-        <section className="py-10 lg:py-16 relative bg-radial-gold">
-          <div className="max-w-7xl mx-auto px-6">
-            <div>
-              <div>
-              <p className="text-sm tracking-[0.3em] uppercase text-[#D49A35] font-body mb-6">Our Ecosystem</p>
-                <h2 className="text-4xl md:text-6xl text-white font-black mb-8 leading-tight">A Unified <br/> Ecosystem</h2>
-                <p className="text-lg font-light text-[#D4CEC4] mb-12 max-w-lg">
-                    BlacVolta operates as a multi-vertical creative infrastructure company powering Africa’s lifestyle economy at scale.
-                </p>
-                <div className="space-y-8 border-l-2 border-primary/20 pl-8">
-                  <EcosystemItem 
-                    title="BlacVolta Lifestyle Program"
-                    description="A unified digital and payments ecosystem combining lifestyle discovery, cultural storytelling, and prepaid card infrastructure — enabling seamless experiences across cities."
-                    active
-                  />
-                  <EcosystemItem 
-                    title="BV Social"
-                    description="Our digital marketing and brand strategy arm — partnering with corporate, hospitality, entertainment, lifestyle, and real estate brands to drive visibility, engagement, and cultural relevance."
-                  />
-                  <EcosystemItem 
-                    title="FIA Talent Agency"
-                    description="A next-generation talent management company representing creatives, influencers, and cultural leaders — building sustainable personal brands, strategic partnerships, and long-term commercial growth."
-                  />
-                  <EcosystemItem 
-                    title="BlacVolta Merch & E-Commerce"
-                    description="A merchandise and digital commerce division enabling creators and brands to build products, launch collections, and distribute at scale."
-                  />
-                   <p className="text-base font-light text-[#D4CEC4] mb-12 max-w-lg">
-                   Together, these businesses form a vertically integrated engine for Africa’s creative economy.
-                   </p>
-                </div>
-              </div>
-              <div className="relative">
-                {/* <div className="aspect-square glass-panel rounded-3xl overflow-hidden relative">
-                  <img 
-                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuB50M9c7NWsqs84Bvg8lKCJvAoZbAQfkLBxwxN1bFwjvuWNviYMEoNGvEX0zhAt4k83E7VNCT0V1EW3AzD7pw5xfg2l3rbhfoH6IjfXf9Hyoz7Ub9HtMihOLSR0mg3lixa4CWz4tACMJ6sk9e70S3HDZKePvOOQSH3j0tcRS1NRAKHsx5r64aXLJD6xcJ1X7aIYQ2bjivJwY0MuAPSx-a-uFAUfB9eSyyxBkBFJafKaQYCXPTLBXo76O2yAJh_cC4ZeQjaKACEME6p5" 
-                    alt="Ecosystem Visual" 
-                    className="w-full h-full object-cover opacity-60"
-                    referrerPolicy="no-referrer"
-                  />
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <motion.div 
-                      animate={{ scale: [1, 1.1, 1] }}
-                      transition={{ duration: 2, repeat: Infinity }}
-                      className="p-12 glass-panel rounded-full border-primary/30"
-                    >
-                      <Network className="text-primary w-16 h-16" />
-                    </motion.div>
-                  </div>
-                </div> */}
-                {/* Decorative floating elements */}
-                {/* <div className="absolute -top-6 -right-6 p-4 md:p-6 glass-panel rounded-2xl">
-                  <TrendingUp className="text-primary w-6 h-6" />
-                </div>
-                <div className="absolute -bottom-6 -left-6 p-4 md:p-6 glass-panel rounded-2xl">
-                  <CreditCard className="text-primary w-6 h-6" />
-                </div> */}
-              </div>
-            </div>
-          </div>
-        </section>
 
-        {/* Our Work Section */}
-        <section className="py-10 lg:py-16 px-6 bg-radial-gold">
-          <div className="max-w-7xl mx-auto">
-            <div>
-              {/* <h3 className="text-white font-bold tracking-widest uppercase text-sm mb-4">Portfolio</h3> */}
-                <p className="text-sm tracking-[0.3em] uppercase text-[#D49A35] font-body mb-6">Our Work</p>
-                <p className="text-[#D4CEC4] font-light max-w-2xl text-base lg:text-lg">
-                    BlacVolta has documented and amplified some of culture’s most defining moments — including coverage of the Grammys and major global platforms such as AfroFuture.
-                </p>
-                <p className="text-[#D4CEC4] font-light mt-3 max-w-2xl text-base lg:text-lg">
-                    We work with leading brands and organizations across corporate, hospitality, entertainment, lifestyle, and real estate sectors — bridging global platforms with
-                    African creativity.We work with leading brands and organizations across corporate, hospitality, entertainment, lifestyle, and real estate sectors — bridging global platforms with African creativity.
-                </p>
-            </div>
-            {/* <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              <WorkCard 
-                image="https://lh3.googleusercontent.com/aida-public/AB6AXuDndXp0uH5S8z3p7Z8t4kS9v8l7m6n5o4p3q2r1s0t9u8v7w6x5y4z3a2b1c0d"
-                title="Grammy Awards Coverage"
-                description="Comprehensive media coverage and exclusive behind-the-scenes content showcasing African talent on the world's biggest musical stage."
-              />
-              <WorkCard 
-                image="https://lh3.googleusercontent.com/aida-public/AB6AXuDndXp0uH5S8z3p7Z8t4kS9v8l7m6n5o4p3q2r1s0t9u8v7w6x5y4z3a2b1c0d"
-                title="AfroFuture Festival"
-                description="Strategic partnership and digital documentation of Africa's premier celebration of music, art, and fashion in Accra."
-              />
-              <WorkCard 
-                image="https://lh3.googleusercontent.com/aida-public/AB6AXuDndXp0uH5S8z3p7Z8t4kS9v8l7m6n5o4p3q2r1s0t9u8v7w6x5y4z3a2b1c0d"
-                title="Global Brand Partnerships"
-                description="Bridging the gap between international brands and the African creative economy through authentic lifestyle integration campaigns."
-              />
-            </div> */}
-          </div>
-        </section>
-
-        {/* Leadership Section */}
-        <section className="py-10 lg:py-16 bg-primary/5 bg-radial-gold">
-          <div className="max-w-7xl mx-auto px-6">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-              <div className="order-2 lg:order-1">
-                <div className="relative rounded-2xl overflow-hidden grayscale hover:grayscale-0 transition-all duration-700">
-                  <img 
-                    src="/assets/images/bvteam/joey.jpeg" 
-                    alt="Joseph Adjei" 
-                    className="w-full aspect-[4/4] object-[center_0px] object-cover"
-                    referrerPolicy="no-referrer"
-                  />
-                </div>
-              </div>
-              <div className="order-1 lg:order-2">
-              <p className="text-sm tracking-[0.3em] uppercase text-[#D49A35] font-body mb-6">Leadership</p>
-                <h2 className="text-xl md:text-2xl lg:text-4xl text-white font-semibold mb-6">Joseph Adjei</h2>
-                <p className="text-[15px] md:text-base font-light text-white mb-4">BlacVolta was founded by Joseph Adjei, a strategic operator with over 15 years of experience across multinational organizations in oil and gas, financial services, and corporate leadership environments.</p>
-                <p className="text-[15px] md:text-base font-light text-white mb-4">His background in structured enterprise systems, commercial architecture, and organizational scaling anchors BlacVolta’s growth in discipline, sustainability, and long-term vision.  </p>
-                <p className="text-[15px] md:text-base font-light text-white ">BlacVolta combines creative instinct with institutional rigor. </p>
-                {/* <div className="space-y-6">
-                  <div className="flex gap-4 items-start">
-                    <div className="bg-primary/20 p-2 rounded-lg">
-                      <Globe className="text-white w-6 h-6" />
-                    </div>
-                    <div>
-                      <h5 className="font-bold text-white text-lg">Global Coverage</h5>
-                      <p className="text-[#D4CEC4]">Leading the narrative at world-class events including the Grammys and AfroFuture festivals.</p>
-                    </div>
-                  </div>
-                  <div className="flex gap-4 font-light items-start">
-                    <div className="bg-white/20 p-2 rounded-lg">
-                      <Building2 className="text-white w-6 h-6" />
-                    </div>
-                    <div>
-                      <h5 className="font-bold text-white text-lg">Institutional Rigor</h5>
-                      <p className="text-[#D4CEC4]">Bridging the gap between the informal creative sector and formal global business structures.</p>
-                    </div>
-                  </div>
-                </div>
-                <div className="mt-12 flex gap-8 items-center text-white grayscale opacity-50">
-                  <span className="font-bold text-xs uppercase tracking-widest">Featured At:</span>
-                  <div className="h-6 w-px bg-white/20"></div>
-                  <span className="font-black text-xl italic">Grammys</span>
-                  <span className="font-black text-xl italic">AfroFuture</span>
-                </div> */}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Call to Action Section */}
-        {/* <section className="py-32 px-6">
-          <div className="max-w-7xl mx-auto glass-panel rounded-3xl p-12 md:p-24 text-center relative overflow-hidden">
-            <div className="absolute inset-0 bg-primary/5 -z-10"></div>
-            <div className="absolute -top-24 -right-24 w-64 h-64 bg-primary/20 rounded-full blur-3xl"></div>
-            <div className="absolute -bottom-24 -left-24 w-64 h-64 bg-primary/10 rounded-full blur-3xl"></div>
-            <h2 className="text-4xl md:text-7xl font-black mb-8">Join the Renaissance</h2>
-            <p className="text-xl text-slate-400 max-w-2xl mx-auto mb-16">
-              Whether you are building the next big brand, creating world-class art, or looking for institutional investment opportunities, we have a seat at the table for you.
-            </p>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {['Creators', 'Brands', 'Investors'].map((item) => (
-                <button 
-                  key={item}
-                  className="flex items-center justify-between bg-white/5 hover:bg-primary hover:text-[#0f0f0f] border border-white/10 p-6 rounded-2xl transition-all group cursor-pointer"
-                >
-                  <div className="text-left">
-                    <p className="text-xs uppercase tracking-widest font-bold opacity-60">For</p>
-                    <h5 className="text-xl font-bold">{item}</h5>
-                  </div>
-                  <ArrowUpRight className="w-6 h-6" />
-                </button>
-              ))}
-            </div>
-          </div>
-        </section> */}
-        <section className="py-10 lg:py-16 bg-primary/5 bg-radial-gold">
-          <div className="max-w-7xl mx-auto px-6">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-              <div className="order-1 lg:order-2">
-                <p className="text-sm tracking-[0.3em] uppercase text-[#D49A35] font-body mb-6">Beyond Commerce </p>
-                <h2 className="font-display text-3xl text-white md:text-5xl lg:text-6xl leading-snug font-medium mb-8">
-                    Africa does not lack talent.
-                <br />
-                <span className="text-[#D49A35] italic font-normal">
-                    It lacks structured infrastructure.
+            <div className="lg:col-span-7 space-y-5 text-sm sm:text-[15px] leading-relaxed text-zinc-300 lg:pt-10">
+              <p>
+                Creators operate in fragmented markets. Brands struggle to
+                engage culture authentically. Businesses lack unified digital
+                infrastructure.
+              </p>
+              <p>
+                BlacVolta was founded at this inflection point — not just to
+                document culture, but to{" "}
+                <span className="text-white font-medium">organize it</span>. Not
+                just to amplify creativity, but to{" "}
+                <span className="text-white font-medium">monetize it</span>. Not
+                just to inspire communities, but to{" "}
+                <span className="text-white font-medium">
+                  turn them into economies
                 </span>
-                </h2>
-                <p className="text-[#D4CEC4] font-body font-light leading-[1.8] text-[15px] max-w-2xl mx-auto">
-                Our long-term ambition extends beyond media, marketing, or
-                payments. We are building an integrated ecosystem for digital
-                ownership, financial inclusion, and scalable creative enterprise.
-                </p>
-              </div>
-              </div>
+                .
+              </p>
             </div>
+          </ScrollReveal>
         </section>
 
-        <section className="py-10 lg:py-16 bg-primary/5">
-        <div className="mx-auto max-w-7xl px-6 md:px-10 text-center">
-          <div data-animate>
-            <div className="inline-flex items-center gap-3 mb-10 px-4 py-2 rounded-full border border-[#D4CEC4] glass-card">
-              <div className="h-1.5 w-1.5 rounded-full bg-[#D49A35] animate-pulse " />
-              <span className="text-xs font-body tracking-[0.3em] uppercase text-white">
-                Join the Renaissance
-              </span>
+        {/* 2. Two-Column Editorial Narrative + 4-Stat Strip */}
+        <section className="space-y-16">
+          <ScrollReveal
+            variant="rise"
+            className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start"
+          >
+            <div className="lg:col-span-5">
+              <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-white leading-[1.12]">
+                Organizing Africa&apos;s
+                <br />
+                creative ecosystem
+              </h2>
             </div>
 
-            <h2 className="font-display text-4xl md:text-6xl lg:text-7xl text-white font-medium mb-10 leading-tight">
-              The creative renaissance
+            <div className="lg:col-span-7 space-y-5 text-sm sm:text-[15px] leading-relaxed text-zinc-300">
+              <p>
+                Across Africa, a quiet revolution is underway. From Accra to
+                Lagos, Nairobi to Johannesburg, a new economy is rising — driven
+                by culture, creativity, and connection. Yet creators operate in
+                fragmented markets while businesses lack unified digital
+                infrastructure.
+              </p>
+              <p>
+                BlacVolta was founded at this inflection point — not just to
+                document culture, but to organize it; not just to amplify
+                creativity, but to monetize it and turn thriving communities
+                into enduring economies.
+              </p>
+            </div>
+          </ScrollReveal>
+
+          {/* Horizontal 4-Metric Row (no card borders, clean vertical hairlines on desktop) */}
+          <StaggerGroup
+            staggerDelay={0.07}
+            className="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-0 lg:divide-x lg:divide-white/10 pt-4"
+          >
+            {STATS.map((stat, idx) => (
+              <StaggerItem key={stat.label} variant="rise">
+                <div
+                  className={`${
+                    idx === 0 ? "lg:pr-8" : "lg:px-8"
+                  } space-y-1.5`}
+                >
+                  <p className="text-3xl sm:text-4xl font-semibold tracking-tight text-white tabular-nums">
+                    {stat.value}
+                  </p>
+                  <p className="text-xs sm:text-sm text-zinc-300">
+                    {stat.label}
+                  </p>
+                </div>
+              </StaggerItem>
+            ))}
+          </StaggerGroup>
+        </section>
+
+        {/* 3. Our Core Values (Centered title + 4 clean icon items) */}
+        <section className="space-y-12">
+          <ScrollReveal
+            variant="clipUp"
+            className="text-center max-w-xl mx-auto space-y-3"
+          >
+            <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-white">
+               The Three Timeless Pillars 
+            </h2>
+            <p className="text-sm text-zinc-300 leading-relaxed">
+              Our approach transforms the inherent energy of African culture
+              into a sustainable, structured economic powerhouse.
+            </p>
+          </ScrollReveal>
+
+          <StaggerGroup
+            staggerDelay={0.07}
+            className="grid grid-cols-[repeat(auto-fit,minmax(350px,1fr))] gap-5"
+          >
+            {CORE_VALUES.map((item) => {
+              const Icon = item.icon;
+              return (
+                <StaggerItem key={item.title} variant="rise">
+                  <div className="h-full rounded-2xl bg-[#111115] hover:bg-[#17171D] p-6 transition-colors duration-200 flex flex-col gap-4">
+                    <div className="flex items-center gap-3">
+                      <span className="h-9 w-9 rounded-xl bg-white/[0.08] text-white flex items-center justify-center shrink-0">
+                        <Icon className="h-4 w-4" />
+                      </span>
+                      <h3 className="text-base font-semibold text-white">
+                        {item.title}
+                      </h3>
+                    </div>
+                    <p className="text-xs sm:text-sm leading-relaxed text-zinc-300">
+                      {item.description}
+                    </p>
+                  </div>
+                </StaggerItem>
+              );
+            })}
+          </StaggerGroup>
+        </section>
+
+        {/* The Opportunity */}
+        <section>
+          <ScrollReveal
+            variant="rise"
+            className="rounded-2xl bg-[#111115] p-7 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start"
+          >
+            <div className="lg:col-span-5 space-y-4">
+              <div className="inline-flex items-center gap-2 rounded-full bg-[#191920] px-3.5 py-1 text-[11px] font-medium uppercase tracking-[0.2em] text-zinc-300">
+                <span className="h-1.5 w-1.5 rounded-full bg-white" />
+                <span>The Opportunity</span>
+              </div>
+              <h2 className="text-2xl sm:text-4xl font-semibold tracking-tight text-white leading-[1.15]">
+                The global creative economy exceeds $2 trillion in value, yet
+                Africa&apos;s share remains disproportionately small.
+              </h2>
+            </div>
+
+            <div className="lg:col-span-7 space-y-4 text-sm sm:text-[15px] leading-relaxed text-zinc-300 lg:pt-10">
+              <p>
+                With a rapidly growing youth population, accelerating digital
+                payments infrastructure, and expanding urban centers, the
+                continent stands at the edge of exponential scale.
+              </p>
+              <p>
+                The next decade will belong to institutions capable of unifying
+                culture with commerce.
+              </p>
+              <p className="text-white font-semibold pt-1">
+                BlacVolta is building that institution.
+              </p>
+            </div>
+          </ScrollReveal>
+        </section>
+
+        {/* 4. Backed by the Best (Partner Marquee) */}
+        <section className="space-y-4">
+          <ScrollReveal
+            variant="clipUp"
+            className="text-center max-w-xl mx-auto space-y-3"
+          >
+            <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-white">
+              Backed by the best
+            </h2>
+            <p className="text-sm text-zinc-300 leading-relaxed">
+              Working alongside leading brands across entertainment,
+              hospitality, lifestyle, media, and global cultural platforms.
+            </p>
+          </ScrollReveal>
+          <Partners type={PartnerType.BV_HOME} hideHeading />
+        </section>
+
+        {/* Our Work */}
+        <section>
+          <ScrollReveal
+            variant="rise"
+            className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start"
+          >
+            <div className="lg:col-span-5 space-y-4">
+              <div className="inline-flex items-center gap-2 rounded-full bg-[#15151A] px-3.5 py-1 text-[11px] font-medium uppercase tracking-[0.2em] text-zinc-300">
+                <span className="h-1.5 w-1.5 rounded-full bg-white" />
+                <span>Our Work</span>
+              </div>
+              <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-white leading-[1.12]">
+                Amplifying culture&apos;s most defining moments.
+              </h2>
+            </div>
+
+            <div className="lg:col-span-7 space-y-5 text-sm sm:text-[15px] leading-relaxed text-zinc-300 lg:pt-10">
+              <p>
+                BlacVolta has documented and amplified some of culture&apos;s most
+                defining moments — including coverage of the Grammys and major
+                global platforms such as AfroFuture.
+              </p>
+              <p>
+                We work with leading brands and organizations across corporate,
+                hospitality, entertainment, lifestyle, and real estate sectors —
+                bridging global platforms with African creativity.
+              </p>
+            </div>
+          </ScrollReveal>
+        </section>
+
+        {/* 5. A Word from the Founder (Left letter + Right rounded portrait) */}
+        <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <ScrollReveal variant="slideLeft" className="lg:col-span-6 space-y-6">
+            <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-white">
+              A Word from the Founder
+            </h2>
+            <div className="space-y-4 text-sm sm:text-[15px] leading-relaxed text-zinc-300">
+              <p>
+                BlacVolta was founded with a clear conviction: Africa&apos;s
+                creative energy deserves world-class commercial and digital
+                infrastructure — not just fleeting moments of attention.
+              </p>
+              <p>
+                With over 15 years of experience across multinational oil and
+                gas, financial services, and corporate leadership environments,
+                our foundation anchors cultural instinct in structured
+                enterprise systems and organizational discipline.
+              </p>
+              <p>
+                Together with creators, venues, and global partners, we are
+                building an enduring institution unifying culture with
+                commerce.
+              </p>
+            </div>
+            <div className="pt-2">
+              <p className="text-base font-semibold text-white">Joseph Adjei</p>
+              <p className="text-xs text-zinc-300">
+                Creative Director &amp; Founder
+              </p>
+            </div>
+          </ScrollReveal>
+
+          <ScrollReveal
+            variant="slideRight"
+            delay={0.1}
+            className="lg:col-span-6"
+          >
+            <div className="relative rounded-2xl overflow-hidden bg-[#121216] aspect-[4/3] sm:aspect-[5/4] max-w-lg lg:ml-auto">
+              <img
+                src="/assets/images/bvteam/joey.jpeg"
+                alt="Joseph Adjei, Creative Director and Founder of BlacVolta"
+                className="h-full w-full object-cover object-top"
+              />
+            </div>
+          </ScrollReveal>
+        </section>
+
+        {/* 6. Meet the Team (Horizontal Portrait Cards from bvteam) */}
+        <section className="space-y-12">
+          <ScrollReveal
+            variant="clipUp"
+            className="text-center max-w-xl mx-auto space-y-3"
+          >
+            <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-white">
+              Meet the team
+            </h2>
+            <p className="text-sm text-zinc-300 leading-relaxed">
+              The operators, storytellers, designers, and builders driving
+              BlacVolta forward.
+            </p>
+          </ScrollReveal>
+
+          <StaggerGroup
+            staggerDelay={0.06}
+            className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4"
+          >
+            {featuredTeam.map((member) => (
+              <StaggerItem key={`${member.id}-${member.name}`} variant="rise">
+                <div className="group space-y-3">
+                  <div className="relative aspect-[4/5] rounded-2xl overflow-hidden bg-[#121216]">
+                    <img
+                      src={member.image}
+                      alt={member.name}
+                      className={`h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 ${
+                        member.adjust ? "object-top" : "object-center"
+                      }`}
+                    />
+                  </div>
+                  <div>
+                    <h3 className="text-sm font-semibold text-white leading-snug">
+                      {member.name}
+                    </h3>
+                    <p className="text-xs text-zinc-300 mt-0.5 line-clamp-2">
+                      {member.role}
+                    </p>
+                  </div>
+                </div>
+              </StaggerItem>
+            ))}
+          </StaggerGroup>
+
+          <div className="flex justify-center">
+            <Link
+              href="/team"
+              className="inline-flex items-center gap-2 rounded-full bg-[#15151A] hover:bg-[#1E1E26] px-5 py-2.5 text-xs font-medium text-white transition-colors"
+            >
+              <span>Explore the full team</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+        </section>
+
+        {/* 7. Unified Ecosystem Showcase Cards (3x2 clean masonry grid like reference Testimonials section) */}
+        <section className="space-y-12">
+          <ScrollReveal
+            variant="clipUp"
+            className="text-center max-w-xl mx-auto space-y-3"
+          >
+            <div className="inline-flex items-center gap-2 rounded-full bg-[#15151A] px-3.5 py-1 text-[11px] font-medium text-zinc-300">
+              {/* <Sparkles className="h-3 w-3 text-white" /> */}
+              <span>Our Ecosystem</span>
+            </div>
+            <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-white">
+              A vertically integrated
               <br />
-              <span className="text-gradient-gold italic font-normal">
+              creative engine
+            </h2>
+            <p className="text-sm text-zinc-300 leading-relaxed">
+              Four connected verticals plus global cultural activations powering
+              Africa&apos;s lifestyle economy.
+            </p>
+          </ScrollReveal>
+
+          <StaggerGroup
+            staggerDelay={0.06}
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"
+          >
+            {ECOSYSTEM_VERTICALS.map((item) => {
+              const Icon = item.icon;
+              return (
+                <StaggerItem key={item.title} variant="rise">
+                  <article className="h-full rounded-2xl bg-[#111115] hover:bg-[#17171D] p-7 flex flex-col justify-between gap-8 transition-colors duration-200">
+                    <p className="text-sm leading-relaxed text-zinc-300">
+                      {item.description}
+                    </p>
+                    <div className="flex items-center gap-3.5">
+                      <span className="h-10 w-10 rounded-xl bg-white/[0.08] text-white flex items-center justify-center shrink-0">
+                        <Icon className="h-4 w-4" />
+                      </span>
+                      <div>
+                        <h3 className="text-sm font-semibold text-white">
+                          {item.title}
+                        </h3>
+                        <p className="text-xs text-zinc-300">{item.tag}</p>
+                      </div>
+                    </div>
+                  </article>
+                </StaggerItem>
+              );
+            })}
+          </StaggerGroup>
+        </section>
+
+        {/* 8. Join the Renaissance (To Creators / Brands / Cities / Investors) */}
+        <section className="space-y-12">
+          <ScrollReveal
+            variant="zoom"
+            className="text-center max-w-2xl mx-auto space-y-5"
+          >
+            <div className="inline-flex items-center gap-2.5 rounded-full bg-[#15151A] px-4 py-1.5 text-[11px] font-medium uppercase tracking-[0.22em] text-zinc-300">
+              <span className="h-1.5 w-1.5 rounded-full bg-white animate-pulse" />
+              <span>Join the Renaissance</span>
+            </div>
+            <h2 className="text-3xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-white leading-[1.08]">
+              The creative renaissance{" "}
+              <span className="text-zinc-300 italic font-normal block sm:inline">
                 is here.
               </span>
             </h2>
+          </ScrollReveal>
 
-            <div className="flex flex-wrap w-full md:justify-center gap-3 text-sm text-muted-foreground font-body">
-              {["Creators", "Brands", "Cities", "Investors"].map((item) => (
-                <div
-                  key={item}
-                  className="glass-card rounded-full px-5 py-2.5 text-[#D4CEC4] border border-gray/30 transition-colors cursor-default"
-                >
-                  To {item}
-                </div>
-              ))}
-            </div>
-
-            <p className="mt-10 text-[#D4CEC4] font-body font-light text-[15px]">
-              BlacVolta is building the engine behind it.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Contact Us Section */}
-      <section className="py-16 md:py-24 bg-[#0a0a0a] border-t border-zinc-900 relative overflow-hidden">
-        <div className="absolute -top-40 -right-40 w-96 h-96 bg-[#D49A35]/5 rounded-full blur-3xl pointer-events-none"></div>
-        <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-[#D49A35]/5 rounded-full blur-3xl pointer-events-none"></div>
-
-        <div className="max-w-7xl mx-auto px-6 md:px-10">
-          <div className="text-center mb-16">
-            <span className="inline-block px-4 py-1 rounded-full border border-[#D49A35]/40 text-[#D49A35] text-xs font-bold tracking-widest uppercase mb-4 bg-[#D49A35]/5">
-              Get In Touch
-            </span>
-            <h2 className="text-4xl md:text-5xl lg:text-6xl text-white font-black tracking-tight mb-4">
-              Contact Us
-            </h2>
-            {/* <p className="text-zinc-400 max-w-xl mx-auto font-light">
-              Have questions, partnership proposals, or want to join the renaissance? Reach out to us.
-            </p> */}
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-            {/* Contact Info */}
-            <div className="lg:col-span-5 space-y-8">
-              <div className="glass-panel p-8 md:p-10 rounded-2xl border border-white/5 bg-zinc-900/20 backdrop-blur-md">
-                <h3 className="text-2xl font-bold text-white mb-6">Contact Information</h3>
-                
-                <div className="space-y-4">
-                  <div className="flex items-center gap-0">
-                    <div className="w-12 h-12 flex items-center justify-start shrink-0">
-                      <Mail className="text-white w-5 h-5" />
-                    </div>
+          <StaggerGroup
+            staggerDelay={0.07}
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
+          >
+            {RENAISSANCE_AUDIENCES.map((item) => {
+              const Icon = item.icon;
+              return (
+                <StaggerItem key={item.label} variant="rise">
+                  <div className="h-full rounded-2xl bg-[#111115] hover:bg-[#17171D] p-6 sm:p-7 flex flex-col justify-between gap-6 transition-colors duration-200">
+                    <span className="h-10 w-10 rounded-xl bg-white/[0.08] text-white flex items-center justify-center shrink-0">
+                      <Icon className="h-4 w-4" />
+                    </span>
                     <div>
-                      {/* <p className="text-xs uppercase tracking-wider text-zinc-500 font-bold mb-1">Email Us</p> */}
-                      <a href="mailto:booking@blacvolta.com" className="text-white hover:text-[#D49A35] transition-colors text-base font-medium">
-                        blacvolta@gmail.com
-                      </a>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center gap-0">
-                    <div className="w-12 h-12 flex items-center justify-start shrink-0">
-                      <Phone className="text-white w-5 h-5" />
-                    </div>
-                    <div>
-                      {/* <p className="text-xs uppercase tracking-wider text-zinc-500 font-bold mb-1">Call Us</p> */}
-                      <a href="tel:+233540973552" className="text-white hover:text-[#D49A35] transition-colors text-base font-medium font-sans">
-                        +233 (0) 54 097 3552
-                      </a>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center gap-0">
-                    <div className="w-12 h-12  flex items-center justify-start shrink-0">
-                      <MapPin className="text-white w-5 h-5" />
-                    </div>
-                    <div>
-                      {/* <p className="text-xs uppercase tracking-wider text-zinc-500 font-bold mb-1">Office Location</p> */}
-                      <p className="text-white text-base leading-relaxed">
-                        Accra, Ghana
+                      <h3 className="text-lg font-semibold text-white">
+                        {item.label}
+                      </h3>
+                      <p className="mt-2 text-xs sm:text-sm leading-relaxed text-zinc-300">
+                        {item.description}
                       </p>
                     </div>
                   </div>
+                </StaggerItem>
+              );
+            })}
+          </StaggerGroup>
+
+          <ScrollReveal variant="fadeOnly" className="text-center">
+            <p className="text-sm text-zinc-300">
+              BlacVolta is building the engine behind it.
+            </p>
+          </ScrollReveal>
+        </section>
+
+        {/* 9. Clean Borderless Dark Contact Section */}
+        <section id="contact" className="pt-4">
+          <ScrollReveal variant="clipUp" className="mb-10 max-w-2xl">
+            <span className="inline-flex items-center gap-2 rounded-full bg-[#15151A] px-3.5 py-1 text-[11px] font-medium text-zinc-300 mb-4">
+              <Mail className="h-3 w-3 text-white" />
+              <span>Get In Touch</span>
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-white">
+              Contact Us
+            </h2>
+            <p className="mt-2.5 text-sm text-zinc-300">
+              Reach out for brand partnerships, bookings, or ecosystem
+              collaborations.
+            </p>
+            </ScrollReveal>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            {/* Contact Details + Map */}
+            <ScrollReveal
+              variant="slideLeft"
+              className="lg:col-span-5 space-y-5"
+            >
+              <div className="rounded-2xl bg-[#111115] p-7 space-y-5">
+                <h3 className="text-base font-semibold text-white">
+                  Contact Information
+                </h3>
+
+                <div className="space-y-4">
+                  <div className="flex items-center gap-3.5">
+                    <div className="h-10 w-10 rounded-xl bg-white/[0.08] flex items-center justify-center shrink-0">
+                      <Mail className="text-white w-4 h-4" />
+                    </div>
+                    <a
+                      href="mailto:blacvolta@gmail.com"
+                      className="text-zinc-200 hover:text-white transition-colors text-sm sm:text-base font-medium"
+                    >
+                      blacvolta@gmail.com
+                    </a>
+                  </div>
+
+                  <div className="flex items-center gap-3.5">
+                    <div className="h-10 w-10 rounded-xl bg-white/[0.08] flex items-center justify-center shrink-0">
+                      <Phone className="text-white w-4 h-4" />
+                    </div>
+                    <a
+                      href="tel:+233540973552"
+                      className="text-zinc-200 hover:text-white transition-colors text-sm sm:text-base font-medium font-sans"
+                    >
+                      +233 (0) 54 097 3552
+                    </a>
+                  </div>
+
+                  <div className="flex items-center gap-3.5">
+                    <div className="h-10 w-10 rounded-xl bg-white/[0.08] flex items-center justify-center shrink-0">
+                      <MapPin className="text-white w-4 h-4" />
+                    </div>
+                    <p className="text-zinc-200 text-sm sm:text-base">
+                      Accra, Ghana
+                    </p>
+                  </div>
                 </div>
               </div>
 
-              <div className="glass-panel p-2 rounded-2xl border border-white/5 bg-zinc-900/20 backdrop-blur-md overflow-hidden h-[300px]">
+              <div className="rounded-2xl bg-[#111115] p-2 overflow-hidden h-[260px]">
                 <InteractiveMap />
               </div>
 
-              <div className="glass-panel p-8 rounded-2xl border border-white/5 bg-zinc-900/10 text-center">
-                <p className="text-[#D4CEC4] text-sm font-light leading-relaxed">
-                  Our team typically responds within 24–48 business hours. For urgent booking requests, please state URGENT in the subject line.
+              <div className="rounded-2xl bg-[#111115] p-6">
+                <p className="text-zinc-300 text-xs sm:text-sm leading-relaxed">
+                  Our team typically responds within 24–48 business hours. For
+                  urgent booking requests, please state URGENT in the subject
+                  line.
                 </p>
               </div>
-            </div>
+            </ScrollReveal>
 
             {/* Contact Form */}
-            <div className="lg:col-span-7">
-              <form onSubmit={handleSubmit} className="glass-panel p-8 md:p-10 rounded-2xl border border-white/5 bg-zinc-900/20 backdrop-blur-md space-y-6">
-                {status === 'success' && (
-                  <div className="flex items-start gap-3 bg-emerald-500/10 border border-emerald-500/30 p-4 rounded-xl text-emerald-400 text-sm">
+            <ScrollReveal
+              variant="slideRight"
+              delay={0.08}
+              className="lg:col-span-7"
+            >
+              <form
+                onSubmit={handleSubmit}
+                className="rounded-2xl bg-[#111115] p-7 sm:p-9 space-y-5"
+              >
+                {status === "success" && (
+                  <div className="flex items-start gap-3 bg-emerald-500/15 p-4 rounded-xl text-emerald-300 text-sm">
                     <CheckCircle className="w-5 h-5 shrink-0 mt-0.5" />
                     <div>
-                      <h4 className="font-bold text-white mb-1">Message Sent!</h4>
-                      <p>Thank you for reaching out. We have received your message and will get back to you shortly.</p>
+                      <h4 className="font-semibold text-white mb-0.5">
+                        Message Sent!
+                      </h4>
+                      <p>
+                        Thank you for reaching out. We have received your
+                        message and will get back to you shortly.
+                      </p>
                     </div>
                   </div>
                 )}
 
-                {status === 'error' && (
-                  <div className="flex items-start gap-3 bg-rose-500/10 border border-rose-500/30 p-4 rounded-xl text-rose-400 text-sm">
+                {status === "error" && (
+                  <div className="flex items-start gap-3 bg-rose-500/15 p-4 rounded-xl text-rose-300 text-sm">
                     <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" />
                     <div>
-                      <h4 className="font-bold text-white mb-1">Submission Failed</h4>
+                      <h4 className="font-semibold text-white mb-0.5">
+                        Submission Failed
+                      </h4>
                       <p>{errorMessage}</p>
                     </div>
                   </div>
                 )}
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                   <div className="space-y-2">
-                    <label htmlFor="name" className="text-xs font-bold uppercase tracking-wider text-zinc-400 block">
+                    <label
+                      htmlFor="name"
+                      className="text-xs font-semibold uppercase tracking-wider text-zinc-300 block"
+                    >
                       Full Name
                     </label>
                     <input
@@ -634,13 +906,16 @@ export default function App() {
                       required
                       value={formData.name}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 rounded-full bg-white/5 border border-white/10 text-white focus:outline-none focus:border-white transition-colors text-sm font-sans"
+                      className="w-full px-4 py-3.5 rounded-xl bg-[#191920] text-white placeholder:text-zinc-500 focus:outline-none focus:ring-1 focus:ring-white/35 transition-shadow text-base sm:text-sm font-sans"
                       placeholder="John Doe"
                     />
                   </div>
 
                   <div className="space-y-2">
-                    <label htmlFor="email" className="text-xs font-bold uppercase tracking-wider text-zinc-400 block">
+                    <label
+                      htmlFor="email"
+                      className="text-xs font-semibold uppercase tracking-wider text-zinc-300 block"
+                    >
                       Email Address
                     </label>
                     <input
@@ -650,14 +925,17 @@ export default function App() {
                       required
                       value={formData.email}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 rounded-full bg-white/5 border border-white/10 text-white focus:outline-none focus:border-white transition-colors text-sm font-sans"
+                      className="w-full px-4 py-3.5 rounded-xl bg-[#191920] text-white placeholder:text-zinc-500 focus:outline-none focus:ring-1 focus:ring-white/35 transition-shadow text-base sm:text-sm font-sans"
                       placeholder="john@example.com"
                     />
                   </div>
                 </div>
 
                 <div className="space-y-2">
-                  <label htmlFor="subject" className="text-xs font-bold uppercase tracking-wider text-zinc-400 block">
+                  <label
+                    htmlFor="subject"
+                    className="text-xs font-semibold uppercase tracking-wider text-zinc-300 block"
+                  >
                     Subject
                   </label>
                   <input
@@ -667,13 +945,16 @@ export default function App() {
                     required
                     value={formData.subject}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 rounded-full bg-white/5 border border-white/10 text-white focus:outline-none focus:border-white transition-colors text-sm font-sans"
+                    className="w-full px-4 py-3.5 rounded-xl bg-[#191920] text-white placeholder:text-zinc-500 focus:outline-none focus:ring-1 focus:ring-white/35 transition-shadow text-base sm:text-sm font-sans"
                     placeholder="Partnership Proposal"
                   />
                 </div>
 
                 <div className="space-y-2">
-                  <label htmlFor="message" className="text-xs font-bold uppercase tracking-wider text-zinc-400 block">
+                  <label
+                    htmlFor="message"
+                    className="text-xs font-semibold uppercase tracking-wider text-zinc-300 block"
+                  >
                     Message
                   </label>
                   <textarea
@@ -683,7 +964,7 @@ export default function App() {
                     rows={5}
                     value={formData.message}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white focus:outline-none focus:border-white transition-colors text-sm font-sans resize-none"
+                    className="w-full px-4 py-3.5 rounded-xl bg-[#191920] text-white placeholder:text-zinc-500 focus:outline-none focus:ring-1 focus:ring-white/35 transition-shadow text-base sm:text-sm font-sans resize-none"
                     placeholder="Write your message here..."
                   />
                 </div>
@@ -691,7 +972,7 @@ export default function App() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full bg-white  text-black font-bold py-3.5 px-6 rounded-xl transition-all duration-300 transform active:scale-[0.98] flex items-center justify-center gap-2 text-sm shadow-[0_4px_20px_rgba(212,154,53,0.25)] hover:shadow-[0_4px_25px_rgba(212,154,53,0.4)] disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="w-full bg-white hover:bg-zinc-200 text-black font-semibold py-3.5 px-6 rounded-xl transition-colors duration-200 active:scale-[0.99] flex items-center justify-center gap-2 text-sm disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {loading ? (
                     <>
@@ -706,13 +987,11 @@ export default function App() {
                   )}
                 </button>
               </form>
-            </div>
+            </ScrollReveal>
           </div>
-        </div>
-      </section>
+        </section>
       </main>
 
-      {/* Footer */}
       <Footer />
     </div>
   );

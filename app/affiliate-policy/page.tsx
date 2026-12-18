@@ -1,22 +1,27 @@
 import { Lock } from "lucide-react";
 import NavBar from "../components/navbar/navbar";
 import Footer from "../components/footer/footer";
+import { HeroEntrance, HeroItem, RevealSection, ScrollReveal } from "../components/motion/scroll-reveal";
 
 export default function AffiliatePolicy() {
     return (
         <main>
             <NavBar />
-            <div className="mb-6 mt-28 mx-auto text-center px-4">
-                <h1 className="text-4xl lg:text-5xl font-bold mb-4 text-termsaccent-foreground">
-                    BlacVolta Affiliate Program Policy
-                </h1>
-                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blacvolta-gold/10 text-blacvolta-gold text-sm font-medium mb-6">
-                    <Lock className="h-4 w-4" />
-                    Last Updated: September 2026
-                </div>
-            </div>
+            <HeroEntrance className="mb-6 mt-28 mx-auto text-center px-4">
+                <HeroItem variant="cinematic">
+                    <h1 className="text-4xl lg:text-5xl font-bold mb-4 text-termsaccent-foreground">
+                        BlacVolta Affiliate Program Policy
+                    </h1>
+                </HeroItem>
+                <HeroItem variant="clipUp">
+                    <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blacvolta-gold/10 text-blacvolta-gold text-sm font-medium mb-6">
+                        <Lock className="h-4 w-4" />
+                        Last Updated: September 2026
+                    </div>
+                </HeroItem>
+            </HeroEntrance>
 
-            <div className="text-sm my-6 max-w-4xl mx-auto md:text-lg text-white font-normal px-4">
+            <ScrollReveal variant="rise" className="text-sm my-6 max-w-4xl mx-auto md:text-lg text-white font-normal px-4">
                 <p className="mb-3">
                     The BlacVolta Affiliate Program allows approved users, creators, promoters, partners and other participants to earn commissions by referring customers to eligible events and products available through the BlacVolta platform.
                 </p>
@@ -26,9 +31,9 @@ export default function AffiliatePolicy() {
                 <p>
                     Participation in the Affiliate Program is subject to this Policy and any additional terms displayed when an affiliate joins a particular event, product campaign or promotion.
                 </p>
-            </div>
+            </ScrollReveal>
 
-            <section className="max-w-4xl mx-auto mb-6 px-4">
+            <RevealSection className="max-w-4xl mx-auto mb-6 px-4">
                 <h1 className="text-[28px] text-white font-bold mb-5">
                     1. Becoming a BlacVolta affiliate
                 </h1>
@@ -46,9 +51,9 @@ export default function AffiliatePolicy() {
                         BlacVolta, Event Organizers and eligible Shop Merchants may determine which events or products are available for affiliate promotion.
                     </p>
                 </div>
-            </section>
+            </RevealSection>
 
-            <section className="max-w-4xl mx-auto mb-6 px-4">
+            <RevealSection className="max-w-4xl mx-auto mb-6 px-4">
                 <h1 className="text-[28px] text-white font-bold mb-5">
                     2. Event affiliates
                 </h1>
@@ -66,9 +71,9 @@ export default function AffiliatePolicy() {
                         Commission rates may differ between events, ticket categories and campaigns.
                     </p>
                 </div>
-            </section>
+            </RevealSection>
 
-            <section className="max-w-4xl mx-auto mb-6 px-4">
+            <RevealSection className="max-w-4xl mx-auto mb-6 px-4">
                 <h1 className="text-[28px] text-white font-bold mb-5">
                     3. Shop affiliates
                 </h1>
@@ -86,9 +91,9 @@ export default function AffiliatePolicy() {
                         Different products or merchants may offer different commission rates.
                     </p>
                 </div>
-            </section>
+            </RevealSection>
 
-            <section className="max-w-4xl mx-auto mb-6 px-4">
+            <RevealSection className="max-w-4xl mx-auto mb-6 px-4">
                 <h1 className="text-[28px] text-white font-bold mb-5">
                     4. Commission rates
                 </h1>
@@ -106,9 +111,9 @@ export default function AffiliatePolicy() {
                         The applicable commission should be visible to the affiliate before they begin promoting the offer.
                     </p>
                 </div>
-            </section>
+            </RevealSection>
 
-            <section className="max-w-4xl mx-auto mb-6 px-4">
+            <RevealSection className="max-w-4xl mx-auto mb-6 px-4">
                 <h1 className="text-[28px] text-white font-bold mb-5">
                     5. What counts as a qualifying transaction
                 </h1>
@@ -128,9 +133,9 @@ export default function AffiliatePolicy() {
                         Adding an item to a cart, viewing an event, beginning checkout or clicking an affiliate link does not by itself create an earned commission.
                     </p>
                 </div>
-            </section>
+            </RevealSection>
 
-            <section className="max-w-4xl mx-auto mb-6 px-4">
+            <RevealSection className="max-w-4xl mx-auto mb-6 px-4">
                 <h1 className="text-[28px] text-white font-bold mb-5">
                     6. Affiliate attribution
                 </h1>
@@ -148,9 +153,9 @@ export default function AffiliatePolicy() {
                         The applicable attribution window and tracking method may vary between campaigns.
                     </p>
                 </div>
-            </section>
+            </RevealSection>
 
-            <section className="max-w-4xl mx-auto mb-6 px-4">
+            <RevealSection className="max-w-4xl mx-auto mb-6 px-4">
                 <h1 className="text-[28px] text-white font-bold mb-5">
                     7. Promo codes and affiliate codes
                 </h1>
@@ -168,9 +173,9 @@ export default function AffiliatePolicy() {
                         The specific discount and commission structure will be displayed for the relevant campaign.
                     </p>
                 </div>
-            </section>
+            </RevealSection>
 
-            <section className="max-w-4xl mx-auto mb-6 px-4">
+            <RevealSection className="max-w-4xl mx-auto mb-6 px-4">
                 <h1 className="text-[28px] text-white font-bold mb-5">
                     8. How commissions are calculated
                 </h1>
@@ -185,9 +190,9 @@ export default function AffiliatePolicy() {
                         The exact commission basis should be communicated for each campaign.
                     </p>
                 </div>
-            </section>
+            </RevealSection>
 
-            <section className="max-w-4xl mx-auto mb-6 px-4">
+            <RevealSection className="max-w-4xl mx-auto mb-6 px-4">
                 <h1 className="text-[28px] text-white font-bold mb-5">
                     9. Pending commissions
                 </h1>
@@ -205,9 +210,9 @@ export default function AffiliatePolicy() {
                         A pending commission is not considered available for withdrawal.
                     </p>
                 </div>
-            </section>
+            </RevealSection>
 
-            <section className="max-w-4xl mx-auto mb-6 px-4">
+            <RevealSection className="max-w-4xl mx-auto mb-6 px-4">
                 <h1 className="text-[28px] text-white font-bold mb-5">
                     10. Approved commissions
                 </h1>
@@ -219,9 +224,9 @@ export default function AffiliatePolicy() {
                         Approved commissions may then become eligible for payout in accordance with BlacVolta&apos;s payout schedule and minimum withdrawal requirements, where applicable.
                     </p>
                 </div>
-            </section>
+            </RevealSection>
 
-            <section className="max-w-4xl mx-auto mb-6 px-4">
+            <RevealSection className="max-w-4xl mx-auto mb-6 px-4">
                 <h1 className="text-[28px] text-white font-bold mb-5">
                     11. Refunds and cancelled transactions
                 </h1>
@@ -236,9 +241,9 @@ export default function AffiliatePolicy() {
                         Where a commission has already been paid before the underlying transaction is subsequently refunded or reversed, BlacVolta may deduct the relevant commission from the affiliate&apos;s future earnings or account balance, where permitted by the applicable terms and law.
                     </p>
                 </div>
-            </section>
+            </RevealSection>
 
-            <section className="max-w-4xl mx-auto mb-6 px-4">
+            <RevealSection className="max-w-4xl mx-auto mb-6 px-4">
                 <h1 className="text-[28px] text-white font-bold mb-5">
                     12. Cancelled or postponed events
                 </h1>
@@ -253,9 +258,9 @@ export default function AffiliatePolicy() {
                         Where a customer receives an approved refund for a rescheduled event, the corresponding affiliate commission will be cancelled.
                     </p>
                 </div>
-            </section>
+            </RevealSection>
 
-            <section className="max-w-4xl mx-auto mb-6 px-4">
+            <RevealSection className="max-w-4xl mx-auto mb-6 px-4">
                 <h1 className="text-[28px] text-white font-bold mb-5">
                     13. Shop returns and refunds
                 </h1>
@@ -270,9 +275,9 @@ export default function AffiliatePolicy() {
                         Commissions may remain pending while a return, refund or payment dispute is being resolved.
                     </p>
                 </div>
-            </section>
+            </RevealSection>
 
-            <section className="max-w-4xl mx-auto mb-6 px-4">
+            <RevealSection className="max-w-4xl mx-auto mb-6 px-4">
                 <h1 className="text-[28px] text-white font-bold mb-5">
                     14. Affiliate payouts
                 </h1>
@@ -298,9 +303,9 @@ export default function AffiliatePolicy() {
                         <li>Available Balance</li>
                     </ul>
                 </div>
-            </section>
+            </RevealSection>
 
-            <section className="max-w-4xl mx-auto mb-6 px-4">
+            <RevealSection className="max-w-4xl mx-auto mb-6 px-4">
                 <h1 className="text-[28px] text-white font-bold mb-5">
                     15. Self-referrals
                 </h1>
@@ -312,9 +317,9 @@ export default function AffiliatePolicy() {
                         BlacVolta may treat repeated self-referrals, artificial transactions or coordinated purchases designed primarily to generate commission as abuse of the Affiliate Program.
                     </p>
                 </div>
-            </section>
+            </RevealSection>
 
-            <section className="max-w-4xl mx-auto mb-6 px-4">
+            <RevealSection className="max-w-4xl mx-auto mb-6 px-4">
                 <h1 className="text-[28px] text-white font-bold mb-5">
                     16. Affiliate fraud and manipulation
                 </h1>
@@ -332,9 +337,9 @@ export default function AffiliatePolicy() {
                         During an investigation, related commissions or payouts may be temporarily held.
                     </p>
                 </div>
-            </section>
+            </RevealSection>
 
-            <section className="max-w-4xl mx-auto mb-6 px-4">
+            <RevealSection className="max-w-4xl mx-auto mb-6 px-4">
                 <h1 className="text-[28px] text-white font-bold mb-5">
                     17. Misleading promotion
                 </h1>
@@ -354,9 +359,9 @@ export default function AffiliatePolicy() {
                         Affiliates are responsible for clearly identifying sponsored or affiliate content where required by applicable advertising rules.
                     </p>
                 </div>
-            </section>
+            </RevealSection>
 
-            <section className="max-w-4xl mx-auto mb-6 px-4">
+            <RevealSection className="max-w-4xl mx-auto mb-6 px-4">
                 <h1 className="text-[28px] text-white font-bold mb-5">
                     18. Brand and intellectual property
                 </h1>
@@ -371,9 +376,9 @@ export default function AffiliatePolicy() {
                         BlacVolta, Event Organizers and Shop Merchants may require affiliates to stop using particular campaign materials after a campaign has ended or where those materials are no longer accurate.
                     </p>
                 </div>
-            </section>
+            </RevealSection>
 
-            <section className="max-w-4xl mx-auto mb-6 px-4">
+            <RevealSection className="max-w-4xl mx-auto mb-6 px-4">
                 <h1 className="text-[28px] text-white font-bold mb-5">
                     19. Changes to commission rates
                 </h1>
@@ -388,9 +393,9 @@ export default function AffiliatePolicy() {
                         A commission rate should not ordinarily be changed retroactively for a valid qualifying transaction that occurred while a different confirmed rate applied.
                     </p>
                 </div>
-            </section>
+            </RevealSection>
 
-            <section className="max-w-4xl mx-auto mb-6 px-4">
+            <RevealSection className="max-w-4xl mx-auto mb-6 px-4">
                 <h1 className="text-[28px] text-white font-bold mb-5">
                     20. Campaign suspension or termination
                 </h1>
@@ -405,9 +410,9 @@ export default function AffiliatePolicy() {
                         BlacVolta may, however, invalidate commissions connected to fraudulent, cancelled, refunded or otherwise ineligible transactions.
                     </p>
                 </div>
-            </section>
+            </RevealSection>
 
-            <section className="max-w-4xl mx-auto mb-6 px-4">
+            <RevealSection className="max-w-4xl mx-auto mb-6 px-4">
                 <h1 className="text-[28px] text-white font-bold mb-5">
                     21. Affiliate account restrictions
                 </h1>
@@ -422,9 +427,9 @@ export default function AffiliatePolicy() {
                         Legitimate approved commissions should remain payable unless they are connected to activity that violates this Policy or are otherwise subject to a lawful deduction.
                     </p>
                 </div>
-            </section>
+            </RevealSection>
 
-            <section className="max-w-4xl mx-auto mb-6 px-4">
+            <RevealSection className="max-w-4xl mx-auto mb-6 px-4">
                 <h1 className="text-[28px] text-white font-bold mb-5">
                     22. Event Organizer and Shop Merchant responsibilities
                 </h1>
@@ -439,9 +444,9 @@ export default function AffiliatePolicy() {
                         An organizer or merchant should not use the Affiliate Program to generate sales for an event or product it knows it cannot reasonably deliver.
                     </p>
                 </div>
-            </section>
+            </RevealSection>
 
-            <section className="max-w-4xl mx-auto mb-6 px-4">
+            <RevealSection className="max-w-4xl mx-auto mb-6 px-4">
                 <h1 className="text-[28px] text-white font-bold mb-5">
                     23. Affiliate analytics
                 </h1>
@@ -453,9 +458,9 @@ export default function AffiliatePolicy() {
                         Analytics displayed before transactions are fully validated may be provisional and may change because of refunds, cancellations, returns, chargebacks, payment failures or fraud reviews.
                     </p>
                 </div>
-            </section>
+            </RevealSection>
 
-            <section className="max-w-4xl mx-auto mb-6 px-4">
+            <RevealSection className="max-w-4xl mx-auto mb-6 px-4">
                 <h1 className="text-[28px] text-white font-bold mb-5">
                     24. Taxes
                 </h1>
@@ -467,9 +472,9 @@ export default function AffiliatePolicy() {
                         Where required by applicable law, BlacVolta may request tax or identification information or make required deductions before processing a payout.
                     </p>
                 </div>
-            </section>
+            </RevealSection>
 
-            <section className="max-w-4xl mx-auto mb-6 px-4">
+            <RevealSection className="max-w-4xl mx-auto mb-6 px-4">
                 <h1 className="text-[28px] text-white font-bold mb-5">
                     25. Relationship with BlacVolta
                 </h1>
@@ -481,9 +486,9 @@ export default function AffiliatePolicy() {
                         Affiliates participate independently and are responsible for how they promote eligible events and products, subject to this Policy.
                     </p>
                 </div>
-            </section>
+            </RevealSection>
 
-            <section className="max-w-4xl mx-auto mb-6 px-4">
+            <RevealSection className="max-w-4xl mx-auto mb-6 px-4">
                 <h1 className="text-[28px] text-white font-bold mb-5">
                     26. Changes to the Affiliate Program
                 </h1>
@@ -495,9 +500,9 @@ export default function AffiliatePolicy() {
                         Material changes affecting existing affiliate earnings or obligations should be communicated where reasonably practicable.
                     </p>
                 </div>
-            </section>
+            </RevealSection>
 
-            <section className="max-w-4xl mx-auto mb-6 px-4">
+            <RevealSection className="max-w-4xl mx-auto mb-6 px-4">
                 <h1 className="text-[28px] text-white font-bold mb-5">
                     27. Related BlacVolta policies
                 </h1>
@@ -509,7 +514,7 @@ export default function AffiliatePolicy() {
                         Where campaign-specific conditions apply, those conditions will operate alongside this Policy.
                     </p>
                 </div>
-            </section>
+            </RevealSection>
 
             <Footer />
         </main>

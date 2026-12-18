@@ -16,6 +16,7 @@ import {
   signInWithGoogle,
 } from "@/app/utils/oauth";
 import { initFirebaseAnalytics } from "@/app/lib/firebase";
+import { HeroEntrance, HeroItem } from "@/app/components/motion/scroll-reveal";
 
 interface Testimonial {
   quote: string;
@@ -246,7 +247,8 @@ export default function LoginClient() {
       <div className="w-full max-w-[1200px] min-h-screen md:min-h-[620px] lg:h-[680px] bg-black sm:rounded-[20px] grid grid-cols-1 lg:grid-cols-2 overflow-hidden">
         {/* Left Column: Sign In Form */}
         <section className="flex flex-col items-center justify-center px-6 py-12 sm:px-8 lg:px-14">
-          <div className="w-full max-w-[380px]">
+          <HeroEntrance className="w-full max-w-[380px]">
+          <HeroItem variant="cinematic">
             <div className="text-center">
               <h1 className="text-[22px] sm:text-2xl font-semibold tracking-tight text-white">
                 Welcome back to BlacVolta!
@@ -400,12 +402,14 @@ export default function LoginClient() {
                 Back to BlacVolta
               </Link>
             </div>
-          </div>
+          </HeroItem>
+          </HeroEntrance>
         </section>
 
         {/* Right Column: Atmospheric Horizon & Testimonial Carousel */}
         <section className="hidden lg:block p-3 h-full">
-          <div className="relative h-full w-full rounded-[14px] overflow-hidden flex flex-col justify-end p-8 select-none bg-[#273844]">
+          <HeroEntrance className="h-full w-full" delayChildren={0.14}>
+          <HeroItem variant="zoom" duration={0.95} className="relative h-full w-full rounded-[14px] overflow-hidden flex flex-col justify-end p-8 select-none bg-[#273844]">
             {/* Sky & Dusk Gradient Backdrop */}
             <div
               aria-hidden="true"
@@ -534,7 +538,8 @@ export default function LoginClient() {
                 </div>
               </div>
             </div>
-          </div>
+          </HeroItem>
+          </HeroEntrance>
         </section>
       </div>
     </main>

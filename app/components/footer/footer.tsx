@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { RiInstagramLine, RiMailLine, RiTwitterLine, RiArrowRightLine, RiTwitterXLine, RiYoutubeLine, RiTiktokLine, RiPhoneLine } from "react-icons/ri";
 import { motion } from "framer-motion";
+import { ScrollReveal, StaggerGroup, StaggerItem } from "@/app/components/motion/scroll-reveal";
 
 export default function Footer() {
     const currentyear = new Date().getFullYear();
@@ -63,7 +64,7 @@ export default function Footer() {
     };
 
     return (
-        <footer className="relative w-full shrink-0 overflow-hidden border-t border-neutral-800 bg-black text-neutral-400 font-kamerik">
+        <footer className="relative w-full shrink-0 overflow-hidden border-t border-neutral-800 bg-transparent text-neutral-400 font-kamerik">
             {/* Background image with abstract Starlink-style curves */}
             <div className="absolute inset-0 z-0 select-none pointer-events-none opacity-10">
                 <Image
@@ -86,10 +87,10 @@ export default function Footer() {
 
             <div className="max-w-7xl mx-auto px-6 md:px-12 pt-16 pb-8 relative z-10">
                 {/* Main Content Grid */}
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-12">
+                <StaggerGroup staggerDelay={0.1} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-12">
 
                     {/* Brand Info (5 columns) */}
-                    <div className="lg:col-span-5 flex flex-col gap-6">
+                    <StaggerItem variant="slideLeft" className="lg:col-span-5 flex flex-col gap-6">
                         <Link href="/" className="inline-block transition-transform duration-200 hover:scale-[1.02]">
                             <Image
                                 src="/assets/images/logo.png"
@@ -119,10 +120,10 @@ export default function Footer() {
                                 </motion.a>
                             ))}
                         </div>
-                    </div>
+                    </StaggerItem>
 
                     {/* Explore Links (2 columns) */}
-                    <div className="lg:col-span-2 flex flex-col gap-4">
+                    <StaggerItem variant="rise" className="lg:col-span-2 flex flex-col gap-4">
                         <h4 className="text-white text-sm font-semibold tracking-wider uppercase">Explore</h4>
                         <ul className="flex flex-col gap-2.5">
                             {exploreLinks.map((link) => (
@@ -136,10 +137,10 @@ export default function Footer() {
                                 </li>
                             ))}
                         </ul>
-                    </div>
+                    </StaggerItem>
 
                     {/* Company Links (2 columns) */}
-                    <div className="lg:col-span-2 flex flex-col gap-4">
+                    <StaggerItem variant="rise" className="lg:col-span-2 flex flex-col gap-4">
                         <h4 className="text-white text-sm font-semibold tracking-wider uppercase">Company</h4>
                         <ul className="flex flex-col gap-2.5">
                             {companyLinks.map((link) => (
@@ -153,7 +154,7 @@ export default function Footer() {
                                 </li>
                             ))}
                         </ul>
-                    </div>
+                    </StaggerItem>
 
                     {/* Newsletter Subscription (3 columns) */}
                     {/* <div className="lg:col-span-3 flex flex-col gap-4">
@@ -178,7 +179,7 @@ export default function Footer() {
                             </motion.button>
                         </form>
                     </div> */}
-                    <div className="lg:col-span-3 flex flex-col gap-4">
+                    <StaggerItem variant="slideRight" className="lg:col-span-3 flex flex-col gap-4">
                         <h4 className="text-white text-sm font-semibold tracking-wider uppercase">Legal</h4>
                         <div className="flex flex-col gap-3">
                             <Link href="/terms-and-privacy" className="hover:text-white text-sm transition-colors duration-200">
@@ -197,20 +198,20 @@ export default function Footer() {
                                 Regulatory &amp; Disclosure
                             </Link>
                         </div>
-                    </div>
+                    </StaggerItem>
 
-                </div>
+                </StaggerGroup>
 
                 {/* Bottom Bar Divider */}
                 <div className="border-t border-neutral-900/60 my-6" />
 
                 {/* Bottom Meta Bar */}
-                <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500">
+                <ScrollReveal variant="fadeOnly" className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500">
                     <p>
                         &copy; {currentyear} BLACVOLTA. All rights reserved.
                     </p>
                     
-                </div>
+                </ScrollReveal>
 
             </div>
         </footer>

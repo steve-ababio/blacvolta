@@ -1,7 +1,7 @@
 export const menuItems = [
     {
         label: "HOME",
-        href: "/home"
+        href: "/"
     },
     {
         label: "BV LIFESTYLE CARD",
@@ -9,7 +9,7 @@ export const menuItems = [
     },
     {
         label: "BV SOCIAL",
-        href: "/"
+        href: "/bvsocial"
     },
     // {
     //     label: "EVENTS",

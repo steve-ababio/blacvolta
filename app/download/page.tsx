@@ -4,6 +4,7 @@ import NavBar from "../components/navbar/navbar";
 import Footer from "../components/footer/footer";
 import { StoreButton } from "./components/store-buttons/store-buttons";
 import { FILE_BASE_URL } from "../constants";
+import { HeroEntrance, HeroItem } from "../components/motion/scroll-reveal";
 
 // TODO: Replace with the actual Blacvolta Check-in app file download link
 const CHECKIN_APP_DOWNLOAD_URL = `${FILE_BASE_URL}/blacvolta-checkin.apk`;
@@ -19,7 +20,7 @@ function ApkIcon() {
 
 export default function Download() {
   return (
-    <main className="dark relative min-h-screen bg-[#050507] text-white overflow-hidden flex flex-col">
+    <main className="dark relative min-h-screen bg-transparent text-white overflow-hidden flex flex-col">
       <NavBar />
 
       {/* Subtle ambient background glow */}
@@ -31,8 +32,8 @@ export default function Download() {
       <section className="relative z-10 flex-1 flex items-center justify-center px-6 sm:px-10 pt-28 pb-20">
         <div className="w-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 items-center gap-12 lg:gap-16">
           {/* Left Column: Circular Backdrop + Dual Phone Mockup */}
-          <div className="flex items-center justify-center">
-            <div className="relative w-[300px] h-[300px] sm:w-[400px] sm:h-[400px] lg:w-[440px] lg:h-[440px] flex items-end justify-center">
+          <HeroEntrance className="flex items-center justify-center">
+            <HeroItem variant="zoom" duration={0.95} className="relative w-[300px] h-[300px] sm:w-[400px] sm:h-[400px] lg:w-[440px] lg:h-[440px] flex items-end justify-center">
               {/* Circular glow backdrop (dark-theme counterpart to the reference circle) */}
               <div
                 aria-hidden="true"
@@ -59,25 +60,31 @@ export default function Download() {
                   />
                 </div>
               </div>
-            </div>
-          </div>
+            </HeroItem>
+          </HeroEntrance>
 
           {/* Right Column: Title, Description, Stacked Store & APK Buttons */}
-          <div className="w-full flex flex-col items-center lg:items-start text-center lg:text-left max-w-xl mx-auto lg:mx-0">
-            <p className="text-sm sm:text-base font-bold uppercase tracking-[0.2em] text-blacvolta-gold">
-              BlacVolta Mobile
-            </p>
-            <h1 className="mt-1.5 text-3xl sm:text-4xl lg:text-5xl font-extrabold uppercase tracking-tight text-white leading-[1.08]">
-              Download This App
-            </h1>
-            <p className="mt-4 text-sm sm:text-base text-zinc-400 leading-relaxed max-w-md">
-              Experience the BlacVolta lifestyle app. Discover curated events,
-              purchase BV Tickets with instant QR passes, and unlock perks on
-              iOS and Android.
-            </p>
+          <HeroEntrance className="w-full flex flex-col items-center lg:items-start text-center lg:text-left max-w-xl mx-auto lg:mx-0" staggerDelay={0.1}>
+            <HeroItem variant="clipUp">
+              <p className="text-sm sm:text-base font-bold uppercase tracking-[0.2em] text-blacvolta-gold">
+                BlacVolta Mobile
+              </p>
+            </HeroItem>
+            <HeroItem variant="cinematic">
+              <h1 className="mt-1.5 text-3xl sm:text-4xl lg:text-5xl font-extrabold uppercase tracking-tight text-white leading-[1.08]">
+                Download This App
+              </h1>
+            </HeroItem>
+            <HeroItem variant="rise">
+              <p className="mt-4 text-sm sm:text-base text-zinc-400 leading-relaxed max-w-md">
+                Experience the BlacVolta lifestyle app. Discover curated events,
+                purchase BV Tickets with instant QR passes, and unlock perks on
+                iOS and Android.
+              </p>
+            </HeroItem>
 
             {/* Stacked Store Buttons + Check-in App APK Button */}
-            <div className="mt-8 w-full sm:w-auto flex flex-col gap-3">
+            <HeroItem variant="rise" className="mt-8 w-full sm:w-auto flex flex-col gap-3">
               <StoreButton
                 store="apple"
                 href="https://apps.apple.com/in/app/blacvolta/id6745515524"
@@ -105,12 +112,14 @@ export default function Download() {
                   </span>
                 </div>
               </a>
-            </div>
+            </HeroItem>
 
-            <p className="mt-6 text-xs text-zinc-500">
-              Free download • No credit card required
-            </p>
-          </div>
+            <HeroItem variant="fadeOnly">
+              <p className="mt-6 text-xs text-zinc-500">
+                Free download • No credit card required
+              </p>
+            </HeroItem>
+          </HeroEntrance>
         </div>
       </section>
 

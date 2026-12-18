@@ -1,28 +1,33 @@
 import { ArrowLeft, Shield, Lock, Globe, FileText, Mail } from "lucide-react";
 import NavBar from "../components/navbar/navbar";
 import Footer from "../components/footer/footer";
+import { HeroEntrance, HeroItem, RevealSection, ScrollReveal } from "../components/motion/scroll-reveal";
 export default function RefundPolicy() {
     return (
         <main>
             <NavBar />
-            <div className="mb-6 mt-28 mx-auto text-center px-4">
-                <h1 className="text-4xl lg:text-5xl font-bold mb-4 text-termsaccent-foreground">
-                    BlacVolta Refund Policy
-                </h1>
-                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blacvolta-gold/10 text-blacvolta-gold text-sm font-medium mb-6">
-                    <Lock className="h-4 w-4" />
-                    Last Updated: September 2026
-                </div>
-            </div>
-            <div className="text-sm my-6 max-w-4xl mx-auto md:text-lg text-white font-normal">
+            <HeroEntrance className="mb-6 mt-28 mx-auto text-center px-4">
+                <HeroItem variant="cinematic">
+                    <h1 className="text-4xl lg:text-5xl font-bold mb-4 text-termsaccent-foreground">
+                        BlacVolta Refund Policy
+                    </h1>
+                </HeroItem>
+                <HeroItem variant="clipUp">
+                    <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blacvolta-gold/10 text-blacvolta-gold text-sm font-medium mb-6">
+                        <Lock className="h-4 w-4" />
+                        Last Updated: September 2026
+                    </div>
+                </HeroItem>
+            </HeroEntrance>
+            <ScrollReveal variant="rise" className="text-sm my-6 max-w-4xl mx-auto md:text-lg text-white font-normal px-4">
                 <p>BlacVolta provides technology that allows users to discover events, RSVP and purchase tickets
                     from independent event organizers. Unless expressly stated otherwise, BlacVolta is not the
                     producer, promoter or organizer of events listed on the platform. </p>
                 <p>Refund eligibility may therefore depend on the refund terms established by the relevant Event
                     Organizer, the circumstances surrounding the event and applicable law.</p>
-            </div>
+            </ScrollReveal>
 
-            <section className="max-w-4xl mx-auto mb-6">
+            <RevealSection className="max-w-4xl mx-auto mb-6">
                 <h1 className="text-[28px] text-white font-bold mb-5">
                     1. Refund eligibility
                 </h1>
@@ -38,8 +43,8 @@ export default function RefundPolicy() {
                     <p className="my-2">Where an Event Organizer establishes event-specific refund conditions, those conditions should
                         be displayed on the event page or during checkout before purchase.</p>
                 </div>
-            </section>
-            <section className="max-w-4xl mx-auto">
+            </RevealSection>
+            <RevealSection className="max-w-4xl mx-auto">
                 <h1 className="text-[28px] text-white font-bold mb-5">
                     2. Change-of-mind refunds
                 </h1>
@@ -54,8 +59,8 @@ export default function RefundPolicy() {
                     </p>
                     <p className="my-2">Organizers may voluntarily approve refunds in these circumstances at their discretion.</p>
                 </div>
-            </section>
-            <section className="max-w-4xl mx-auto">
+            </RevealSection>
+            <RevealSection className="max-w-4xl mx-auto">
                 <h1 className="text-[28px] text-white font-bold mb-5">
                     3. How to request a refund
                 </h1>
@@ -71,8 +76,8 @@ export default function RefundPolicy() {
                     </p>
                     <p className="my-2">Submitting a refund request does not automatically mean that the refund has been approved.</p>
                 </div>
-            </section>
-            <section className="max-w-4xl mx-auto">
+            </RevealSection>
+            <RevealSection className="max-w-4xl mx-auto">
                 <h1 className="text-[28px] text-white font-bold mb-5">
                     4. Refund review
                 </h1>
@@ -87,8 +92,8 @@ export default function RefundPolicy() {
                     </p>
                     <p className="my-2">Customers will be notified once a request has been approved or declined.</p>
                 </div>
-            </section>
-            <section className="max-w-4xl mx-auto">
+            </RevealSection>
+            <RevealSection className="max-w-4xl mx-auto">
                 <h1 className="text-[28px] text-white font-bold mb-5">
                     5. Processing approved refunds
                 </h1>
@@ -105,8 +110,8 @@ export default function RefundPolicy() {
                     <p className="my-2">The refund should not be considered delayed solely because the payment provider requires
                         additional processing time after BlacVolta has initiated it. </p>
                 </div>
-            </section>
-            <section className="max-w-4xl mx-auto">
+            </RevealSection>
+            <RevealSection className="max-w-4xl mx-auto">
                 <h1 className="text-[28px] text-white font-bold mb-5">
                     6. Ticketing and service fees
                 </h1>
@@ -122,8 +127,8 @@ export default function RefundPolicy() {
                     </p>
                     <p className="my-2">This distinction should be clearly displayed before the customer completes payment.</p>
                 </div>
-            </section>
-            <section className="max-w-4xl mx-auto">
+            </RevealSection>
+            <RevealSection className="max-w-4xl mx-auto">
                 <h1 className="text-[28px] text-white font-bold mb-5">
                     7. Cancelled events
                 </h1>
@@ -142,8 +147,8 @@ export default function RefundPolicy() {
                         BlacVolta may use those funds to satisfy valid customer refunds before releasing the remaining
                         balance to the organizer.</p>
                 </div>
-            </section>
-            <section className="max-w-4xl mx-auto">
+            </RevealSection>
+            <RevealSection className="max-w-4xl mx-auto">
                 <h1 className="text-[28px] text-white font-bold mb-5">
                     8. Postponed or rescheduled events
                 </h1>
@@ -159,8 +164,8 @@ export default function RefundPolicy() {
                         who cannot attend the new date can request a refund.</p>
                     <p className="my-2">The applicable deadline and refund procedure will be communicated to affected ticket holders.</p>
                 </div>
-            </section>
-            <section className="max-w-4xl mx-auto">
+            </RevealSection>
+            <RevealSection className="max-w-4xl mx-auto">
                 <h1 className="text-[28px] text-white font-bold mb-5">
                     9. Venue changes
                 </h1>
@@ -174,8 +179,8 @@ export default function RefundPolicy() {
                         and the Event Organizer may provide affected customers with a refund option.
                     </p>
                 </div>
-            </section>
-            <section className="max-w-4xl mx-auto">
+            </RevealSection>
+            <RevealSection className="max-w-4xl mx-auto">
                 <h1 className="text-[28px] text-white font-bold mb-5">
                     10. Artist, speaker or lineup changes
                 </h1>
@@ -194,8 +199,8 @@ export default function RefundPolicy() {
                         Organizer may establish a refund process.
                     </p>
                 </div>
-            </section>
-            <section className="max-w-4xl mx-auto">
+            </RevealSection>
+            <RevealSection className="max-w-4xl mx-auto">
                 <h1 className="text-[28px] text-white font-bold mb-5">
                     11. Weather and circumstances beyond the organizer&apos;s control
                 </h1>
@@ -210,8 +215,8 @@ export default function RefundPolicy() {
                         circumstances, the organizer&apos;s event-specific policy and applicable law.
                     </p>
                 </div>
-            </section>
-            <section className="max-w-4xl mx-auto">
+            </RevealSection>
+            <RevealSection className="max-w-4xl mx-auto">
                 <h1 className="text-[28px] text-white font-bold mb-5">
                     12. Used or scanned tickets
                 </h1>
@@ -228,8 +233,8 @@ export default function RefundPolicy() {
                         This does not affect rights that cannot legally be excluded.
                     </p>
                 </div>
-            </section>
-            <section className="max-w-4xl mx-auto">
+            </RevealSection>
+            <RevealSection className="max-w-4xl mx-auto">
                 <h1 className="text-[28px] text-white font-bold mb-5">
                     13. Fraudulent or abusive refund requests
                 </h1>
@@ -243,7 +248,7 @@ export default function RefundPolicy() {
                         Accounts associated with repeated fraudulent activity may also be restricted or suspended
                     </p>
                 </div>
-            </section>
+            </RevealSection>
             <Footer />
         </main>
     )

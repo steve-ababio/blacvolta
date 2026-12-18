@@ -5,6 +5,7 @@ import { RiSecurePaymentLine } from "react-icons/ri";
 import { FaCcVisa } from "react-icons/fa";
 import { PiShieldCheckFill } from "react-icons/pi";
 import NavBar from "../components/navbar/navbar";
+import { HeroEntrance, HeroItem, RevealSection, ScrollReveal, StaggerGroup, StaggerItem } from "../components/motion/scroll-reveal";
 const partners = [
     {
       icon:FaCcVisa ,
@@ -36,23 +37,29 @@ export default function RegulatoryAndDisclosure(){
         <section className="relative overflow-hidden py-14 lg:pt-28">
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,hsl(var(--gold)/0.08),transparent_50%)]" />
           <div className="container relative mx-auto px-4">
-            <div className="mx-auto max-w-3xl text-center">
-              <div className="mb-6 inline-flex items-center gap-2 rounded-full text-termsaccent   bg-termsaccent/10 px-4 py-2 text-sm text-gold">
-                {/* <Shield className="h-4 w-4" /> */}
-                Transparency & Compliance
-              </div>
-              <h1 className="mb-6 font-display text-white text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl animate-fade-in">
-                Regulatory <span className="text-white">Disclosure</span>
-              </h1>
-              <p className="text-lg text-muted-foreground animate-fade-in" style={{ animationDelay: "0.1s" }}>
-                Understanding our regulatory framework and licensed partnerships
-              </p>
-            </div>
+            <HeroEntrance className="mx-auto max-w-3xl text-center">
+              <HeroItem variant="clipUp">
+                <div className="mb-6 inline-flex items-center gap-2 rounded-full text-termsaccent   bg-termsaccent/10 px-4 py-2 text-sm text-gold">
+                  {/* <Shield className="h-4 w-4" /> */}
+                  Transparency & Compliance
+                </div>
+              </HeroItem>
+              <HeroItem variant="cinematic">
+                <h1 className="mb-6 font-display text-white text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl">
+                  Regulatory <span className="text-white">Disclosure</span>
+                </h1>
+              </HeroItem>
+              <HeroItem variant="rise">
+                <p className="text-lg text-muted-foreground">
+                  Understanding our regulatory framework and licensed partnerships
+                </p>
+              </HeroItem>
+            </HeroEntrance>
           </div>
         </section>
 
         {/* Main Disclosure Statement */}
-        <section className="py-12">
+        <RevealSection variant="cinematic" className="py-12">
           <div className="container mx-auto px-4">
             <Card className="mx-auto max-w-4xl border-termsborder bg-termscard shadow-elevated animate-fade-in-up" style={{ animationDelay: "0.2s" }}>
               <CardContent className="p-8 lg:p-10">
@@ -82,22 +89,23 @@ export default function RegulatoryAndDisclosure(){
               </CardContent>
             </Card>
           </div>
-        </section>
+        </RevealSection>
 
         {/* Partners Section */}
-        <section className="py-12 lg:py-16">
+        <RevealSection variant="rise" className="py-12 lg:py-16">
           <div className="container mx-auto px-4">
             <div className="mx-auto max-w-4xl">
-              <h2 className="mb-10 text-center text-white font-display text-3xl font-semibold">
-                Our Licensed <span className="text-white">Partners</span>
-              </h2>
+              <ScrollReveal variant="clipUp">
+                <h2 className="mb-10 text-center text-white font-display text-3xl font-semibold">
+                  Our Licensed <span className="text-white">Partners</span>
+                </h2>
+              </ScrollReveal>
               
-              <div className="space-y-6">
-                {partners.map((partner, index) => (
+              <StaggerGroup className="space-y-6">
+                {partners.map((partner) => (
+                  <StaggerItem key={partner.title} variant="cinematic">
                   <Card 
-                    key={partner.title} 
-                    className="border-termsborder bg-termscard transition-all animate-fade-in-up"
-                    style={{ animationDelay: `${0.3 + index * 0.1}s` }}
+                    className="border-termsborder bg-termscard transition-all"
                   >
                     <CardContent className="p-6 lg:p-8">
                       <div className="flex flex-col gap-4 md:flex-row md:items-start md:gap-6">
@@ -116,14 +124,15 @@ export default function RegulatoryAndDisclosure(){
                       </div>
                     </CardContent>
                   </Card>
+                  </StaggerItem>
                 ))}
-              </div>
+              </StaggerGroup>
             </div>
           </div>
-        </section>
+        </RevealSection>
 
         {/* Bottom Summary */}
-        <section className="py-12">
+        <RevealSection variant="cinematic" className="py-12">
           <div className="container mx-auto px-4">
             <Separator className="mb-12 bg-border/50" />
             <div className="mx-auto max-w-3xl space-y-4">
@@ -151,7 +160,7 @@ export default function RegulatoryAndDisclosure(){
                 </p>
             </div>
           </div>
-        </section>
+        </RevealSection>
       </div>
      
     </main>

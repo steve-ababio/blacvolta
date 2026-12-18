@@ -1,5 +1,6 @@
 'use client';
-import React, { useState } from 'react';
+import React from 'react';
+import { ScrollReveal, StaggerGroup, StaggerItem } from '@/app/components/motion/scroll-reveal';
 export default function BuiltForYourNextEvent() {
 
   //     id: 'concerts',
@@ -72,23 +73,32 @@ export default function BuiltForYourNextEvent() {
     return <p className={`mb-5 text-lg font-bold text-blacvolta-gold uppercase tracking-[0.24em]`}>{children}</p>;
   }
   return (
-    <section id="events" className="px-5 py-20 md:px-10 md:py-28 bg-[#0c0905]/10">
+    <section id="events" className="px-5 py-20 md:px-10 md:py-28 bg-[#0c0905]/10 overflow-hidden">
       <div className="mx-auto max-w-[1320px]">
-      <Eyebrow>Built for your next event.</Eyebrow>
+      <ScrollReveal variant="clipUp">
+        <Eyebrow>Built for your next event.</Eyebrow>
+      </ScrollReveal>
       <div className="grid gap-6 lg:grid-cols-2 lg:items-end">
-        <h2 className="font-display text-balance text-5xl text-gray-200 font-bold uppercase leading-[0.95] tracking-normal md:text-7xl">From big nights out to intimate experiences.</h2>
-        <p className="max-w-md text-muted-foreground lg:justify-self-end">BV Tickets is built for the events, experiences and gatherings that bring Accra together.</p>
+        <ScrollReveal variant="slideLeft">
+          <h2 className="font-display text-balance text-5xl text-gray-200 font-bold uppercase leading-[0.95] tracking-normal md:text-7xl">From big nights out to intimate experiences.</h2>
+        </ScrollReveal>
+        <ScrollReveal variant="slideRight" delay={0.1}>
+          <p className="max-w-md text-muted-foreground lg:justify-self-end">BV Tickets is built for the events, experiences and gatherings that bring Accra together.</p>
+        </ScrollReveal>
       </div>
-        <div className="mt-14 grid auto-rows-[260px] gap-3 md:grid-cols-4 md:auto-rows-[230px]">
+        <StaggerGroup staggerDelay={0.08} className="mt-14 grid auto-rows-[260px] gap-3 md:grid-cols-4 md:auto-rows-[230px]">
           {eventCategories.map((item) =>
-            <article key={item.title} className={`group relative overflow-hidden bg-[#0c0905] ${item.className ?? ''}`}>
-              <img src={item.image} alt="" className="size-full object-cover transition duration-700 group-hover:scale-105" />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0c0905]/80 via-transparent to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 flex items-center justify-between p-5 text-[#f8f5ee]">
-                <h3 className="font-display text-xl uppercase">{item.title}</h3>
-              </div></article>
+            <StaggerItem key={item.title} variant="zoom" className={`group relative overflow-hidden bg-[#0c0905] ${item.className ?? ''}`}>
+              <article className="size-full relative">
+                <img src={item.image} alt="" className="size-full object-cover transition duration-700 group-hover:scale-105" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0c0905]/80 via-transparent to-transparent" />
+                <div className="absolute inset-x-0 bottom-0 flex items-center justify-between p-5 text-[#f8f5ee]">
+                  <h3 className="font-display text-xl uppercase">{item.title}</h3>
+                </div>
+              </article>
+            </StaggerItem>
             )}
-          </div>
+          </StaggerGroup>
       </div>
     </section>
   );

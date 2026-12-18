@@ -27,7 +27,7 @@ export default function BVTicketsPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#050507] text-white selection:bg-blacvolta-gold selection:text-black">
+    <main className="min-h-screen bg-transparent text-white selection:bg-blacvolta-gold selection:text-black">
       <NavBar />
       <HeroSection onOpenOnboarding={handleOpenOnboarding} />
       <div className="overflow-hidden border-y border-black bg-black py-3 text-blacvolta-gold">

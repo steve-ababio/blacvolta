@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { ArrowRight,MousePointer2 } from 'lucide-react';
 import { Button } from '@/app/components/ui/button';
 import { openApp } from '@/app/utils/utils';
+import { ScrollParallax, ScrollReveal } from '@/app/components/motion/scroll-reveal';
 
 // export default function CustomerJourney() {
 //   function Eyebrow({ children, light = false }: { children: React.ReactNode; light?: boolean }) {
@@ -100,12 +101,12 @@ export default function CustomerJourney() {
   return (
     <section
       id="buyers"
-      className="overflow-hidden bg-ink text-background"
+      className="overflow-hidden bg-transparent text-background"
     >
       <div className="mx-auto grid max-w-[1440px] lg:grid-cols-2">
 
         {/* LEFT SIDE */}
-        <div className="flex items-center px-5 py-20 md:px-10 lg:py-28">
+        <ScrollReveal variant="slideLeft" className="flex items-center px-5 py-20 md:px-10 lg:py-28">
           <div className="max-w-xl">
             <Eyebrow light>For ticket buyers</Eyebrow>
 
@@ -149,17 +150,19 @@ export default function CustomerJourney() {
               ))}
             </div>
           </div>
-        </div>
+        </ScrollReveal>
 
         {/* RIGHT SIDE */}
-        <div className="relative min-h-[590px]">
+        <ScrollReveal variant="slideRight" delay={0.12} className="relative min-h-[590px] overflow-hidden">
               
           {/* Background */}
-          <img
-            src="/assets/images/bv-tickets/concert.jpg"
-            alt="Live concert atmosphere"
-            className="absolute inset-0 size-full object-cover opacity-75"
-          />
+          <ScrollParallax offset={40} scaleRange={[1.08, 1]} className="absolute inset-0 size-full">
+            <img
+              src="/assets/images/bv-tickets/concert.jpg"
+              alt="Live concert atmosphere"
+              className="size-full object-cover opacity-75"
+            />
+          </ScrollParallax>
 
           <div className="absolute inset-0 bg-gradient-to-r from-[#0c0905] via-transparent to-transparent" />
 
@@ -196,7 +199,7 @@ export default function CustomerJourney() {
             </div>
 
           </div>
-        </div>
+        </ScrollReveal>
       </div>
     </section>
   );

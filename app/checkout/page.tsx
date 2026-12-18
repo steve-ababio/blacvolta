@@ -75,7 +75,7 @@ export default function Checkout() {
   };
   if (items.length === 0) {
     return (
-      <div className="min-h-screen bg-black flex items-center justify-center p-6">
+      <div className="min-h-screen bg-transparent flex items-center justify-center p-6">
         <div className="text-center">
          <EmptyCart />
         </div>
@@ -84,7 +84,7 @@ export default function Checkout() {
   }
 
   return (
-    <div className="min-h-screen bg-black">
+    <div className="min-h-screen bg-transparent">
       <NavBar />
       <div className="max-w-6xl mt-14 md:mt-24 mx-auto px-6 py-8">
         {/* Header */}

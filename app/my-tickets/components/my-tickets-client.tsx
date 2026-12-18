@@ -19,6 +19,7 @@ import { useAuth } from "@/app/context/auth-context";
 import api from "@/app/lib/axios";
 import { TicketResponse } from "@/app/types/types";
 import { extractTicketQrValue, formatCurrency } from "@/app/utils/utils";
+import { HeroEntrance, HeroItem, StaggerGroup, StaggerItem } from "@/app/components/motion/scroll-reveal";
 
 type FilterTab = "all" | "active" | "used" | "past";
 
@@ -322,7 +323,8 @@ export default function MyTicketsClient() {
         ) : (
           /* Owned tickets list */
           <div className="space-y-8">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/10 pb-6">
+            <HeroEntrance>
+            <HeroItem variant="clipUp" className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/10 pb-6">
               <div>
                 <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white">
                   My Tickets
@@ -363,7 +365,8 @@ export default function MyTicketsClient() {
                   <RefreshCw className={`w-4 h-4 ${isLoading ? "animate-spin" : ""}`} />
                 </button>
               </div>
-            </div>
+            </HeroItem>
+            </HeroEntrance>
 
             {filteredTickets.length === 0 ? (
               <div className="rounded-2xl  bg-white/[0.02] py-14 px-6 text-center">
@@ -379,7 +382,7 @@ export default function MyTicketsClient() {
                 </button>
               </div>
             ) : (
-              <div className="flex flex-col gap-6 max-w-3xl pb-4 sm:pb-0">
+              <StaggerGroup key={activeTab} staggerDelay={0.09} className="flex flex-col gap-6 max-w-3xl pb-4 sm:pb-0">
                 {filteredTickets.map((ticket) => {
                   const badge = getStatusBadge(ticket);
                   const {
@@ -407,8 +410,8 @@ export default function MyTicketsClient() {
                     "/assets/images/event-default.png";
 
                   return (
+                    <StaggerItem key={ticket.id} variant="cinematic">
                     <article
-                      key={ticket.id}
                       onClick={() =>{ 
                         setSelectedTicket(ticket);
                         document.body.style.overflow = "hidden";
@@ -609,10 +612,11 @@ export default function MyTicketsClient() {
                         </div>
                       </div>
                     </article>
+                    </StaggerItem>
                   
                   );
                 })}
-              </div>
+              </StaggerGroup>
             )}
           </div>
         )}

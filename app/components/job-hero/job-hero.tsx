@@ -9,7 +9,7 @@ interface JobHeroProps {
 //border - #312c26]
 //primary - #e8b346
 export const JobHero = ({ title, company, parent, location }: JobHeroProps) => (
-  <header className="relative overflow-hidden border-b border-[#312c26]">
+  <header className="relative z-10 overflow-hidden border-b border-[#312c26]">
     <div className="absolute inset-0">
         <img
               src="/assets/images/about-hero-bg.jpg"

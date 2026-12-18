@@ -12,6 +12,7 @@ import {
   AccordionTrigger,
 } from "../components/ui/accordion";
 import NavBar from "../components/navbar/navbar";
+import { HeroEntrance, HeroItem, RevealSection } from "../components/motion/scroll-reveal";
 
 const PrivacyPolicy = () => {
   const [activeSection, setActiveSection] = useState<string>("");
@@ -92,23 +93,29 @@ const PrivacyPolicy = () => {
           {/* Main Content */}
           <main className="max-w-4xl">
             {/* Hero Section */}
-            <div className="mb-12">
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-termsaccent/10 text-termsaccent text-sm font-medium mb-6">
-                <Lock className="h-4 w-4" />
-                Last Updated: September 23, 2025
-              </div>
-              <h1 className="text-4xl lg:text-5xl font-bold mb-4 text-termsaccent-foreground">
-                Privacy Policy
-              </h1>
-              <p className="text-xl text-termsmuted-foreground leading-relaxed">
-                Your privacy matters to us. This policy explains how Blacvolta
-                Lifestyle collects, uses, and protects your personal
-                information.
-              </p>
-            </div>
+            <HeroEntrance className="mb-12">
+              <HeroItem variant="clipUp">
+                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-termsaccent/10 text-termsaccent text-sm font-medium mb-6">
+                  <Lock className="h-4 w-4" />
+                  Last Updated: September 23, 2025
+                </div>
+              </HeroItem>
+              <HeroItem variant="cinematic">
+                <h1 className="text-4xl lg:text-5xl font-bold mb-4 text-termsaccent-foreground">
+                  Privacy Policy
+                </h1>
+              </HeroItem>
+              <HeroItem variant="rise">
+                <p className="text-xl text-termsmuted-foreground leading-relaxed">
+                  Your privacy matters to us. This policy explains how Blacvolta
+                  Lifestyle collects, uses, and protects your personal
+                  information.
+                </p>
+              </HeroItem>
+            </HeroEntrance>
 
             {/* Overview */}
-            <section id="overview" className="mb-12 scroll-mt-24">
+            <RevealSection id="overview" className="mb-12 scroll-mt-24">
               <Card className="p-6 lg:p-8 bg-termscard border border-termsborder">
                 <div className="flex items-start gap-4 mb-4">
                   <div className="p-3 rounded-lg bg-termsaccent/10">
@@ -132,10 +139,10 @@ const PrivacyPolicy = () => {
                   </div>
                 </div>
               </Card>
-            </section>
+            </RevealSection>
 
             {/* Information We Collect */}
-            <section id="collection" className="mb-12 scroll-mt-24">
+            <RevealSection id="collection" className="mb-12 scroll-mt-24">
               <h2 className="text-3xl font-bold mb-6 text-white">
                 Information We Collect
               </h2>
@@ -241,10 +248,10 @@ const PrivacyPolicy = () => {
                   </AccordionContent>
                 </AccordionItem>
               </Accordion>
-            </section>
+            </RevealSection>
 
             {/* How We Use Your Information */}
-            <section id="usage" className="mb-12 scroll-mt-24">
+            <RevealSection id="usage" className="mb-12 scroll-mt-24">
               <h2 className="text-3xl font-bold mb-6 text-white">
                 How We Use Your Information
               </h2>
@@ -306,10 +313,10 @@ const PrivacyPolicy = () => {
                   </li>
                 </ul>
               </Card>
-            </section>
+            </RevealSection>
 
             {/* How We Share Information */}
-            <section id="sharing" className="mb-12 scroll-mt-24">
+            <RevealSection id="sharing" className="mb-12 scroll-mt-24">
               <h2 className="text-3xl font-bold mb-6 text-white">
                 How We Share Information
               </h2>
@@ -360,10 +367,10 @@ const PrivacyPolicy = () => {
                   </div>
                 </div>
               </Card>
-            </section>
+            </RevealSection>
 
             {/* Data Storage and Security */}
-            <section id="storage" className="mb-12 scroll-mt-24">
+            <RevealSection id="storage" className="mb-12 scroll-mt-24">
               <h2 className="text-3xl font-bold mb-6 text-white">
                 Data Storage and Security
               </h2>
@@ -420,10 +427,10 @@ const PrivacyPolicy = () => {
                   </ul>
                 </Card>
               </div>
-            </section>
+            </RevealSection>
 
             {/* Your Rights */}
-            <section id="rights" className="mb-12 scroll-mt-24">
+            <RevealSection id="rights" className="mb-12 scroll-mt-24">
               <h2 className="text-3xl font-bold mb-6 text-white">
                 Your Rights
               </h2>
@@ -470,10 +477,10 @@ const PrivacyPolicy = () => {
                   </p>
                 </div>
               </Card>
-            </section>
+            </RevealSection>
 
             {/* Regional Privacy Rights */}
-            <section className="mb-12">
+            <RevealSection className="mb-12">
               <h2 className="text-3xl font-bold mb-6 text-white">
                 Regional Privacy Rights
               </h2>
@@ -621,10 +628,10 @@ const PrivacyPolicy = () => {
                   </AccordionContent>
                 </AccordionItem>
               </Accordion>
-            </section>
+            </RevealSection>
 
             {/* Contact Section */}
-            <section id="contact" className="mb-12 scroll-mt-24">
+            <RevealSection id="contact" className="mb-12 scroll-mt-24">
               <Card className="p-8 border-termsborder border bg-termscard">
                 <div className="flex items-start gap-4">
                   <div className="p-3 rounded-lg bg-accent/20">
@@ -671,7 +678,7 @@ const PrivacyPolicy = () => {
                   </div>
                 </div>
               </Card>
-            </section>
+            </RevealSection>
 
             {/* Footer */}
             <div className="pt-8 border-t border-termsborder">

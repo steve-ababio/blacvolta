@@ -8,6 +8,7 @@ import AmplitudeContextProvider from "@/app/providers/amplitude";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { CartProvider } from "./context/cart-context";
 import { AuthProvider } from "./context/auth-context";
+import { MotionProvider } from "./components/motion/scroll-reveal";
 
 const asap = localFont({
   src: "../public/fonts/asap-latin.woff2",
@@ -71,12 +72,19 @@ export default function RootLayout({
           Sorry! Your need to enable JavaScript to use this app.!
         </noscript>  
       </head>
-      <body className={` ${asap.variable} ${poppins.variable} ${futura.variable} ${ibmsans.variable} ${kamericbook.variable}`}>
+      <body className={` ${asap.variable} ${poppins.variable} ${futura.variable} ${ibmsans.variable} ${kamericbook.variable} bg-[#050507]`}>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-0 z-0 bg-[radial-gradient(rgba(255,255,255,0.075)_1px,transparent_1px)] bg-[size:22px_22px] [mask-image:radial-gradient(ellipse_at_50%_40%,black_50%,rgba(0,0,0,0.45)_85%,rgba(0,0,0,0.15)_100%)]"
+        />
+        <div className="relative z-10">
         <PrimeReactProvider>
           <AmplitudeContextProvider>
            <AuthProvider>
             <CartProvider>
-               {children}
+              <MotionProvider>
+                {children}
+              </MotionProvider>
              </CartProvider>
            </AuthProvider>
               <Analytics />
@@ -84,6 +92,7 @@ export default function RootLayout({
             
           </AmplitudeContextProvider>
         </PrimeReactProvider>
+        </div>
       </body>
     </html>
   );

@@ -1,259 +1,240 @@
 'use client';
 
-import { useState } from "react";
-import { UtensilsCrossed, GlassWater, Ticket, Sparkles } from "lucide-react";
+import { Button } from "@/app/components/ui/button";
+import { ScrollParallax, ScrollReveal } from "@/app/components/motion/scroll-reveal";
+import { ArrowRight, Minus, Plus } from "lucide-react";
 import Link from "next/link";
+import { useMemo, useState } from "react";
 
 export default function SavingsCalculator() {
   const [dinners, setDinners] = useState(2);
   const [cocktails, setCocktails] = useState(2);
   const [tickets, setTickets] = useState(2);
+  const [showAnnual, setShowAnnual] = useState(false);
 
-  const dinnerSavings = dinners * 40;
-  const cocktailSavings = cocktails * 30;
-  const ticketSavings = tickets * 60;
-  const totalMonthlySavings = dinnerSavings + cocktailSavings + ticketSavings;
-  const totalAnnualSavings = totalMonthlySavings * 12;
+  const estimate = useMemo(() => {
+    const dinnerSavings = dinners * 40;
+    const cocktailSavings = cocktails * 30;
+    const ticketSavings = tickets * 60;
+    const monthly = dinnerSavings + cocktailSavings + ticketSavings;
+    const annual = monthly * 12;
+    const cardCost = 1000;
+    const paybackMonths = monthly > 0 ? (cardCost / monthly).toFixed(1) : "0.0";
+    return {
+      dinnerSavings,
+      cocktailSavings,
+      ticketSavings,
+      monthly,
+      annual,
+      cardCost,
+      paybackMonths,
+    };
+  }, [dinners, cocktails, tickets]);
 
-  // Let's assume the card costs $100 (~GHS 1,500)
-  const cardCostGHS = 1000;
-  const monthsToPayback = totalMonthlySavings > 0 
-    ? (cardCostGHS / totalMonthlySavings).toFixed(1) 
-    : "0.0";
+  const money = (value: number) =>
+    new Intl.NumberFormat("en-GH", {
+      style: "currency",
+      currency: "GHS",
+      maximumFractionDigits: 0,
+    }).format(value);
 
   return (
-    <section className="py-16 md:py-24 px-4 sm:px-6 md:px-20 bg-black/30 border-t border-b border-zinc-900 relative overflow-hidden">
-      {/* Glow Effect */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-blacvolta-gold/5 blur-[150px] rounded-full pointer-events-none" />
+    <section className="relative z-10 bg-[#0c0905] text-background overflow-hidden">
+      <div className="grid lg:grid-cols-2">
+        <ScrollReveal
+          variant="slideLeft"
+          className="relative min-h-[420px] lg:min-h-[740px] overflow-hidden"
+        >
+          <div className="size-full">
+            <div className="absolute inset-0 bg-gradient-to-r from-[#0c0905]/90 via-[#0c0905]/65 to-[#0c0905]/10" />
+            <ScrollParallax
+              offset={35}
+              scaleRange={[1.08, 1]}
+              className="absolute inset-0 size-full"
+            >
+              <img
+                src="/assets/images/bv-tickets/ticket.jfif"
+                alt="Friends enjoying lifestyle dining and events with BlacVolta"
+                className="size-full object-cover"
+              />
+            </ScrollParallax>
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0c0905]/75 via-[#0c0905]/15 to-transparent" />
+            <ScrollReveal variant="clipUp" delay={0.2}>
+              <p className="absolute bottom-8 left-8 max-w-xs font-display text-3xl text-white font-semibold uppercase leading-tight z-10">
+                More experiences. Less spent.
+              </p>
+            </ScrollReveal>
+          </div>
+        </ScrollReveal>
 
-      <div className="max-w-5xl mx-auto relative z-10">
-        <div className="text-center mb-16">
-          <h2 className="text-blacvolta-gold text-2xl md:text-3xl lg:text-4xl font-semibold leading-[160%] mb-4">
-            Member Savings Calculator
-          </h2>
-          <p className="text-muted-foreground text-sm md:text-base max-w-2xl mx-auto">
-            See how much you can save with your BlacVolta Lifestyle Card based on your monthly outings.
-          </p>
-        </div>
+        <ScrollReveal
+          variant="slideRight"
+          delay={0.1}
+          className="flex items-center px-5 py-16 md:px-14 lg:py-20"
+        >
+          <div className="w-full max-w-xl">
+            <p className="mb-5 text-lg font-bold text-white uppercase tracking-[0.24em]">
+              Interactive savings estimator
+            </p>
+            <h2 className="font-display text-5xl font-semibold uppercase text-white leading-[0.95] tracking-normal md:text-6xl">
+              Know what
+              <br />
+              you&apos;ll save.
+            </h2>
+            <p className="mt-4 text-sm text-zinc-400">
+              See exact monthly savings and card payback before you order your BV Card.
+            </p>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
-          {/* Controls Panel */}
-          <div className="lg:col-span-7 bg-[#0b0b0b] border border-zinc-800 rounded-2xl p-6 md:p-8 flex flex-col justify-center gap-8 shadow-premium">
-            <div>
-              <h3 className="text-white text-lg font-medium mb-1">Your Monthly Activities</h3>
-              <p className="text-zinc-500 text-xs">Adjust the sliders to match your typical lifestyle</p>
-            </div>
-
-            {/* Dinner Outings */}
-            <div className="space-y-3">
-              <div className="flex justify-between items-center">
-                <div className="flex items-center gap-3">
-                  <div className="h-10 w-10 bg-zinc-900/80 border border-zinc-800 rounded-lg flex items-center justify-center text-blacvolta-gold">
-                    <UtensilsCrossed className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <h4 className="text-white text-sm font-medium">Dinner & Dining</h4>
-                    <p className="text-zinc-500 text-xs">Save avg. GHS 40 per dinner</p>
-                  </div>
-                </div>
-                <div className="text-right">
-                  <span className="text-blacvolta-gold text-xl font-bold">{dinners}</span>
-                  <span className="text-zinc-400 text-xs ml-1">times</span>
-                </div>
-              </div>
+            <div className="mt-10 border-y border-[#f8f5ee]/20 py-7">
+              <label
+                htmlFor="bv-card-dinners"
+                className="flex items-end justify-between text-white text-xs font-semibold uppercase tracking-[0.16em]"
+              >
+                <span>Dinner &amp; dining (GHS 40 / trip)</span>
+                <span className="font-display text-3xl text-white">
+                  {dinners}x
+                </span>
+              </label>
               <input
+                id="bv-card-dinners"
                 type="range"
                 min="0"
                 max="10"
+                step="1"
                 value={dinners}
                 onChange={(e) => setDinners(Number(e.target.value))}
-                className="w-full h-1 bg-zinc-800 rounded-lg appearance-none cursor-pointer accent-blacvolta-gold"
+                className="mt-5 w-full accent-white cursor-pointer"
               />
-              <div className="flex justify-between text-[10px] text-zinc-600">
-                <span>0 times</span>
-                <span>5 times</span>
-                <span>10 times</span>
+
+              <div className="mt-8 flex items-center justify-between gap-4">
+                <div>
+                  <span className="text-xs font-semibold uppercase text-white tracking-[0.16em] block">
+                    Cocktails &amp; lounges
+                  </span>
+                  <span className="text-xs text-zinc-400 mt-0.5 block">
+                    Save avg. GHS 30 per outing
+                  </span>
+                </div>
+                <div className="flex items-center border border-[#f8f5ee]/50 shrink-0">
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    aria-label="Decrease cocktail outings"
+                    onClick={() => setCocktails(Math.max(0, cocktails - 1))}
+                  >
+                    <Minus size={15} className="text-white" />
+                  </Button>
+                  <span className="w-16 text-center text-white font-display text-xl">
+                    {cocktails}
+                  </span>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    aria-label="Increase cocktail outings"
+                    onClick={() => setCocktails(Math.min(15, cocktails + 1))}
+                  >
+                    <Plus size={15} className="text-white" />
+                  </Button>
+                </div>
+              </div>
+
+              <div className="mt-8 flex items-center justify-between gap-4">
+                <div>
+                  <span className="text-xs font-semibold uppercase text-white tracking-[0.16em] block">
+                    Event tickets
+                  </span>
+                  <span className="text-xs text-zinc-400 mt-0.5 block">
+                    Save avg. GHS 60 per ticket
+                  </span>
+                </div>
+                <div className="flex items-center border border-[#f8f5ee]/50 shrink-0">
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    aria-label="Decrease event tickets"
+                    onClick={() => setTickets(Math.max(0, tickets - 1))}
+                  >
+                    <Minus size={15} className="text-white" />
+                  </Button>
+                  <span className="w-16 text-center text-white font-display text-xl">
+                    {tickets}
+                  </span>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    aria-label="Increase event tickets"
+                    onClick={() => setTickets(Math.min(8, tickets + 1))}
+                  >
+                    <Plus size={15} className="text-white" />
+                  </Button>
+                </div>
+              </div>
+
+              <div className="mt-8 flex items-center justify-between gap-4">
+                <div>
+                  <p className="text-xs text-white font-semibold uppercase tracking-[0.16em]">
+                    Annual projection
+                  </p>
+                  <p className="mt-1 text-xs text-zinc-300">
+                    Switch between monthly and yearly totals
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  role="switch"
+                  aria-label="Toggle annual projection"
+                  aria-checked={showAnnual}
+                  onClick={() => setShowAnnual(!showAnnual)}
+                  className={`relative h-7 w-12 rounded-full border transition-colors duration-200 shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0c0905] ${
+                    showAnnual
+                      ? "border-white bg-white"
+                      : "border-[#f8f5ee]/60 bg-transparent hover:border-[#f8f5ee]"
+                  }`}
+                >
+                  <span
+                    className={`pointer-events-none absolute left-[3px] top-[3px] size-5 rounded-full transition-all duration-200 ${
+                      showAnnual
+                        ? "translate-x-5 bg-[#0c0905]"
+                        : "translate-x-0 bg-white"
+                    }`}
+                  />
+                </button>
               </div>
             </div>
 
-            {/* Cocktail Outings */}
-            <div className="space-y-3">
-              <div className="flex justify-between items-center">
-                <div className="flex items-center gap-3">
-                  <div className="h-10 w-10 bg-zinc-900/80 border border-zinc-800 rounded-lg flex items-center justify-center text-blacvolta-gold">
-                    <GlassWater className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <h4 className="text-white text-sm font-medium">Cocktails & Lounges</h4>
-                    <p className="text-zinc-500 text-xs">Save avg. GHS 30 per outing</p>
-                  </div>
-                </div>
-                <div className="text-right">
-                  <span className="text-blacvolta-gold text-xl font-bold">{cocktails}</span>
-                  <span className="text-zinc-400 text-xs ml-1">times</span>
-                </div>
+            <div className="grid grid-cols-2 divide-x divide-[#f8f5ee]/20 border-b border-[#f8f5ee]/20">
+              <div className="py-6 pr-4">
+                <p className="text-[10px] uppercase tracking-[0.16em] text-zinc-400 font-bold">
+                  Card payback ({money(estimate.cardCost)})
+                </p>
+                <p className="mt-2 font-display font-bold text-2xl text-white">
+                  {estimate.monthly > 0
+                    ? `${estimate.paybackMonths} mos`
+                    : "—"}
+                </p>
               </div>
-              <input
-                type="range"
-                min="0"
-                max="15"
-                value={cocktails}
-                onChange={(e) => setCocktails(Number(e.target.value))}
-                className="w-full h-1 bg-zinc-800 rounded-lg appearance-none cursor-pointer accent-blacvolta-gold"
-              />
-              <div className="flex justify-between text-[10px] text-zinc-600">
-                <span>0 times</span>
-                <span>7 times</span>
-                <span>15 times</span>
+              <div className="py-6 pl-5">
+                <p className="text-[10px] uppercase tracking-[0.16em] text-zinc-400 font-bold">
+                  {showAnnual ? "Yearly savings" : "Monthly savings"}
+                </p>
+                <p className="mt-2 font-display font-bold text-3xl text-white">
+                  {money(showAnnual ? estimate.annual : estimate.monthly)}
+                </p>
               </div>
             </div>
 
-            {/* Event Tickets */}
-            <div className="space-y-3">
-              <div className="flex justify-between items-center">
-                <div className="flex items-center gap-3">
-                  <div className="h-10 w-10 bg-zinc-900/80 border border-zinc-800 rounded-lg flex items-center justify-center text-blacvolta-gold">
-                    <Ticket className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <h4 className="text-white text-sm font-medium">Event Tickets</h4>
-                    <p className="text-zinc-500 text-xs">Save avg. GHS 60 per ticket</p>
-                  </div>
-                </div>
-                <div className="text-right">
-                  <span className="text-blacvolta-gold text-xl font-bold">{tickets}</span>
-                  <span className="text-zinc-400 text-xs ml-1">tickets</span>
-                </div>
-              </div>
-              <input
-                type="range"
-                min="0"
-                max="8"
-                value={tickets}
-                onChange={(e) => setTickets(Number(e.target.value))}
-                className="w-full h-1 bg-zinc-800 rounded-lg appearance-none cursor-pointer accent-blacvolta-gold"
-              />
-              <div className="flex justify-between text-[10px] text-zinc-600">
-                <span>0 tickets</span>
-                <span>4 tickets</span>
-                <span>8 tickets</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Results Summary Card */}
-          <div className="lg:col-span-5 bg-gradient-to-b from-zinc-900/90 to-black border border-blacvolta-gold rounded-2xl p-6 md:p-8 flex flex-col justify-between shadow-premium relative overflow-hidden">
-            <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-blacvolta-gold/5 to-transparent pointer-events-none" />
-
-            <div className="relative z-10">
-              <h3 className="text-zinc-400 text-xs font-semibold uppercase tracking-wider mb-6">
-                Your Monthly Savings
-              </h3>
-
-              {/* Breakdown */}
-              <div className="space-y-4 mb-8">
-                <div className="flex justify-between items-center text-sm border-b border-zinc-800 pb-3">
-                  <span className="text-zinc-400 flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-blacvolta-gold"></span>
-                    Dinner Savings
-                  </span>
-                  <span className="text-white font-semibold">GHS {dinnerSavings}</span>
-                </div>
-                <div className="flex justify-between items-center text-sm border-b border-zinc-800 pb-3">
-                  <span className="text-zinc-400 flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-blacvolta-gold"></span>
-                    Cocktails Savings
-                  </span>
-                  <span className="text-white font-semibold">GHS {cocktailSavings}</span>
-                </div>
-                <div className="flex justify-between items-center text-sm border-b border-zinc-800 pb-3">
-                  <span className="text-zinc-400 flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-blacvolta-gold"></span>
-                    Event Tickets Savings
-                  </span>
-                  <span className="text-white font-semibold">GHS {ticketSavings}</span>
-                </div>
-              </div>
-
-              {/* Monthly Total */}
-              <div className="mb-6 bg-zinc-900/50 border border-zinc-800/80 rounded-xl p-4">
-                <span className="text-zinc-500 text-[10px] font-bold uppercase tracking-wider block mb-1">
-                  Total Monthly Savings
-                </span>
-                <div className="text-blacvolta-gold text-4xl md:text-5xl font-black tracking-tight">
-                  GHS {totalMonthlySavings}
-                </div>
-              </div>
-
-              {/* Annual Total */}
-              <div className="mb-6">
-                <span className="text-zinc-500 text-[10px] font-bold uppercase tracking-wider block mb-1">
-                  Total Yearly Savings
-                </span>
-                <div className="text-white text-2xl font-bold tracking-tight">
-                  GHS {totalAnnualSavings}
-                </div>
-              </div>
-            </div>
-
-            {/* Payback Info & Call to action */}
-            <div className="pt-6 border-t border-zinc-800 relative z-10">
-              {totalMonthlySavings > 0 ? (
-                <div className="flex items-start gap-2.5 text-zinc-400 text-xs mb-6">
-                  {/* <Sparkles className="h-4 w-4 text-blacvolta-gold shrink-0 mt-0.5" /> */}
-                  <span>
-                    Your card pays for itself ( {
-                      new Intl.NumberFormat("en-GH",{
-                        style:"currency",
-                        currency:"GHS",
-                      }).format(cardCostGHS)
-                    }) in just{" "}
-                    <strong className="text-white font-semibold">{monthsToPayback} months</strong>!
-                  </span>
-                </div>
-              ) : (
-                <div className="text-zinc-500 text-xs mb-6">
-                  Adjust the sliders to estimate your lifestyle savings.
-                </div>
-              )}
-
-              <Link href='/download' className="w-full bg-blacvolta-gold hover:bg-blacvolta-gold/90 text-black font-bold text-sm py-3.5 px-4 rounded-xl transition-all duration-300 shadow-premium active:scale-95">
-                Get Your Card
+            <Button
+              asChild
+              size="lg"
+              className="mt-8 bg-blacvolta-gold text-black rounded-none px-10 py-5 font-bold hover:bg-zinc-200"
+            >
+              <Link href="/download">
+                Get your card <ArrowRight size={17} />
               </Link>
-            </div>
+            </Button>
           </div>
-        </div>
+        </ScrollReveal>
       </div>
-
-      <style jsx>{`
-        /* Custom input range styling */
-        input[type="range"]::-webkit-slider-thumb {
-          -webkit-appearance: none;
-          appearance: none;
-          width: 14px;
-          height: 14px;
-          border-radius: 50%;
-          background: hsl(var(--blacvolta-gold));
-          border: 2px solid #000;
-          cursor: pointer;
-          transition: transform 0.1s ease;
-        }
-        input[type="range"]::-webkit-slider-thumb:hover {
-          transform: scale(1.25);
-        }
-        input[type="range"]::-moz-range-thumb {
-          width: 14px;
-          height: 14px;
-          border: 2px solid #000;
-          border-radius: 50%;
-          background: hsl(var(--blacvolta-gold));
-          cursor: pointer;
-          transition: transform 0.1s ease;
-        }
-        input[type="range"]::-moz-range-thumb:hover {
-          transform: scale(1.25);
-        }
-      `}</style>
     </section>
   );
 }

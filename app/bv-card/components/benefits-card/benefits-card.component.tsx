@@ -176,7 +176,7 @@ export function SavingsCards() {
 
   return (
     <section className="relative w-full overflow-hidden pb-14 md:pb-24 px-5 sm:px-8 lg:px-14">
-      <div ref={deckRef} className="relative z-10 mx-auto max-w-[1320px]">
+      <div ref={deckRef} className="relative  z-10 mx-auto max-w-[1320px]">
         {/* Header Split Row matching Reference Image 1 */}
         <div className="mb-12 lg:mb-16 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
           <ScrollReveal variant="slideLeft" className="max-w-2xl">

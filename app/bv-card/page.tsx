@@ -207,7 +207,7 @@ const FAQ = () => {
   return (
     <main>
       <NavBar />
-      <div className="min-h-screen bg-transparent text-foreground dark relative overflow-x-clip">
+      <div className="min-h-screen bg-transparent relative text-foreground dark relative overflow-x-clip">
         {/* Hero Section */}
         <div className="text-white relative z-10 overflow-hidden bg-gradient-to-b from-black/50 via-transparent to-transparent">
           <div className="container mx-auto px-4 py-16 lg:py-24 lg:pb-14 relative z-10">

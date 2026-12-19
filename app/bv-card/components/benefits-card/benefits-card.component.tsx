@@ -175,8 +175,8 @@ export function SavingsCards() {
   }, [isInView, isPaused, shouldReduceMotion] );
 
   return (
-    <section className="relative w-full overflow-hidden py-14 md:py-24 px-5 sm:px-8 lg:px-14">
-      <div ref={deckRef} className="relative z-10 mx-auto max-w-[1320px]">
+    <section className="relative w-full overflow-hidden pb-14 md:pb-24 px-5 sm:px-8 lg:px-14">
+      <div ref={deckRef} className="relative  z-10 mx-auto max-w-[1320px]">
         {/* Header Split Row matching Reference Image 1 */}
         <div className="mb-12 lg:mb-16 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
           <ScrollReveal variant="slideLeft" className="max-w-2xl">
@@ -226,19 +226,17 @@ export function SavingsCards() {
                 key={card.number}
                 custom={idx}
                 variants={shouldReduceMotion ? undefined : pillarEntranceVariants}
-                className={`min-w-0 transform-gpu will-change-[transform,opacity] transition-[flex-grow] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                  isActive ? "flex-[2.25]" : "flex-1"
-                }`}
+                className={`min-w-0 transform-gpu will-change-[transform,opacity] transition-[flex-grow] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${isActive ? "flex-[2.25]" : "flex-1"
+                  }`}
               >
                 <button
                   type="button"
                   onClick={() => setActiveIndex(idx)}
                   aria-expanded={isActive}
-                  className={`group relative w-full text-left rounded-[22px] overflow-hidden focus:outline-none transition-[background-color,height] duration-300 ease-out ${
-                    isActive
-                      ? "bg-[#16161B] h-[450px] shadow-[0_28px_70px_rgba(0,0,0,0.78),0_0_0_1px_rgba(224,184,127,0.18)]"
-                      : "bg-[#111115] hover:bg-[#15151A] h-[365px] shadow-[0_16px_40px_rgba(0,0,0,0.5),0_0_0_1px_rgba(255,255,255,0.06)]"
-                  }`}
+                  className={`group relative w-full text-left rounded-[12px] overflow-hidden focus:outline-none transition-[background-color,height] duration-300 ease-out ${isActive
+                    ? "bg-[#16161B] h-[450px]"
+                    : "bg-[#111115] hover:bg-[#15151A] h-[365px] "
+                    }`}
                 >
                   <AnimatePresence mode="wait" initial={false}>
                     {isActive ? (
@@ -338,9 +336,8 @@ export function SavingsCards() {
                 key={card.number}
                 custom={idx}
                 variants={shouldReduceMotion ? undefined : pillarEntranceVariants}
-                className={`transform-gpu will-change-[transform,opacity] ${
-                  isActive ? "sm:col-span-2" : ""
-                }`}
+                className={`transform-gpu will-change-[transform,opacity] ${isActive ? "sm:col-span-2" : ""
+                  }`}
               >
                 <div
                   role="button"
@@ -357,11 +354,10 @@ export function SavingsCards() {
                     }
                   }}
                   aria-expanded={isActive}
-                  className={`w-full text-left rounded-[20px] overflow-hidden cursor-pointer transition-colors duration-200 ${
-                    isActive
-                      ? "bg-[#16161B] shadow-[0_20px_50px_rgba(0,0,0,0.75),0_0_0_1px_rgba(224,184,127,0.2)]"
-                      : "bg-[#111115] shadow-[0_12px_30px_rgba(0,0,0,0.45),0_0_0_1px_rgba(255,255,255,0.06)]"
-                  }`}
+                  className={`w-full text-left rounded-[20px] overflow-hidden cursor-pointer transition-colors duration-200 ${isActive
+                    ? "bg-[#16161B] shadow-[0_20px_50px_rgba(0,0,0,0.75),0_0_0_1px_rgba(224,184,127,0.2)]"
+                    : "bg-[#111115] shadow-[0_12px_30px_rgba(0,0,0,0.45),0_0_0_1px_rgba(255,255,255,0.06)]"
+                    }`}
                 >
                   {isActive && <ArchitecturalWaveArtwork idPrefix={`mob-${idx}`} />}
                   <div className="p-6">

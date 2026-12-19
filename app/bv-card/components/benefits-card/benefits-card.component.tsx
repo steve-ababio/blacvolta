@@ -172,7 +172,7 @@ export function SavingsCards() {
     }, AUTO_ADVANCE_DURATION_MS);
 
     return () => window.clearInterval(timer);
-  }, [isInView, isPaused, shouldReduceMotion]);
+  }, [isInView, isPaused, shouldReduceMotion] );
 
   return (
     <section className="relative w-full overflow-hidden py-14 md:py-24 px-5 sm:px-8 lg:px-14">

@@ -21,7 +21,7 @@ services:
         NEXT_PUBLIC_FIREBASE_APP_ID: ${NEXT_PUBLIC_FIREBASE_APP_ID:-}
         NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID: ${NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID:-}
     ports:
-      - "${PORT:-3000}:3000"
+      - "${PORT:-3500}:3500"
     env_file:
       - path: .env
         required: true
